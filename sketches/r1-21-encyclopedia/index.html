@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ratkey Encyclopædia · r1-21</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="enc.css">
+</head>
+<body>
+<div class="app">
+  <div class="volspine" aria-hidden="true">
+    <span class="band"></span>
+    <span class="vs-title">The Ratkey Encyclopædia</span>
+    <span class="vs-vol">Vol.<b id="volLetter">R</b></span>
+    <span class="band"></span>
+  </div>
+
+  <header class="masthead">
+    <div class="mh-title">
+      <span class="mh-name">The Ratkey Encyclopædia</span>
+      <span class="mh-sub"><span id="entryCount"></span> entries, cross-referenced <span class="mh-vol">· Vol. <b id="volLetter2">R</b></span></span>
+    </div>
+    <div class="mh-actions">
+      <span class="kbd-hint"><kbd>Esc</kbd> closes the last entry</span>
+      <button class="btn" id="indexBtn" aria-haspopup="dialog">Index</button>
+      <button class="btn btn-ox" id="randomBtn"><span class="ast" aria-hidden="true">⁂</span> Random article</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-live="polite"></main>
+
+  <nav class="thumbs" id="thumbs" aria-label="Thumb index A to Z"></nav>
+</div>
+
+<div class="index-scrim" id="scrim" hidden></div>
+<aside class="index" id="index" role="dialog" aria-modal="true" aria-label="Index" hidden>
+  <div class="ix-head">
+    <h2>Index</h2>
+    <input id="ixFilter" type="search" placeholder="Filter entries" autocomplete="off" aria-label="Filter entries">
+    <button class="btn" id="ixClose" aria-label="Close index">Close</button>
+  </div>
+  <div class="ix-list" id="ixList"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="enc.js"></script>
+</body>
+</html>
