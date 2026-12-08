@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ratkey Almanac · 2027</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="almanac.css">
+</head>
+<body>
+
+<!-- ============ THE SHELF: former editions (version archive) ============ -->
+<section class="shelf-wrap" aria-label="Former editions">
+  <div class="shelf-inner">
+    <div class="shelf-label"><span>Former</span><span>Editions</span></div>
+    <div class="shelf-scroll" id="shelf">
+      <div class="bookend" aria-hidden="true"></div>
+      <!-- spines injected by almanac.js -->
+    </div>
+  </div>
+  <div class="shelf-board" aria-hidden="true"></div>
+  <div class="edition-card" id="editionCard" hidden></div>
+</section>
+
+<main class="page">
+
+  <!-- ============ TITLE BLOCK ============ -->
+  <header class="title-block">
+    <div class="tb-top">
+      <span>Fifth Edition</span>
+      <span class="tb-dot" aria-hidden="true"></span>
+      <span>benratkey.com</span>
+      <span class="tb-dot" aria-hidden="true"></span>
+      <span>Price: nil</span>
+    </div>
+    <div class="tb-rule" aria-hidden="true"></div>
+    <p class="tb-the">The</p>
+    <h1 class="tb-title">Ratkey Almanac</h1>
+    <div class="tb-year" aria-label="2027">
+      <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
+      <span>2027</span>
+      <svg class="sprig flip" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
+    </div>
+    <p class="tb-being">Being the Annual Record of</p>
+    <div class="copy-slot tb-slot">What the record is of (a few words)</div>
+    <div class="tb-rule" aria-hidden="true"></div>
+    <div class="tb-bottom">
+      <span>Containing</span>
+      <span>Works · Dispatches · a Register · Tables · Forecasts</span>
+      <span class="tb-calc" id="calcFor">Calculated for lat. 45° N</span>
+    </div>
+  </header>
+
+  <!-- ============ FRONT MATTER: contents · forecast · tables ============ -->
+  <section class="front" aria-label="Front matter">
+
+    <nav class="box contents" aria-label="Contents">
+      <h2 class="box-h">Contents</h2>
+      <ol class="toc">
+        <li><a href="#calendar"><span>Calendar of the Year</span><i></i><b>p. 2</b></a></li>
+        <li><a href="#works"><span>I. Works of the Year</span><i></i><b>p. 3</b></a></li>
+        <li><a href="#dispatches"><span>II. Dispatches</span><i></i><b>p. 5</b></a></li>
+        <li><a href="#register"><span>III. The Register</span><i></i><b>p. 7</b></a></li>
+        <li><a href="#author"><span>IV. Of the Author</span><i></i><b>p. 8</b></a></li>
+        <li><a href="#correspondence"><span>V. Correspondence</span><i></i><b>p. 9</b></a></li>
+        <li><a href="#neighbours"><span>VI. Neighbours</span><i></i><b>p. 10</b></a></li>
+        <li><a href="#shelf-top"><span>Former Editions</span><i></i><b>shelf</b></a></li>
+        <li><a href="#colophon"><span>Colophon</span><i></i><b>p. 11</b></a></li>
+      </ol>
+    </nav>
+
+    <section class="box forecast" id="forecast" aria-label="Forecast">
+      <h2 class="box-h">Forecast <small id="fcStamp"></small></h2>
+      <div class="fc-sky" id="fcSky">
+        <svg id="fcGlyph" viewBox="0 0 160 96" role="img" aria-label="Forecast glyph"></svg>
+      </div>
+      <dl class="fc-labels">
+        <div><dt>Season</dt><dd id="fcSeason">…</dd></div>
+        <div><dt>Hour</dt><dd id="fcHour">…</dd></div>
+        <div><dt>Outlook</dt><dd id="fcOutlook">…</dd></div>
+      </dl>
+      <p class="fine">From the season and your clock. No weather was consulted.</p>
+    </section>
+
+    <section class="box tables" aria-label="Tables">
+      <h2 class="box-h">Table I <small>for <span id="tDate"></span></small></h2>
+      <table class="tbl">
+        <tbody>
+          <tr><th>Sunrise</th><td id="tRise"></td></tr>
+          <tr><th>Sunset</th><td id="tSet"></td></tr>
+          <tr><th>Length of day</th><td id="tLen"></td></tr>
+          <tr><th>Since yesterday</th><td id="tDelta"></td></tr>
+          <tr><th>Moon</th><td><svg class="moon" id="tMoonGlyph" viewBox="0 0 20 20" aria-hidden="true"></svg> <span id="tMoon"></span></td></tr>
+          <tr><th>Day of year</th><td id="tDoy"></td></tr>
+        </tbody>
+      </table>
+      <div class="yearbar" aria-hidden="true"><span id="tYearbar"></span></div>
+      <p class="fine">Approximate: computed from the date alone, for lat. 45° N at the middle of your time zone.</p>
+      <h3 class="box-h2">Table II · Census of the Household</h3>
+      <table class="tbl census">
+        <tbody>
+          <tr><th>Authors</th><td>1</td></tr>
+          <tr><th>Dachshunds</th><td>1 <small>(Pepper)</small></td></tr>
+          <tr><th>Cats</th><td>2</td></tr>
+          <tr><th>Garter snakes</th><td><button class="snake" id="snake" type="button">unconfirmed</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <!-- ============ CALENDAR OF THE YEAR ============ -->
+  <section class="calendar" id="calendar" aria-label="Calendar of the year 2027">
+    <div class="sec-head">
+      <h2>Calendar of the Year <span>MMXXVII</span></h2>
+      <ul class="legend" aria-label="Legend">
+        <li><i class="k-red"></i>Red-letter day</li>
+        <li><i class="k-work"></i>Work begun</li>
+        <li><i class="k-moon"></i>Full moon</li>
+        <li><i class="k-sol"></i>Solstice / equinox</li>
+        <li><i class="k-today"></i>Today's date</li>
+      </ul>
+    </div>
+    <div class="months" id="months"></div>
+    <div class="caption" id="calCaption" aria-live="polite">Tap a marked day.</div>
+    <h3 class="sub-h">Red-Letter Days <small>anniversaries, observed in 2027</small></h3>
+    <ol class="redletters" id="redletters"></ol>
+  </section>
+
+  <!-- ============ DEPARTMENTS ============ -->
+  <section class="dept" id="works">
+    <header class="dept-head">
+      <span class="dept-no">I</span>
+      <h2>Works of the Year</h2>
+      <span class="dept-sub">Projects</span>
+    </header>
+    <div class="dept-body">
+      <div class="copy-slot">One line: what you make</div>
+      <ol class="ledger works" id="worksList"></ol>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><svg viewBox="0 0 120 24"><use href="#sprig"/></svg></div>
+
+  <section class="dept" id="dispatches">
+    <header class="dept-head">
+      <span class="dept-no">II</span>
+      <h2>Dispatches</h2>
+      <span class="dept-sub">from <em>What Hath God Wrought</em></span>
+    </header>
+    <div class="dept-body">
+      <div class="dispatch-groups" id="postList"></div>
+      <a class="more ph" href="#" data-ph="the full Dispatches index">All dispatches →</a>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><svg viewBox="0 0 120 24"><use href="#sprig"/></svg></div>
+
+  <section class="dept" id="register">
+    <header class="dept-head">
+      <span class="dept-no">III</span>
+      <h2>The Register</h2>
+      <span class="dept-sub">Guestbook</span>
+    </header>
+    <div class="dept-body">
+      <div class="copy-slot">One line: invitation to sign</div>
+      <ol class="register-lines" id="registerLines"></ol>
+      <form class="sign" id="signForm" autocomplete="off">
+        <label><span>Name</span><input name="name" maxlength="40" required placeholder="Your name"></label>
+        <label><span>From</span><input name="from" maxlength="40" placeholder="Where you write from"></label>
+        <button type="submit" class="press">Sign the Register</button>
+      </form>
+      <p class="fine">Sketch only: signatures stay on this device.</p>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><svg viewBox="0 0 120 24"><use href="#sprig"/></svg></div>
+
+  <section class="dept" id="author">
+    <header class="dept-head">
+      <span class="dept-no">IV</span>
+      <h2>Of the Author</h2>
+      <span class="dept-sub">About</span>
+    </header>
+    <div class="dept-body author">
+      <figure class="plate">
+        <div class="plate-img"><span>Plate I</span></div>
+        <figcaption>Portrait of the author <small>(to come)</small></figcaption>
+      </figure>
+      <div class="author-text">
+        <div class="copy-slot">A short paragraph: who you are</div>
+        <div class="copy-slot">One line: what you're up to this year</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><svg viewBox="0 0 120 24"><use href="#sprig"/></svg></div>
+
+  <section class="dept" id="correspondence">
+    <header class="dept-head">
+      <span class="dept-no">V</span>
+      <h2>Correspondence</h2>
+      <span class="dept-sub">Contact</span>
+    </header>
+    <div class="dept-body">
+      <div class="copy-slot">How to reach you (reuse old contact copy)</div>
+      <dl class="addr">
+        <div><dt>Letters to</dt><dd><a class="ph" href="#" data-ph="your email address">address to come</a></dd></div>
+        <div><dt>Elsewhere</dt><dd><a class="ph" href="#" data-ph="your profiles elsewhere">links to come</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><svg viewBox="0 0 120 24"><use href="#sprig"/></svg></div>
+
+  <section class="dept" id="neighbours">
+    <header class="dept-head">
+      <span class="dept-no">VI</span>
+      <h2>Neighbours</h2>
+      <span class="dept-sub">Friends</span>
+    </header>
+    <div class="dept-body">
+      <div class="copy-slot">Friends' sites, one per line (from the old friends page)</div>
+      <div class="ring">
+        <a class="ph press" href="#" data-ph="the previous neighbour">← west</a>
+        <span>the lane</span>
+        <a class="ph press" href="#" data-ph="the next neighbour">east →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLOPHON ============ -->
+  <footer class="colophon" id="colophon">
+    <div class="tb-rule" aria-hidden="true"></div>
+    <p><a class="ph" href="#" data-ph="the Colophon">Colophon</a> · set in Space Grotesk · bound by hand with Claude Code</p>
+    <p class="counter">This edition has been consulted <b id="hits">0</b> times on this device.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- shared ornament: a moss sprig, drawn in oxblood -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sprig" viewBox="0 0 120 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M4 12 H52"/>
+        <path d="M52 12 C 60 12, 64 6, 72 6"/>
+        <path d="M52 12 C 60 12, 64 18, 72 18"/>
+        <path d="M14 12 C 18 6, 24 5, 28 6 C 24 9, 19 11, 14 12 Z" fill="currentColor"/>
+        <path d="M26 12 C 30 18, 36 19, 40 18 C 36 15, 31 13, 26 12 Z" fill="currentColor"/>
+        <path d="M38 12 C 42 6, 47 5, 51 6 C 47 9, 43 11, 38 12 Z" fill="currentColor"/>
+      </g>
+      <circle cx="78" cy="12" r="2.4" fill="currentColor"/>
+      <path d="M86 12 H116" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M86 9 H104 M86 15 H98" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script type="module" src="almanac.js"></script>
+</body>
+</html>

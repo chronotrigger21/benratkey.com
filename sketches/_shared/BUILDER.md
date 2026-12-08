@@ -33,10 +33,10 @@ Everything for your sketch lives in `sketches/r1-NN-slug/` (the exact folder is 
 
 ## Check your work
 
-A static server already serves `sketches/` at `http://127.0.0.1:8471/` (do not start another one). Screenshot both sizes and look at them:
+The always-on tailnet gallery server serves `sketches/` at `http://100.121.146.27:8472/` (do not start another one). Screenshot both sizes and look at them:
 
 ```
-. ~/.local/share/ms-playwright/env.sh && node /home/ben/projects/benratkey.com/tools/shot.mjs http://127.0.0.1:8471/r1-NN-slug/ /tmp/claude-1000/-home-ben-projects-benratkey-com/6fd3c025-3aaf-5338-977a-5ed14bdcbfe3/scratchpad/r1-NN/shot --wait 3000
+. ~/.local/share/ms-playwright/env.sh && node /home/ben/projects/benratkey.com/tools/shot.mjs http://100.121.146.27:8472/r1-NN-slug/ /tmp/claude-1000/-home-ben-projects-benratkey-com/6fd3c025-3aaf-5338-977a-5ed14bdcbfe3/scratchpad/r1-NN/shot --wait 3000
 ```
 
 Other builders run at the same time: keep **all** your scratch files (screenshots, test scripts) inside your own `scratchpad/r1-NN/` subfolder, create it first, and never touch anything else in the scratchpad.

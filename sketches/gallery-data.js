@@ -179,7 +179,7 @@ window.GALLERY = [
   "folder": "r1-13-ambience-showcase",
   "title": "Ambience showcase",
   "group": "A",
-  "built": false,
+  "built": true,
   "concept": "",
   "judge": "",
   "tryIt": "",
@@ -218,7 +218,7 @@ window.GALLERY = [
   "folder": "r1-16-the-manual",
   "title": "The manual",
   "group": "B",
-  "built": false,
+  "built": true,
   "concept": "",
   "judge": "",
   "tryIt": "",
@@ -245,12 +245,15 @@ window.GALLERY = [
   "folder": "r1-18-almanac",
   "title": "Yearly almanac",
   "group": "C",
-  "built": false,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "built": true,
+  "concept": "The home page is the current edition of *The Ratkey Almanac, 2027*: one well-ordered almanac page (title block, contents, forecast, tables, a calendar of the year, then six numbered departments). Former editions stand on a shelf above it as cloth-bound spines: the version archive.",
+  "judge": "- Does the almanac voice (oxblood double rules, leader dots, roman-numbered departments, \"Red-Letter Days\", a household census) feel original and modern in Space Grotesk, or too much like a reference book to browse?\n- The shelf as the version archive: is pulling a spine and getting an edition card the right way into old designs? Should the shelf sit at the top (as now) or close the page?\n- The live-ambience Forecast (season + your clock + computed sunrise/sunset → glyph and labels) and Table I (approximate sunrise, sunset, day length, moon phase): delightful, or clutter?\n- Density: is it \"dense but ordered\", or tipping into the magazine-grid feel you dislike?",
+  "tryIt": "Tap a spine on the shelf (tap again, \"Shelve it\", Esc or tap elsewhere to put it back). Tap a marked day on the calendar, or a Red-Letter Day in the list, to read it. On a phone, swipe the month strip sideways (it opens at the current month). Sign the Register. Tap \"unconfirmed\" in the census. Project, post, contact and archive links show a placeholder toast. Visit at different hours and seasons: the forecast sky, glyph and a faint page vignette change.",
+  "shortcuts": "Notable days are anniversaries of the real post dates; the only \"work begun\" date is Unciv controller support (Dec 4, 2026), since brief.md has no launch dates: add the rest. Edition years 2024–2026 have no names yet (copy slots); only 2023 is \"the Courier site\". Sun times are a NOAA-style approximation for lat. 45° N at the middle of the visitor's time zone (labelled approximate); full moons and solstices are approximate too. The 2023 spine and card use the system Courier New where available (falls back to monospace; the headless test browser has neither, so it shows Space Grotesk there). Register entries and the \"consulted N times\" counter are localStorage only. Reduced motion: spine pull, card, ink-in and forecast drift are instant/static.",
+  "shots": {
+   "desktop": "_shots/r1-18-desktop.jpg?v=1796729078",
+   "phone": "_shots/r1-18-phone.jpg?v=1796729078"
+  }
  },
  {
   "id": "r1-19",

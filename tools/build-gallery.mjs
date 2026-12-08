@@ -1,7 +1,7 @@
 // Builds the sketch gallery data and screenshots.
 // Usage: . ~/.local/share/ms-playwright/env.sh && node tools/build-gallery.mjs [--only r1-01,r1-02] [--no-shots]
 // Reads sketches/r1-*/notes.md, screenshots each built sketch (desktop 1440x900, phone 412x915) from the
-// local server on 127.0.0.1:8471 into sketches/_shots/, and writes sketches/gallery-data.js.
+// tailnet gallery server (100.121.146.27:8472) into sketches/_shots/, and writes sketches/gallery-data.js.
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -82,7 +82,7 @@ for (const [folder, title, group] of SKETCHES) {
     ]) {
       const ctx = await browser.newContext({ viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile });
       const page = await ctx.newPage();
-      await page.goto(`http://127.0.0.1:8471/${folder}/`, { waitUntil: "load" });
+      await page.goto(`http://100.121.146.27:8472/${folder}/`, { waitUntil: "load" });
       await page.waitForTimeout(4000);
       await page.screenshot({ path: out, type: "jpeg", quality: 78 });
       await ctx.close();
