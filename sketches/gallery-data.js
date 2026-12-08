@@ -345,11 +345,14 @@ window.GALLERY = [
   "title": "Illuminated manuscript",
   "group": "D",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "concept": "The home page is a single vellum leaf (f. 1r). It sets medieval page architecture (Van de Graaf margins, ruled text block, prickings, rubrics, gilded initials) against a modern grotesk: Space Grotesk throughout, no blackletter. The drolleries in the margins are the navigation.",
+  "judge": "- Does burnished SVG gold (a Space Grotesk \"B\" in a framed square, with diaper ground and an interlaced vine) plus the slow specular sheen feel crafted rather than kitsch?\n- Rubricated lists with line-fillers and alternating ¶ marks: charming, or too busy for a project list?\n- Drolleries as nav (snail → Colophon, mushroom → Mosswick, cards → Hard 17, quill → the blog, manicule → Guestbook, pigeon → Contact, Pepper → About, garter snake → Friends): are they discoverable enough?\n- Phone: the drolleries become inline ornaments between sections, with captions always shown. The manicule turns to point down at the Guestbook.",
+  "tryIt": "Move the mouse around: the gold follows it like a lamp, with a slow, heavy lag. On a phone the sheen sweeps across each initial as you scroll (and follows device tilt where the browser allows it; over plain http it usually doesn't). On load the ivy border grows from the top-left corner (about 7 s). Hover or focus a drollery for its caption. Tap a project, post or drollery to get a tipped-in slip (placeholder panel; Esc or × closes it). The manicule or \"Sign the book\" opens a guestbook form; signatures are saved in localStorage.",
+  "shortcuts": "Slips are placeholders: no project or post pages behind them. The guestbook is local only. The drolleries are quick hand-placed paths: rough, especially the pigeon and the dachshund. The ruling only loosely matches the text baseline. On a phone, the ivy leaves can poke past the leaf edge. Reduced motion: no sheen tracking (one frozen highlight), no vine growth, no tail wag, tongue flick or snake slither.",
+  "shots": {
+   "desktop": "_shots/r1-24-desktop.jpg?v=1796730070",
+   "phone": "_shots/r1-24-phone.jpg?v=1796730070"
+  }
  },
  {
   "id": "r1-25",
@@ -368,7 +371,7 @@ window.GALLERY = [
   "folder": "r1-26-gazette",
   "title": "The Gazette",
   "group": "E",
-  "built": false,
+  "built": true,
   "concept": "",
   "judge": "",
   "tryIt": "",
@@ -380,7 +383,7 @@ window.GALLERY = [
   "folder": "r1-27-memory-card",
   "title": "Memory card",
   "group": "E",
-  "built": false,
+  "built": true,
   "concept": "",
   "judge": "",
   "tryIt": "",
