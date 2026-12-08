@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory card · What Hath God Wrought</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+
+<div class="topbar">
+  <a class="back" href="#" data-placeholder="benratkey.com home">← back to benratkey.com</a>
+  <button class="sound" id="sound" type="button" aria-pressed="false" title="Sound (M)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></g><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="sound-label">sound off</span>
+  </button>
+</div>
+
+<main class="system" id="system">
+  <header class="head">
+    <div class="card-art" aria-hidden="true">
+      <svg viewBox="0 0 40 52"><path d="M4 2h24l8 8v38a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="var(--console-purple)"/><path d="M6 6h20l6 6v10H6z" fill="#7d6ba0"/><g fill="#d9cfa8"><rect x="7" y="40" width="3" height="7" rx="1"/><rect x="12" y="40" width="3" height="7" rx="1"/><rect x="17" y="40" width="3" height="7" rx="1"/><rect x="22" y="40" width="3" height="7" rx="1"/><rect x="27" y="40" width="3" height="7" rx="1"/></g><text id="cardNum" x="19" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#ece3cc" font-family="Space Grotesk, sans-serif">1</text></svg>
+    </div>
+    <div class="head-text">
+      <div class="kicker"><span>MEMORY CARD</span><span class="dot">·</span><span id="slotLabel">SLOT 1</span><span class="dot">·</span><span class="kicker-sub" id="slotSub">posts</span></div>
+      <h1>What Hath God Wrought</h1>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Card slots">
+      <button class="tab" role="tab" data-slot="1" aria-selected="true"><span class="tab-card"></span>SLOT 1</button>
+      <button class="tab" role="tab" data-slot="2" aria-selected="false"><span class="tab-card empty"></span>SLOT 2</button>
+    </nav>
+  </header>
+
+  <div class="meter" aria-label="Block usage">
+    <div class="cells" id="cells"></div>
+    <div class="meter-read"><strong id="used">9</strong> / 15 blocks <span class="free" id="free">6 free</span></div>
+  </div>
+
+  <div class="body">
+    <section class="saves" id="saves" aria-label="Save files"></section>
+    <aside class="details" id="details" aria-live="polite">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="Close details">×</button>
+      <div class="det-inner" id="detInner"></div>
+    </aside>
+  </div>
+
+  <footer class="hints">
+    <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> select</span>
+    <span><kbd>Enter</kbd> load</span>
+    <span><kbd>C</kbd> copy link</span>
+    <span><kbd>[</kbd><kbd>]</kbd> switch slot</span>
+    <span><kbd>M</kbd> sound</span>
+    <span class="est">sizes &amp; playtimes are estimates</span>
+  </footer>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
