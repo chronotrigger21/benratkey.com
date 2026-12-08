@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-09 · Fog-of-war archipelago</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="chart" aria-label="Chart of the archipelago. Places ink in as you visit them." role="img">
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#3a2c1e" stroke-width="1.1"/>
+    </pattern>
+    <clipPath id="sheet-clip"><rect x="0" y="0" width="2400" height="1600"/></clipPath>
+  </defs>
+  <g id="world"></g>
+</svg>
+
+<aside id="log" class="log" aria-label="Ship's log">
+  <button class="log-head" id="log-toggle" aria-expanded="false">
+    <span class="grip" aria-hidden="true"></span>
+    <span class="log-title">Ship's log</span>
+    <span class="progress"><span id="prog-text">0 of 16 places charted</span><span class="ticks" id="ticks" aria-hidden="true"></span></span>
+  </button>
+  <div class="log-body">
+    <div class="log-owner">
+      <h1>Ben Ratkey</h1>
+      <div class="copy-slot">One line: who you are</div>
+    </div>
+    <p class="log-hint">Places ink themselves onto the chart as you visit them. Uncharted ones are still open: tap any of them.</p>
+    <ol class="places" id="places"></ol>
+  </div>
+  <div class="log-tools">
+    <button id="reveal-all" class="tool">Reveal all</button>
+    <button id="reset" class="tool">Reset chart</button>
+  </div>
+</aside>
+
+<section id="card" class="card" aria-live="polite" hidden>
+  <button class="card-close" id="card-close" aria-label="Close">×</button>
+  <div id="card-body"></div>
+</section>
+
+<div class="zoom">
+  <button id="zoom-in" aria-label="Zoom in">+</button>
+  <button id="zoom-out" aria-label="Zoom out">−</button>
+  <button id="zoom-fit" aria-label="Show whole chart" class="fit">all</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
