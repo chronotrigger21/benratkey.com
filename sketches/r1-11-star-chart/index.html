@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-11 Star chart · Ben Ratkey</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>Ben Ratkey</h1>
+    <div class="copy-slot">One line: who you are</div>
+  </header>
+
+  <main class="disc-area">
+    <div class="disc-box" id="discBox">
+      <canvas id="sky" tabindex="0" aria-label="Planisphere. Drag to rotate the star disc; arrow keys also turn it. Tap a star to read it."></canvas>
+    </div>
+    <div class="readout">
+      <button class="key" id="minus" aria-label="One hour earlier">−1 h</button>
+      <div class="when"><span class="when-label">Sky for</span> <span id="when">…</span></div>
+      <button class="key" id="plus" aria-label="One hour later">+1 h</button>
+      <button class="key now" id="now">Now</button>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <section class="card" id="card" aria-live="polite">
+      <div class="card-empty" id="cardEmpty">
+        Tap a star in the window, or pick a constellation below.
+      </div>
+      <div class="card-body" id="cardBody" hidden>
+        <div class="kind" id="cKind"></div>
+        <h2 class="name" id="cName"></h2>
+        <div class="const" id="cConst"></div>
+        <div class="copy-slot" id="cSlot"></div>
+        <div class="card-foot">
+          <a href="#" class="open" id="cOpen">Open →</a>
+          <span class="stub" id="cStub" hidden>page not built in this sketch</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="legend" aria-label="Constellations">
+      <h3>Constellations</h3>
+      <ul id="legend"></ul>
+      <div class="catalogue" id="catalogue"></div>
+    </nav>
+
+    <div class="key-print">
+      <span><i class="k k1"></i>project · brighter = more public</span>
+      <span><i class="k k2"></i>page</span>
+      <span><i class="k k3"></i>post · brighter = newer</span>
+    </div>
+  </aside>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
