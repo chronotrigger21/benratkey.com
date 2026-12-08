@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-20 Commonplace book · benratkey.com sketch</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <div class="book-wrap" id="wrap">
+    <div class="book" id="book">
+      <div class="cover"></div>
+      <div class="pages" id="pages"></div>
+      <div class="ribbon" aria-hidden="true"></div>
+      <div class="elastic" aria-hidden="true"></div>
+      <button class="corner next" id="cNext" aria-label="Turn the page"><span class="gone"></span><span class="fold"></span><span class="lbl"></span></button>
+      <button class="corner prev" id="cPrev" aria-label="Turn back" hidden><span class="gone"></span><span class="fold"></span><span class="lbl"></span></button>
+    </div>
+    <svg class="pencil-prop" viewBox="0 0 300 26" aria-hidden="true">
+      <polygon points="40,3 262,3 262,23 40,23" fill="#6f7446"/>
+      <polygon points="40,3 262,3 262,9 40,9" fill="#8a9058"/>
+      <polygon points="40,17 262,17 262,23 40,23" fill="#565a35"/>
+      <rect x="262" y="2" width="16" height="22" fill="#b9b4ab"/><rect x="266" y="2" width="2" height="22" fill="#d6d2cb"/><rect x="272" y="2" width="2" height="22" fill="#d6d2cb"/>
+      <rect x="278" y="2.5" width="16" height="21" rx="4" fill="#c2443a" opacity=".85"/>
+      <polygon points="40,3 40,23 8,14 8,12" fill="#e2c9a0"/>
+      <polygon points="16,9.5 16,16.5 2,13.4 2,12.6" fill="#3b3a33"/>
+      <text x="120" y="16.5" font-family="Space Grotesk, sans-serif" font-size="8" letter-spacing="2" fill="#e2d5b8" opacity=".8">HB · 2</text>
+    </svg>
+  </div>
+</main>
+
+<button class="pcorner prev" id="pPrev" aria-label="Previous page" hidden><span class="fold"><i></i><b></b></span><span class="lbl"></span></button>
+<button class="pcorner next" id="pNext" aria-label="Next page"><span class="fold"><i></i><b></b></span><span class="lbl"></span></button>
+<div class="pdots" id="dots" aria-hidden="true"></div>
+<div class="hint">tap a clipping to lift it · swipe, arrow keys or the page corner to turn</div>
+
+<div class="overlay" id="ov">
+  <div class="dim"></div>
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

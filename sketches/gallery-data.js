@@ -291,11 +291,14 @@ window.GALLERY = [
   "title": "Commonplace book",
   "group": "C",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "concept": "The home page is an open dot-grid notebook (forest cover, oxblood elastic, olive ribbon) with things taped in: each clipping is a way into the site. Tap one and it lifts off the page toward you with a detail card; turn the page for a second spread.",
+  "judge": "- Do the taped-in objects read as navigation? Projects are polaroid \"screenshots\" (flat placeholder UIs), Guestbook a ticket stub, What Hath God Wrought a newspaper clipping, Contact an envelope, About an index card, Friends a pressed leaf, Colophon an isometric pencil sketch on tracing paper.\n- Margin scrawl without a handwriting font: hand-drawn SVG arrows, circles, stars, checks and a couple of doodles that ink themselves in, plus small Space Grotesk pencil labels. Charming, or does it miss real handwriting?\n- The lift (clipping glides up, flattens, scales; the page dims) and the 3D page turn. Right speed and weight?\n- Breathing room versus \"scrapbook clutter\". Phone turns it into a one-page-at-a-time vertical collage.",
+  "tryIt": "Tap any clipping (×, Esc or tap the dim area to put it back). Turn pages by swiping, with the arrow keys, or by tapping the folded corner (bottom right; bottom left goes back). Phone: one page at a time, folded corners fixed at the bottom of the screen. Hover on desktop lifts clippings slightly.",
+  "shortcuts": "- All \"open\" buttons and post links are placeholders (a toast says so). The guestbook has no form.\n- Screenshots are drawn placeholders, labelled \"screenshot\". The ticket number (No. 000417) is a fake hit-counter nod.\n- Annotations are labels only; the two pencil-outlined boxes and every card's text are copy slots.\n- Page turn is a CSS 3D leaf built from clones of the pages, so the turning page can't be dragged by hand: a swipe triggers the full turn.\n- Phone annotations can wrap awkwardly in narrow gaps. Ribbon and elastic sit above the clippings and can overlap an edge.\n- Reduced motion: no ink-in, no lift glide (the card fades in), and the page swap is instant with a short fade.",
+  "shots": {
+   "desktop": "_shots/r1-20-desktop.jpg?v=1796729950",
+   "phone": "_shots/r1-20-phone.jpg?v=1796729950"
+  }
  },
  {
   "id": "r1-21",
