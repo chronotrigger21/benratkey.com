@@ -35,11 +35,11 @@ window.GALLERY = [
   "folder": "r1-03-dev-mode-archipelago",
   "title": "Dev-mode archipelago",
   "group": "A",
-  "built": false,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
+  "built": true,
+  "concept": "The home page is a slowly drifting sea of cut-card isometric islands, one per part of the site. Tap an island and the camera glides over to it, then a paper card unfolds with what lives there.",
+  "judge": "- Does it read as *cut card stock*? Look at the stacked layers with visible board thickness and lamination lines, the thin coloured sheet on each layer's top edge, the light cut edge, and each tier's shadow falling on the one below.\n- Are the landmarks charming or too small at overview zoom? Projects has one per project (book stack = Memex, playing cards = Hard 17, mushroom house = Mosswick, castle = Unciv, clock tower = Time Travel, airstrip + paper plane = Flight awards, server hut = AI agent, lamp post = Lumiere, flag house = Monoco). Writing is a telegraph office (What Hath God Wrought) and About has a lighthouse.\n- Is a map-like home page intuitive enough? You can reach places by tapping islands, by their labels, or from the \"Chart of the islands\" legend.\n- The sea colour: a muted grey-green paper, kept away from blue so it stays in the moss family.",
+  "tryIt": "Drag to pan (mouse or one finger). Use the wheel or pinch to zoom. Tap an island or its label (or use the chart) to glide there. On Projects, tap a project name to fly to its landmark. To get back out: ×, \"Back to the sea\", tap the open sea, or Escape. The compass recenters the whole chart. Arrow keys pan and +/- zoom. Tapping the sea also leaves a ripple. Small things to find: a paper boat circling the main island, the lighthouse beam, a blinking server light, the campfire, and Pepper (a very small dachshund) on About.",
+  "shortcuts": "- Every \"page\" link is a placeholder and shows a status line instead.\n- Painter's-order sorting is heuristic. A prop can sometimes overlap a tier edge it should sit behind.\n- Phones (portrait) get a taller second layout of the same islands (`atP` in geometry.js), rebuilt when the orientation flips.\n- About 2,200 SVG nodes with blur filters are repainted every frame while the islands bob. That ran at 60 fps headless; I haven't tested it on a real Pixel.\n- Reduced motion turns off bobbing, water drift, the boat, the beam and blinking, and the camera cuts instead of gliding (with a short fade). The panel appears without unfolding.",
   "shots": null
  },
  {
@@ -90,18 +90,21 @@ window.GALLERY = [
   "title": "Endpaper map",
   "group": "A",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "concept": "The home page is the fold-out map inside an adventure novel's cover: an engraved, invented land (\"The Ratkey Lands\") in ink on parchment, with oxblood roads and a title cartouche. Every place name on it is a link: regions are site sections, towns are projects, and small coastal features are blog posts.",
+  "judge": "- Does the engraved line style (hatched hills, ripple coastlines, sea hatching, compass, checkered border) read as crafted and original rather than as a fantasy pastiche?\n- Do the names land? Witty enough, or too cute? E.g. Guestbook Inn, Colophon Lighthouse, Wreck of the Courier (the 2023 site), Toolchain Range (/uses), Now Sound (/now), Award Flight Pass, here be garter snakes.\n- Is it easy enough to find things? Projects sit in the middle, writing on the west coast, about/friends/contact around the edges. Could a first-time visitor find Contact?\n- Phone: it starts zoomed in on the Projects Reach. Is the type size OK, and is \"Whole map\" enough of an overview?",
+  "tryIt": "Drag to pan (it coasts a little after you let go). Pinch or scroll-wheel to zoom; +/− and **Whole map** buttons. Tap any label (or a town's glyph) to open its card; tap the empty map, × or Esc to close. Keyboard: Tab walks the labels in order (the map glides to keep the focused one in view), Enter or Space opens a card, arrows pan, +/− zoom, 0 shows the whole map.",
+  "shortcuts": "- Cards' \"Go there\" links go nowhere (`#`). Every card has a copy slot for Ben's words; the \"what it is\" lines are plain descriptors from the brief.\n- The cartouche's motto is a drawn SVG copy slot, not the shared `.copy-slot` div.\n- Label positions are hand-placed for this content, so new projects or posts would need placing by hand (or a later \"growing\" version).\n- The sheen is a slow CSS gradient sweep over the paper; the grain is a fixed overlay, so it doesn't pan with the map. Both are off or still under reduced motion (camera moves become instant).\n- The desktop card floats beside its place and follows it while you pan; on phones it's a bottom sheet.",
+  "shots": {
+   "desktop": "_shots/r1-07-desktop.jpg?v=1796707452",
+   "phone": "_shots/r1-07-phone.jpg?v=1796707452"
+  }
  },
  {
   "id": "r1-08",
   "folder": "r1-08-book-of-maps",
   "title": "Book of maps",
   "group": "A",
-  "built": false,
+  "built": true,
   "concept": "",
   "judge": "",
   "tryIt": "",
@@ -125,19 +128,22 @@ window.GALLERY = [
   "folder": "r1-10-transit-map",
   "title": "Transit map",
   "group": "A",
-  "built": false,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "built": true,
+  "concept": "The home page is a schematic network map printed on a parchment sheet. Lines are threads of interest (Games, AI, Tools, Writing, plus a thin Life line), stations are projects and posts, interchanges sit where interests cross, and the site's sections are the destination termini.",
+  "judge": "- Does the line assignment feel true to you? Unciv and Hard 17 share a Games+Tools trunk; Memex is where Tools meets Writing (via books); each weekly round up is a change with its topic line (#01 Life, #02 Games, #03 AI); Life is a U that runs from About through Philadelphia and Vibecamp and #01 to Contact. Mosswick, Flight award tracker and Personal AI agent are project termini.\n- Is a transit map intuitive as a home page, or does it read as a diagram you have to study? On a phone you only see part of it at first.\n- Small transit details: the card's \"Change here for…\", per-line ‹ previous / next › stations so you can \"ride\" the network, slow train dots that dwell at stations, the river, the compass.\n- Colours: Games olive, AI muted purple, Tools oxblood, Writing forest, Life sage. Olive, forest and sage are all greens; are they distinct enough?",
+  "tryIt": "Tap a station or its label to open its card. In the card, tap a neighbouring station to ride along the line. Tap a line in the legend to highlight it (the others dim and the camera glides to it); tap it again or press Esc to clear. Drag to pan, pinch or scroll-wheel to zoom, and use + / − / Whole map. Deep link: `#hard17`, `#wr03`, etc.",
+  "shortcuts": "- Layout is hand-placed coordinates, not an automatic schematic layout. Adding a station means editing `STATIONS` and, if needed, a line's points in `main.js`.\n- Post labels on the map are split into two or three lines; the card shows the full title.\n- \"Alight here\" links go to `#id` and only show a \"not built\" note. Every blurb is a copy slot.\n- The phone opens at a mid zoom over the centre of the network rather than the whole map (labels would be about 4 px). \"Whole map\" shows it all.\n- Label placement has no collision avoidance; it was tuned by eye at desktop size.\n- Reduced motion: no trains, no pulsing halo, camera moves are instant.\n- The panel on desktop sits over the sheet's empty bottom-left corner. That only lines up at the \"whole map\" view.",
+  "shots": {
+   "desktop": "_shots/r1-10-desktop.jpg?v=1796707553",
+   "phone": "_shots/r1-10-phone.jpg?v=1796707553"
+  }
  },
  {
   "id": "r1-11",
   "folder": "r1-11-star-chart",
   "title": "Star chart",
   "group": "A",
-  "built": false,
+  "built": true,
   "concept": "",
   "judge": "",
   "tryIt": "",

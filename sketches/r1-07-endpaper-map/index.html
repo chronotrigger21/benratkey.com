@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-07 Endpaper map · benratkey.com</title>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Map of benratkey.com">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg" role="application" aria-roledescription="map"
+       aria-label="An engraved map of the Ratkey Lands. Every label is a link. Drag to pan, scroll or pinch to zoom.">
+    <defs id="defs"></defs>
+    <g id="world"></g>
+  </svg>
+  <div class="sheen" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</main>
+
+<p class="hint" id="hint">Drag to wander · every label is a link</p>
+
+<div class="controls" role="group" aria-label="Map controls">
+  <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+  <button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
+  <button type="button" id="whole" class="wide">
+    <svg viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 9 Q7 4 10 7 T16 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    Whole map
+  </button>
+</div>
+
+<aside id="card" class="card" role="dialog" aria-modal="false" aria-labelledby="cardName" hidden>
+  <button type="button" class="card-close" id="cardClose" aria-label="Close">&times;</button>
+  <p class="card-kind" id="cardKind"></p>
+  <h2 class="card-name" id="cardName"></h2>
+  <p class="card-what" id="cardWhat"></p>
+  <div class="copy-slot" id="cardSlot"></div>
+  <a class="card-go" id="cardGo" href="#">Go there &rarr;</a>
+</aside>
+
+<script type="module" src="map.js"></script>
+</body>
+</html>

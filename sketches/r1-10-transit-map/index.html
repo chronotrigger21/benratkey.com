@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Ratkey · Network map (r1-10 sketch)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="map" aria-label="Transit-style map of the site. Lines are interests, stations are projects and posts.">
+  <defs>
+    <clipPath id="sheet-clip"><rect x="0" y="40" width="1720" height="920"/></clipPath>
+    <filter id="sheet-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#3a2e18" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <g id="world"></g>
+</svg>
+
+<header id="panel">
+  <div class="brand">
+    <div class="eyebrow">benratkey.com <span class="dot">·</span> network map</div>
+    <h1>Ben Ratkey</h1>
+    <div class="copy-slot">One line: who you are</div>
+    <div class="edition">Edition December 2026 · not to scale</div>
+  </div>
+  <div class="legend">
+    <div class="legend-title">Lines <span class="hint">tap to follow</span></div>
+    <div class="line-list" id="line-list"></div>
+    <div class="key" aria-hidden="true">
+      <span><svg viewBox="0 0 30 16"><path d="M2 10H28M15 10V3" stroke="#2f3b26" stroke-width="4"/></svg>Station</span>
+      <span><svg viewBox="0 0 30 16"><path d="M2 8H28" stroke="#2f3b26" stroke-width="4"/><circle cx="15" cy="8" r="5.5" fill="#f4ecda" stroke="#2a2a22" stroke-width="2"/></svg>Change</span>
+      <span><svg viewBox="0 0 30 16"><rect x="3" y="3" width="24" height="10" rx="3" fill="#2a2a22"/></svg>Section</span>
+    </div>
+  </div>
+</header>
+
+<div class="zoom" role="group" aria-label="Map zoom">
+  <button data-zoom="in" aria-label="Zoom in">+</button>
+  <button data-zoom="out" aria-label="Zoom out">−</button>
+  <button data-zoom="fit" aria-label="Whole map" class="fit">Whole map</button>
+</div>
+
+<aside id="card" hidden aria-live="polite">
+  <button class="close" aria-label="Close">×</button>
+  <div class="card-kind"></div>
+  <h2 class="card-name"></h2>
+  <div class="card-lines"></div>
+  <div class="copy-slot card-copy"></div>
+  <div class="rides"></div>
+  <a class="alight" href="#">Alight here <span aria-hidden="true">›</span></a>
+  <p class="alight-note" hidden>This stop’s page isn’t built in the sketch.</p>
+</aside>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
