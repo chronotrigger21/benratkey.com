@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ben Ratkey · the embroidered strip</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="#">Ben Ratkey</a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="band" id="band" aria-label="Embroidered timeline, 2021 to now. Scroll or drag sideways." tabindex="0">
+      <div class="roll" id="roll">
+        <div class="roll-shadow" id="rollShadow"></div>
+        <svg id="strip" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Embroidered strip of projects and posts"></svg>
+      </div>
+    </div>
+
+    <div class="tag" id="tag" hidden>
+      <div class="tag-string"></div>
+      <div class="tag-card" id="tagCard">
+        <span class="eyelet" aria-hidden="true"></span>
+        <button class="tag-close" id="tagClose" aria-label="Close tag">×</button>
+        <div class="tag-body" id="tagBody"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="ruler" id="ruler" aria-label="Year ruler: tap or drag to travel">
+      <svg id="rulerSvg" preserveAspectRatio="none"></svg>
+      <div class="ruler-labels" id="rulerLabels"></div>
+      <div class="ruler-win" id="rulerWin"></div>
+    </div>
+    <p class="hint"><span>Scroll or drag to travel</span><span>Pull a thread, or tap its tassel</span></p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
