@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Ratkey · growing world (r1-04)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root {
+    --sea: #b4c2b4;
+    --sea-deep: #9fb0a1;
+    --panel: rgba(239, 230, 210, 0.94);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sea); color: var(--ink); font-family: var(--font); }
+  body::after { /* laid-paper grain over everything, no network */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: .32; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  #world { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+  #world.dragging { cursor: grabbing; }
+
+  /* ---------- header ---------- */
+  header {
+    position: fixed; top: 14px; left: 14px; z-index: 10; max-width: min(360px, calc(100vw - 28px));
+    background: var(--panel); border-radius: 4px; padding: 12px 14px 10px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.05), 3px 5px 0 rgba(60,45,20,.16);
+  }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: baseline; gap: .5em; }
+  header h1 small { font-weight: 400; font-size: .72rem; color: var(--olive); letter-spacing: .04em; }
+  header .copy-slot { margin: 8px 0; font-size: .78rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .82rem; }
+  nav a { color: var(--forest); text-decoration: none; border-bottom: 1.5px solid transparent; }
+  nav a:hover, nav a:focus-visible { border-color: var(--oxblood); outline: none; }
+  .legend { display: flex; gap: 12px; margin-top: 8px; font-size: .7rem; color: var(--olive); align-items: center; flex-wrap: wrap; }
+  .legend svg { vertical-align: -3px; }
+
+  /* ---------- time bar ---------- */
+  #timebar {
+    position: fixed; z-index: 10; left: 50%; bottom: 14px; transform: translateX(-50%);
+    width: min(620px, calc(100vw - 20px));
+    background: var(--panel); border-radius: 4px; padding: 8px 10px 9px;
+    box-shadow: 3px 5px 0 rgba(60,45,20,.16);
+  }
+  #readout { font-size: .76rem; display: flex; gap: 8px; align-items: baseline; min-height: 1.3em; white-space: nowrap; overflow: hidden; }
+  #readout b { font-weight: 700; color: var(--oxblood); }
+  #readout span { overflow: hidden; text-overflow: ellipsis; }
+  .row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .btn {
+    font: inherit; font-size: .9rem; min-width: 36px; height: 34px; padding: 0 10px;
+    background: var(--kraft-light); color: var(--ink); border: 0; border-radius: 3px;
+    box-shadow: 0 3px 0 var(--kraft-dark); cursor: pointer; transition: transform var(--t-press), box-shadow var(--t-press);
+  }
+  .btn:active, .btn.on { transform: translateY(3px); box-shadow: 0 0 0 var(--kraft-dark); }
+  .btn:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+  .btn.add { background: var(--sage); box-shadow: 0 3px 0 var(--olive); white-space: nowrap; }
+  .track { position: relative; flex: 1; height: 34px; }
+  .ticks { position: absolute; left: 9px; right: 9px; top: 2px; height: 12px; }
+  .ticks i { position: absolute; top: 2px; width: 6px; height: 6px; margin-left: -3px; background: var(--olive); opacity: .35; transition: opacity .3s; }
+  .ticks i.post { border-radius: 50%; background: var(--kraft-dark); }
+  .ticks i.fake { background: var(--oxblood); border-radius: 50%; }
+  .ticks i.on { opacity: 1; }
+  .ticks em { position: absolute; top: 20px; font-size: .58rem; font-style: normal; color: var(--olive); transform: translateX(-50%); pointer-events: none; }
+  input[type=range] { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; margin: 0; height: 20px; background: transparent; -webkit-appearance: none; appearance: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 3px; background: var(--kraft-dark); border-radius: 2px; }
+  input[type=range]::-moz-range-track { height: 3px; background: var(--kraft-dark); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; background: var(--oxblood); border-radius: 2px; transform: rotate(45deg); box-shadow: 2px 2px 0 rgba(0,0,0,.2); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--oxblood); border: 0; border-radius: 2px; }
+
+  #grow { display: none; margin-top: 8px; gap: 6px; align-items: center; flex-wrap: wrap; }
+  #grow.open { display: flex; }
+  #grow input { flex: 1; min-width: 150px; font: inherit; font-size: .85rem; height: 34px; padding: 0 8px; border: 1.5px solid var(--kraft-dark); border-radius: 3px; background: #f7f1e3; color: var(--ink); }
+  #grow p { width: 100%; margin: 2px 0 0; font-size: .68rem; color: var(--olive); }
+  #grow p code { font-family: ui-monospace, monospace; color: var(--oxblood); }
+
+  /* ---------- card ---------- */
+  #card {
+    position: fixed; z-index: 10; right: 14px; top: 14px; width: 290px;
+    background: var(--panel); border-radius: 4px; padding: 12px 14px;
+    box-shadow: 3px 5px 0 rgba(60,45,20,.16);
+    transform-origin: 50% 0; transition: transform 260ms var(--ease-glide), opacity 200ms;
+  }
+  #card.hidden { opacity: 0; transform: perspective(500px) rotateX(-70deg); pointer-events: none; }
+  #card .kind { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--olive); }
+  #card h2 { margin: 3px 0 2px; font-size: 1.15rem; line-height: 1.2; }
+  #card .date { font-size: .78rem; color: var(--kraft-dark); margin-bottom: 8px; }
+  #card .date i { font-style: normal; color: var(--oxblood); }
+  #card .copy-slot { margin: 6px 0 10px; }
+  #card a.open { color: var(--oxblood); font-size: .85rem; font-weight: 600; text-decoration: none; }
+  #card .seed { margin-top: 8px; font-size: .64rem; color: var(--olive); font-family: ui-monospace, monospace; }
+  #card .x { position: absolute; right: 6px; top: 4px; background: none; border: 0; font: inherit; font-size: 1.1rem; color: var(--olive); cursor: pointer; padding: 4px 8px; }
+
+  /* tiny hover/tap label pinned to a landmark */
+  #tag {
+    position: fixed; z-index: 9; pointer-events: none; font-size: .72rem; font-weight: 600; white-space: nowrap;
+    background: var(--ink); color: var(--parchment); padding: 3px 7px; border-radius: 2px;
+    transform: translate(-50%, calc(-100% - 10px)); transition: opacity .15s; opacity: 0;
+  }
+  #tag::after { content: ""; position: absolute; left: 50%; bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+  #tag.show { opacity: 1; }
+
+  #toast { position: fixed; z-index: 11; left: 50%; top: 18px; transform: translate(-50%, -8px); background: var(--ink); color: var(--parchment); font-size: .8rem; padding: 7px 12px; border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- SVG world ---------- */
+  .pop  { transform-box: fill-box; transform-origin: 50% 100%; animation: pop 720ms cubic-bezier(.3,1.55,.5,1) both; animation-delay: var(--d, 0ms); }
+  .rise { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 620ms cubic-bezier(.25,1.3,.5,1) both; animation-delay: var(--d, 0ms); }
+  @keyframes pop  { from { transform: scale(.85, 0); } to { transform: none; } }
+  @keyframes rise { from { transform: scaleY(0); opacity: .3; } to { transform: none; opacity: 1; } }
+  .shfade { animation: shfade 700ms ease-out 450ms both; }
+  @keyframes shfade { from { opacity: 0; } }
+  .waves { animation: drift 9s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(14px, 3px); } }
+  .boat { animation: bob 4.5s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translate(-6px, 2px) rotate(-2deg); } }
+  .flutter { transform-box: fill-box; transform-origin: 0 50%; animation: flutter 3.2s ease-in-out infinite alternate; }
+  @keyframes flutter { to { transform: skewY(-9deg) scaleX(.9); } }
+  g.hl polygon.t { filter: brightness(1.1) saturate(1.1); }
+  g.p.hl { transform: translateY(-3px); transition: transform .2s; }
+  #land g[data-id], #props g[data-id] { cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pop, .rise, .shfade, .waves, .boat, .flutter { animation: none !important; }
+    #card { transition: opacity 150ms; }
+    #card.hidden { transform: none; }
+  }
+
+  /* ---------- phone ---------- */
+  @media (max-width: 700px) {
+    header { top: 8px; left: 8px; right: 8px; max-width: none; padding: 9px 11px 8px; }
+    header h1 { font-size: 1.02rem; }
+    header .copy-slot { margin: 6px 0; padding: .4em .6em; }
+    .legend { display: none; }
+    #card { left: 8px; right: 8px; top: auto; bottom: calc(var(--bar-h, 90px) + 16px); width: auto; }
+    #timebar { bottom: 8px; padding: 7px 8px 8px; }
+    .btn { min-width: 34px; padding: 0 8px; }
+  }
+</style>
+</head>
+<body>
+<svg id="world" xmlns="http://www.w3.org/2000/svg" aria-label="A papercraft island grown from Ben's projects and posts">
+  <g id="cam">
+    <g id="waves" class="waves"></g>
+    <g id="shadow" opacity=".2"></g>
+    <g id="land"></g>
+    <g id="boat"></g>
+  </g>
+</svg>
+
+<header>
+  <h1>Ben Ratkey</h1>
+  <div class="copy-slot">One line: who you are</div>
+  <nav>
+    <a href="#" data-go="project">Projects</a>
+    <a href="#" data-go="post">Writing</a>
+    <a href="#" data-go="Guestbook">Guestbook</a>
+    <a href="#" data-go="About">About</a>
+    <a href="#" data-go="Contact">Contact</a>
+  </nav>
+  <div class="legend">
+    <span><svg width="14" height="12" viewBox="0 0 14 12"><path d="M1 6 7 1l6 5v5H1z" fill="#7a2e28"/></svg> town = project</span>
+    <span><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 12 8 1l8 11z" fill="#6f7446"/></svg> hill = post</span>
+    <span>older ↖ ↘ newer</span>
+  </div>
+</header>
+
+<aside id="card" class="hidden" aria-live="polite"></aside>
+<div id="tag"></div>
+<div id="toast"></div>
+
+<div id="timebar">
+  <div id="readout"></div>
+  <div class="row">
+    <button class="btn" id="prev" aria-label="Previous item">‹</button>
+    <div class="track">
+      <div class="ticks" id="ticks"></div>
+      <input type="range" id="slider" min="0" max="18" step="1" value="18" aria-label="Replay the world growing">
+    </div>
+    <button class="btn" id="next" aria-label="Next item">›</button>
+    <button class="btn" id="play" aria-label="Replay from the start">▶</button>
+    <button class="btn add" id="addBtn" aria-expanded="false">+ post</button>
+  </div>
+  <form id="grow" autocomplete="off">
+    <input id="title" maxlength="80" placeholder="Type a post title" aria-label="Fake post title">
+    <button class="btn add" type="submit">Grow hill</button>
+    <p>Fake, not saved. Same title, same hill: <code id="seedOut">seed —</code></p>
+  </form>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

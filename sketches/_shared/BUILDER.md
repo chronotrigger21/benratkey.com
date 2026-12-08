@@ -18,7 +18,7 @@ Everything for your sketch lives in `sketches/r1-NN-slug/` (the exact folder is 
 
 ## Content rules (non-negotiable)
 
-- **Never write prose in Ben's voice.** Anywhere real copy goes (a bio, an intro, a project blurb, a post excerpt), put a copy slot: `<div class="copy-slot">One line: who you are</div>`. Keep prompts short and sparse. Labels, navigation words, project names, post titles and dates are fine to fill in.
+- **Never write prose in Ben's voice.** Anywhere real copy goes (a bio, an intro, a project blurb, a post excerpt), put a copy slot: `<div class="copy-slot">One line: who you are</div>`. Keep prompts short and sparse. Taglines, subtitles and mottos under the site name count as copy too: use a slot, don't invent one. Labels, navigation words, project names, post titles and dates are fine to fill in.
 - Use the **real** project names and post titles from brief.md (no lorem ipsum). Projects: Memex, Hard 17, Mosswick, Monoco, Lumiere, Flight award tracker, Personal AI agent, Time Travel, Unciv controller support. Site sections: Projects, Writing ("What Hath God Wrought"), Guestbook, About, Contact, Friends, Colophon.
 - Links can go to `#` or show a placeholder panel: this is the home page only. But every place the concept says is reachable must be reachable and visibly respond.
 
@@ -36,8 +36,10 @@ Everything for your sketch lives in `sketches/r1-NN-slug/` (the exact folder is 
 A static server already serves `sketches/` at `http://127.0.0.1:8471/` (do not start another one). Screenshot both sizes and look at them:
 
 ```
-. ~/.local/share/ms-playwright/env.sh && node /home/ben/projects/benratkey.com/tools/shot.mjs http://127.0.0.1:8471/r1-NN-slug/ /tmp/claude-1000/-home-ben-projects-benratkey-com/6fd3c025-3aaf-5338-977a-5ed14bdcbfe3/scratchpad/r1-NN --wait 3000
+. ~/.local/share/ms-playwright/env.sh && node /home/ben/projects/benratkey.com/tools/shot.mjs http://127.0.0.1:8471/r1-NN-slug/ /tmp/claude-1000/-home-ben-projects-benratkey-com/6fd3c025-3aaf-5338-977a-5ed14bdcbfe3/scratchpad/r1-NN/shot --wait 3000
 ```
+
+Other builders run at the same time: keep **all** your scratch files (screenshots, test scripts) inside your own `scratchpad/r1-NN/` subfolder, create it first, and never touch anything else in the scratchpad.
 
 It prints console errors, failed requests and page errors; fix them all. Then view `...-desktop.png` and `...-phone.png` with the Read tool. WebGL runs via SwiftShader there (slow but correct). To test an interaction (a click, a toggle), write a small throwaway Playwright script in the scratchpad modeled on `tools/shot.mjs`. Delete your scratch PNGs when done. Don't leave any process running.
 

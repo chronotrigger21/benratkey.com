@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>benratkey.com · the bound book (r1-17)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<main class="desk">
+  <div class="stage" id="stage">
+    <div class="book" id="book" aria-live="polite"></div>
+  </div>
+  <nav class="controls" aria-label="Book controls">
+    <button type="button" class="btn" id="prev" aria-label="Previous page">‹</button>
+    <button type="button" class="btn btn-toc" id="toc">Contents</button>
+    <span class="where" id="where">Cover</span>
+    <button type="button" class="btn" id="next" aria-label="Next page">›</button>
+  </nav>
+  <p class="hint" id="hint">drag a page corner · swipe · ← →</p>
+</main>
+<script type="module" src="book.js"></script>
+</body>
+</html>

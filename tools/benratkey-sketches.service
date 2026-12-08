@@ -1,0 +1,18 @@
+# User unit: tailnet-only static server for the benratkey.com sketch gallery.
+# Install: cp tools/benratkey-sketches.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now benratkey-sketches
+[Unit]
+Description=benratkey.com sketch gallery (tailnet only, port 8472)
+After=default.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m http.server 8472 --bind 100.121.146.27 --directory %h/projects/benratkey.com/sketches
+Restart=always
+RestartSec=10
+Nice=10
+MemoryMax=96M
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

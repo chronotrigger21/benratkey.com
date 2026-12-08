@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>r1-01 Papercraft archipelago · benratkey.com sketch</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg id="sea" aria-label="A sea of papercraft islands. Use the chart to visit each one." role="application"></svg>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="slip">
+    <h1>Ben Ratkey</h1>
+    <div class="copy-slot">One line: who you are</div>
+    <p class="how">Drag to drift · tap an island</p>
+  </header>
+
+  <nav class="chart" aria-label="Islands">
+    <p class="chart-title">Chart of the islands</p>
+    <ul></ul>
+  </nav>
+
+  <button class="compass" aria-label="Back to the whole chart" title="Back to the whole chart">
+    <svg viewBox="-30 -30 60 60" aria-hidden="true">
+      <circle r="26" class="c-sh" cx="1.5" cy="2.5"/>
+      <circle r="26" class="c-card"/>
+      <circle r="19" class="c-ring"/>
+      <path class="c-n" d="M0 -22 L5 0 L0 -3 Z"/><path class="c-n2" d="M0 -22 L-5 0 L0 -3 Z"/>
+      <path class="c-s" d="M0 22 L5 0 L0 3 Z"/><path class="c-s2" d="M0 22 L-5 0 L0 3 Z"/>
+      <path class="c-e" d="M22 0 L0 4 L3 0 Z M-22 0 L0 -4 L-3 0 Z"/>
+      <text y="-9.5" x="9" class="c-t">N</text>
+    </svg>
+  </button>
+
+  <aside id="panel" aria-hidden="true" aria-labelledby="panel-title" role="dialog">
+    <div class="leaf head">
+      <p class="kicker"></p>
+      <h2 id="panel-title"></h2>
+      <p class="sub"></p>
+      <button class="close" aria-label="Back to the sea">×</button>
+    </div>
+    <div class="leaf body">
+      <p class="hint"></p>
+      <ul class="items"></ul>
+      <div class="leaf foot">
+        <div class="slot"></div>
+        <div class="row">
+          <a href="#" class="btn visit"></a>
+          <button class="btn ghost back">← Back to the sea</button>
+        </div>
+        <p class="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

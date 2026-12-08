@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>benratkey.com · sketch round 1</title>
+<link rel="stylesheet" href="_shared/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { background: var(--parchment); color: var(--ink); }
+  body { margin: 0; font-family: var(--font); line-height: 1.45; }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--parchment) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--parchment-deep);
+    padding: 14px clamp(14px, 4vw, 40px);
+    display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  }
+  h1 { font-size: 1.1rem; margin: 0; font-weight: 600; color: var(--forest); letter-spacing: -0.01em; }
+  h1 small { font-weight: 400; color: var(--olive); }
+  .tally { font-size: 0.85rem; color: var(--olive); }
+  .spacer { flex: 1; }
+  .filters { display: flex; gap: 4px; }
+  button, .btn {
+    font: inherit; font-size: 0.85rem; cursor: pointer;
+    border: 1px solid var(--olive); color: var(--forest); background: var(--parchment);
+    border-radius: 7px; padding: 6px 11px;
+    box-shadow: 0 2px 0 var(--olive);
+    transition: transform var(--t-press), box-shadow var(--t-press);
+    text-decoration: none; display: inline-block;
+  }
+  button:active, .btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--olive); }
+  button[aria-pressed="true"] { background: var(--forest); color: var(--parchment); }
+  .primary { background: var(--oxblood); border-color: var(--oxblood); color: var(--parchment); box-shadow: 0 2px 0 #4d1c18; }
+  main { padding: 10px clamp(14px, 4vw, 40px) 80px; max-width: 1500px; margin: 0 auto; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--olive); margin: 34px 0 12px; font-weight: 600; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); }
+  .card {
+    background: #f7f0df; border: 1px solid var(--parchment-deep); border-radius: 12px;
+    padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 1px 0 var(--parchment-deep), 0 6px 18px -12px var(--card-shadow);
+  }
+  .card[data-rating="star"] { border-color: var(--oxblood); box-shadow: 0 0 0 2px color-mix(in srgb, var(--oxblood) 35%, transparent); }
+  .card[data-rating="no"] { opacity: 0.62; }
+  .shots { display: grid; grid-template-columns: 1fr 0.32fr; gap: 8px; align-items: start; }
+  .shots a { display: block; border-radius: 6px; overflow: hidden; background: var(--parchment-deep); line-height: 0; }
+  .shots img { width: 100%; height: auto; display: block; }
+  .shots .desk { aspect-ratio: 1440 / 900; }
+  .shots .phone { aspect-ratio: 412 / 915; }
+  .pending {
+    aspect-ratio: 1440 / 900; grid-column: 1 / -1; display: grid; place-items: center;
+    border: 1.5px dashed var(--sage); border-radius: 6px; color: var(--olive); font-size: 0.85rem;
+  }
+  .title { display: flex; align-items: baseline; gap: 8px; }
+  .title b { font-weight: 600; color: var(--forest); font-size: 1.02rem; }
+  .title code { font-family: var(--font); font-size: 0.78rem; color: var(--olive); }
+  .title .open { margin-left: auto; }
+  .concept { font-size: 0.88rem; margin: 0; color: var(--ink); }
+  details { font-size: 0.82rem; color: var(--forest); }
+  details summary { cursor: pointer; color: var(--olive); }
+  details p { margin: 6px 0 0; white-space: pre-line; }
+  .rate { display: flex; gap: 6px; align-items: center; }
+  .rate button { min-width: 44px; font-size: 1rem; padding: 6px 10px; }
+  textarea {
+    font: inherit; font-size: 0.85rem; width: 100%; min-height: 2.6em; resize: vertical;
+    border: 1px solid var(--parchment-deep); border-radius: 7px; padding: 7px 9px; background: var(--parchment); color: var(--ink);
+  }
+  #out {
+    position: fixed; inset: auto 12px 12px 12px; z-index: 9; max-width: 720px; margin: 0 auto;
+    background: var(--forest); color: var(--parchment); padding: 12px; border-radius: 12px;
+    box-shadow: 0 10px 40px -10px #000a; display: none;
+  }
+  #out.show { display: block; }
+  #out textarea { min-height: 11em; background: var(--night-2); color: var(--night-cream); border-color: var(--olive); }
+  #out .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.85rem; }
+  #out button { background: var(--parchment); }
+</style>
+</head>
+<body>
+<header>
+  <h1>benratkey.com <small>· sketch round 1</small></h1>
+  <span class="tally" id="tally"></span>
+  <span class="spacer"></span>
+  <div class="filters" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="todo">Unrated</button>
+    <button data-f="star">★</button>
+    <button data-f="yes">✓</button>
+    <button data-f="no">✗</button>
+  </div>
+  <button class="primary" id="copy">Copy results</button>
+</header>
+<main id="main"></main>
+<div id="out" role="dialog" aria-label="Results">
+  <div class="row"><span id="outmsg">Copied.</span><span class="spacer"></span><button id="close">Close</button></div>
+  <textarea id="outtext" readonly></textarea>
+</div>
+<script src="gallery-data.js"></script>
+<script>
+  const GROUPS = {
+    A: "A · Papercraft and geography",
+    B: "B · Handheld console",
+    C: "C · Paper book",
+    D: "D · Handmade, medieval-adjacent",
+    E: "E · Blog treatments and layers",
+  };
+  const MARK = { star: "★", yes: "✓", no: "✗" };
+  const KEY = "brk-sketch-r1";
+  const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+  let filter = "all";
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function render() {
+    const main = document.getElementById("main");
+    main.innerHTML = "";
+    const data = window.GALLERY || [];
+    let built = 0, rated = 0;
+    for (const d of data) { if (d.built) built++; if (state[d.id]?.r) rated++; }
+    document.getElementById("tally").textContent = `${built}/${data.length} built · ${rated} rated`;
+    for (const [g, label] of Object.entries(GROUPS)) {
+      const items = data.filter((d) => d.group === g).filter((d) => {
+        const r = state[d.id]?.r;
+        return filter === "all" || (filter === "todo" ? !r && d.built : r === filter);
+      });
+      if (!items.length) continue;
+      const h = document.createElement("h2"); h.textContent = label; main.append(h);
+      const grid = document.createElement("div"); grid.className = "grid"; main.append(grid);
+      for (const d of items) grid.append(card(d));
+    }
+  }
+
+  function card(d) {
+    const s = state[d.id] || {};
+    const el = document.createElement("article");
+    el.className = "card";
+    if (s.r) el.dataset.rating = s.r;
+    const href = `${d.folder}/`;
+    const shots = d.shots
+      ? `<a class="desk" href="${href}" aria-label="Open ${esc(d.title)}"><img loading="lazy" src="${d.shots.desktop}" alt="${esc(d.title)}, desktop"></a>
+         <a class="phone" href="${href}" aria-label="Open ${esc(d.title)}"><img loading="lazy" src="${d.shots.phone}" alt="${esc(d.title)}, phone"></a>`
+      : `<div class="pending">${d.built ? "Built · screenshot pending" : "Still being built"}</div>`;
+    const more = [["Judge", d.judge], ["Try", d.tryIt], ["Shortcuts", d.shortcuts]]
+      .filter(([, v]) => v).map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join("");
+    el.innerHTML = `
+      <div class="shots">${shots}</div>
+      <div class="title"><code>${d.id}</code><b>${esc(d.title)}</b>${d.built ? `<a class="btn open" href="${href}">Open →</a>` : ""}</div>
+      ${d.concept ? `<p class="concept">${esc(d.concept)}</p>` : ""}
+      ${more ? `<details><summary>What to judge, how to try it</summary>${more}</details>` : ""}
+      ${d.built ? `<div class="rate">
+        ${Object.entries(MARK).map(([k, m]) => `<button data-r="${k}" aria-pressed="${s.r === k}" aria-label="${k}">${m}</button>`).join("")}
+      </div>
+      <textarea placeholder="Note" aria-label="Note for ${esc(d.title)}">${esc(s.n || "")}</textarea>` : ""}`;
+    el.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => {
+      const cur = state[d.id] || {};
+      cur.r = cur.r === b.dataset.r ? undefined : b.dataset.r;
+      state[d.id] = cur; save();
+      el.querySelectorAll("[data-r]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.r === cur.r));
+      if (cur.r) el.dataset.rating = cur.r; else delete el.dataset.rating;
+      const data = window.GALLERY;
+      document.getElementById("tally").textContent =
+        `${data.filter((x) => x.built).length}/${data.length} built · ${data.filter((x) => state[x.id]?.r).length} rated`;
+    }));
+    el.querySelector("textarea")?.addEventListener("input", (e) => {
+      state[d.id] = { ...(state[d.id] || {}), n: e.target.value }; save();
+    });
+    return el;
+  }
+
+  document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    render();
+  }));
+
+  function results() {
+    return (window.GALLERY || []).filter((d) => d.built).map((d) => {
+      const s = state[d.id] || {};
+      const note = (s.n || "").trim().replace(/\s*\n\s*/g, " / ");
+      return `${d.id} ${d.title}: ${s.r ? MARK[s.r] : "?"}${note ? ` - ${note}` : ""}`;
+    }).join("\n");
+  }
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const text = results();
+    const ta = document.getElementById("outtext");
+    ta.value = text;
+    document.getElementById("out").classList.add("show");
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch {}
+    if (!ok) { ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch {} }
+    document.getElementById("outmsg").textContent = ok ? "Copied to clipboard. Paste it to Claude." : "Select all and copy this text.";
+  });
+  document.getElementById("close").addEventListener("click", () => document.getElementById("out").classList.remove("show"));
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diorama on a table · benratkey.com sketch r1-02</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #3a3126; }
+  body { font-family: var(--font); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; }
+
+  #stage { position: fixed; inset: 0; touch-action: none; display: block; width: 100%; height: 100%; cursor: grab; }
+  #stage.hovering { cursor: pointer; }
+  #stage.dragging { cursor: grabbing; }
+
+  /* soft lamp vignette over the table */
+  .vignette { position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 95% at 50% 46%, transparent 52%, rgba(25,18,10,.42) 100%); }
+  .fade { position: fixed; inset: 0; pointer-events: none; background: #3a3126; opacity: 0; transition: opacity 180ms linear; }
+  .fade.on { opacity: 1; }
+
+  /* ---------- name card (top left) ---------- */
+  .placard { position: fixed; top: 18px; left: 18px; max-width: 290px; padding: 14px 16px 14px;
+    background: var(--parchment); border-radius: 2px; transform: rotate(-1.2deg);
+    box-shadow: 0 1px 0 #d8caa9, 0 2px 0 #cfbf9c, 0 10px 22px rgba(20,12,4,.35); }
+  .placard .site { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); }
+  .placard h1 { margin: 4px 0 10px; font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1; color: var(--forest); }
+  .placard .copy-slot { color: var(--ink); font-size: 12px; }
+  .placard .hint { margin: 10px 0 0; font-size: 11px; color: var(--olive); letter-spacing: .02em; }
+
+  /* ---------- floating building tags ---------- */
+  #tags { position: fixed; inset: 0; pointer-events: none; }
+  .tag { position: absolute; left: 0; top: 0; pointer-events: auto; border: 0; padding: 0; background: none; cursor: pointer;
+    transform: translate(-50%, -100%); transition: opacity 400ms var(--ease-glide); }
+  .tag .lbl { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px; background: var(--parchment);
+    border-radius: 2px 3px 3px 2px; font-size: 11px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; color: var(--forest);
+    box-shadow: 0 1px 0 #cdbd98, 0 4px 10px rgba(20,12,4,.28); transition: transform 220ms var(--ease-glide), background 220ms; }
+  .tag .lbl::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #3a3126; box-shadow: inset 0 0 0 1px #6b5c44; }
+  .tag .lbl i { font-style: normal; }
+  .tag .lbl b { font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; color: var(--oxblood); }
+  .tag .stem { display: block; width: 1px; height: 16px; margin: 0 auto; background: rgba(239,230,210,.75); }
+  .tag:hover .lbl, .tag.hot .lbl { transform: translateY(-3px) rotate(-1.5deg); background: #fff8e8; }
+  .tag:focus-visible { outline: none; }
+  .tag:focus-visible .lbl { outline: 2px solid var(--lamp); outline-offset: 2px; }
+  body.focused .tag { opacity: 0; pointer-events: none; }
+
+  /* ---------- index tabs (bottom) ---------- */
+  .index { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px;
+    max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; transition: opacity 500ms var(--ease-glide), transform 500ms var(--ease-glide); }
+  .index::-webkit-scrollbar { display: none; }
+  .index button { flex: none; border: 0; cursor: pointer; padding: 8px 12px 9px; background: var(--kraft-light); border-radius: 3px;
+    font-size: 12px; font-weight: 500; color: var(--forest); letter-spacing: .02em;
+    box-shadow: 0 3px 0 var(--kraft-dark), 0 6px 12px rgba(20,12,4,.3); transition: transform var(--t-press) ease-out, box-shadow var(--t-press) ease-out; }
+  .index button:hover { background: #e6cfaa; }
+  .index button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--kraft-dark), 0 2px 4px rgba(20,12,4,.3); }
+  body.focused .index { opacity: 0; transform: translate(-50%, 20px); pointer-events: none; }
+
+  /* ---------- section card ---------- */
+  #card { position: fixed; right: 28px; top: 50%; width: min(380px, 34vw); max-height: calc(100vh - 56px); overflow: auto;
+    padding: 22px 22px 18px; color: var(--ink);
+    background:
+      repeating-linear-gradient(0deg, rgba(120,95,55,.05) 0 1px, transparent 1px 4px),
+      var(--parchment);
+    border-radius: 2px; box-shadow: 0 1px 0 #d6c7a4, 0 3px 0 #c9b893, 0 24px 48px rgba(20,12,4,.45);
+    transform: translate(40px, -50%) rotate(2deg); opacity: 0; pointer-events: none;
+    transition: transform 900ms var(--ease-glide), opacity 600ms var(--ease-glide); }
+  #card::after { /* folded corner */ content: ""; position: absolute; right: 0; top: 0; width: 26px; height: 26px;
+    background: linear-gradient(225deg, #3a3126 0 50%, #d9caa6 50% 100%); box-shadow: -2px 2px 4px rgba(20,12,4,.2); }
+  body.focused #card { transform: translate(0, -50%) rotate(-0.6deg); opacity: 1; pointer-events: auto; transition-delay: 350ms; }
+  #card h2:focus { outline: none; }
+  #card .kicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--oxblood); }
+  #card h2 { margin: 6px 0 2px; font-size: 30px; font-weight: 600; letter-spacing: -.015em; line-height: 1.05; color: var(--forest); }
+  #card .sub { margin: 0 0 12px; font-size: 13px; color: var(--olive); font-style: italic; }
+  #card .copy-slot { margin: 12px 0 14px; color: var(--ink); }
+  #card ul { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid rgba(47,59,38,.25); }
+  #card li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 2px; text-decoration: none;
+    color: var(--forest); font-size: 15px; font-weight: 500; border-bottom: 1px solid rgba(47,59,38,.18); }
+  #card li a:hover { background: rgba(163,174,138,.22); }
+  #card li a small { flex: none; font-size: 11px; font-weight: 400; color: var(--olive); letter-spacing: .03em; }
+  #card .note { font-size: 12px; color: var(--olive); margin: 10px 0 0; }
+  #card .actions { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
+  .press { border: 0; cursor: pointer; padding: 9px 14px 10px; border-radius: 3px; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    background: var(--forest); color: var(--parchment); box-shadow: 0 3px 0 #1b2416, 0 5px 10px rgba(20,12,4,.25);
+    transition: transform var(--t-press) ease-out, box-shadow var(--t-press) ease-out; }
+  .press:active { transform: translateY(3px); box-shadow: 0 0 0 #1b2416, 0 1px 3px rgba(20,12,4,.25); }
+  .press.light { background: var(--kraft-light); color: var(--forest); box-shadow: 0 3px 0 var(--kraft-dark), 0 5px 10px rgba(20,12,4,.2); }
+  .press.light:active { box-shadow: 0 0 0 var(--kraft-dark); }
+  .esc { margin-left: auto; font-size: 11px; color: var(--olive); }
+
+  .toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -80px); padding: 8px 14px; background: var(--forest); color: var(--parchment);
+    font-size: 13px; border-radius: 3px; transition: transform 500ms var(--ease-glide); pointer-events: none; }
+  .toast.on { transform: translate(-50%, 0); }
+
+  /* ---------- phone ---------- */
+  @media (max-width: 700px) {
+    .placard { top: 12px; left: 12px; right: 12px; max-width: none; padding: 11px 13px; transform: rotate(-0.8deg); }
+    .placard h1 { font-size: 21px; margin-bottom: 8px; }
+    .placard .copy-slot { font-size: 11px; padding: .45em .6em; }
+    body.focused .placard { opacity: 0; pointer-events: none; }
+    .placard { transition: opacity 400ms; }
+    #card { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 50vh; padding: 18px 18px 14px;
+      transform: translate(0, 60px) rotate(1deg); }
+    body.focused #card { transform: translate(0, 0) rotate(-0.4deg); }
+    #card h2 { font-size: 25px; }
+    #card li a { font-size: 14px; padding: 7px 2px; }
+    .esc { display: none; }
+    #card .actions { position: sticky; bottom: -14px; margin: 12px -18px -14px; padding: 10px 18px 12px; background: var(--parchment); box-shadow: 0 -6px 10px -6px rgba(20,12,4,.2); }
+    .index { bottom: 12px; }
+    .tag .lbl i { display: none; }
+    .tag .lbl { padding: 3px 7px 3px 6px; }
+    .tag .stem { height: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #card, .index, .tag, .tag .lbl, .toast { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<canvas id="stage" aria-label="A papercraft island on a table. Each building is a section of the site."></canvas>
+<div class="vignette"></div>
+<div class="fade" id="fade"></div>
+
+<header class="placard">
+  <p class="site">benratkey.com</p>
+  <h1>Ben Ratkey</h1>
+  <div class="copy-slot">One line: who you are</div>
+  <p class="hint" id="hint">Click a building · drag to turn the table</p>
+</header>
+
+<div id="tags"></div>
+
+<nav class="index" id="index" aria-label="Sections"></nav>
+
+<aside id="card" aria-live="polite" aria-hidden="true"></aside>
+<div class="toast" id="toast">Placeholder: this would open the page</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

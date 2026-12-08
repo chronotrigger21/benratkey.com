@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>benratkey.com · Contour survey (r1-06)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+  <canvas id="map" role="img" aria-label="Topographic survey map of benratkey.com. Each summit is a section of the site. Use the Index button for a list."></canvas>
+  <div class="light" aria-hidden="true"></div>
+
+  <header class="cartouche">
+    <div class="c-inner">
+      <p class="c-kicker"><span>Topographic survey</span><span>Sheet 1 of 1</span></p>
+      <h1>benratkey.com</h1>
+      <p class="c-sub">The works of Ben Ratkey, surveyed</p>
+      <div class="copy-slot c-slot">One line: who you are</div>
+      <p class="c-hint">Tap a summit to survey it · pinch or scroll to zoom · drag to pan</p>
+    </div>
+  </header>
+
+  <aside class="legend" aria-hidden="true">
+    <svg class="north" viewBox="0 0 40 64" width="26" height="42">
+      <text x="20" y="11" text-anchor="middle">N</text>
+      <path d="M20 16 L27 52 L20 45 Z" class="n-dark"/>
+      <path d="M20 16 L13 52 L20 45 Z" class="n-light"/>
+      <circle cx="20" cy="40" r="15" class="n-ring"/>
+    </svg>
+    <div class="scale">
+      <div class="scale-bar" id="scaleBar"><i></i><i></i><i></i><i></i></div>
+      <div class="scale-label"><span>0</span><span id="scaleLabel">500 m</span></div>
+      <div class="ci" id="ci">Contour interval 20 m</div>
+    </div>
+  </aside>
+
+  <section class="note" id="note" aria-live="polite" hidden>
+    <div class="note-inner" id="noteInner"></div>
+  </section>
+
+  <nav class="bar" aria-label="Survey navigation">
+    <ol class="crumbs" id="crumbs"></ol>
+    <div class="bar-btns">
+      <button class="btn" id="indexBtn" aria-expanded="false" aria-controls="index">Index</button>
+      <button class="btn btn-out" id="outBtn"><span aria-hidden="true">−</span> Zoom out</button>
+    </div>
+    <div class="index" id="index" hidden></div>
+  </nav>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
