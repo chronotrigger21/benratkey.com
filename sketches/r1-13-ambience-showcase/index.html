@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-13 Ambience showcase · benratkey.com sketch</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage"></main>
+
+<aside id="debug" class="debug">
+  <button id="dbg-toggle" class="dbg-toggle" aria-expanded="false" aria-controls="dbg-body">
+    <span class="dbg-badge">dev</span> ambience <span class="chev" aria-hidden="true"></span>
+  </button>
+  <div id="dbg-body" class="dbg-body">
+    <div class="dbg-read">
+      <div class="dbg-k">preset</div>
+      <div id="preset" class="dbg-preset">…</div>
+      <div id="detail" class="dbg-detail">…</div>
+    </div>
+    <label class="dbg-row">
+      <span class="dbg-k">time of day <output id="hour-out">--:--</output></span>
+      <input id="hour" type="range" min="0" max="24" step="0.05" value="12">
+      <span class="ticks" aria-hidden="true"><i>0</i><i>6</i><i>12</i><i>18</i><i>24</i></span>
+    </label>
+    <label class="dbg-row">
+      <span class="dbg-k">weather</span>
+      <select id="weather">
+        <option value="clear">clear</option>
+        <option value="overcast">overcast</option>
+        <option value="rain">rain</option>
+        <option value="fog">fog</option>
+      </select>
+    </label>
+    <div class="dbg-btns">
+      <button id="cycle" class="dbtn">Cycle demo (30 s)</button>
+      <button id="live" class="dbtn">Live</button>
+      <button id="sheet-btn" class="dbtn wide" aria-pressed="false">Contact sheet: all six presets</button>
+    </div>
+    <p id="rm-note" class="dbg-note" hidden>Reduced motion is on: no particle motion and no auto-cycle. The slider still works.</p>
+    <p id="mode" class="dbg-mode"></p>
+  </div>
+</aside>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-head">
+    <span><span class="dbg-badge">dev</span> Contact sheet · the six presets side by side</span>
+    <button id="sheet-close" class="dbtn">Close</button>
+  </div>
+  <div class="sheet-grid"></div>
+  <p class="sheet-foot">Tap a frame to load that preset.</p>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
