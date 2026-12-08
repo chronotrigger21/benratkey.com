@@ -168,11 +168,14 @@ window.GALLERY = [
   "title": "Papercraft overworld",
   "group": "A",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "concept": "A console-RPG-style island overworld built from cut card stock: kraft cliffs, moss layers, paper roads, mountains, a forest, a bridge and a harbor. Each site section is a town, and a little paper traveler on a stand hops along the roads to get there.",
+  "judge": "- Does traveling feel good (the walk, the hop, the camera follow), or is the walk too slow when you just want a page?\n- The towns as sections: Projects market (one stall per project), the Writing press village, the Guestbook inn, the About cottage (with Pepper and two cats), the Contact post office by the harbor, the Friends village past the mountain pass, and the Colophon lighthouse.\n- The 3/4 oblique papercraft style compared with the isometric islands in r1-01 and r1-02.\n- Phone: you only see part of the island, and the camera follows the token.",
+  "tryIt": "Tap a town's tag and the token walks the shortest route there, then an entry card pops up with real item names, a copy slot and a placeholder \"Enter\" button. Tap the town you're in to reopen its card. On desktop, arrow keys or WASD step to the next town along a road in that direction, and Esc closes the card. Drag to pan; pinch or the mouse wheel zooms. Tap another town mid-walk and the token reroutes at the next junction.",
+  "shortcuts": "Every link inside the cards just shows a placeholder toast. Stall labels are tiny at desktop scale. Towns are hand-placed and routes use Dijkstra over road lengths. Clouds are cutouts on a separate layer that drift (shadows offset below), with no real lighting. The ground is built as SVG and then frozen into an SVG image, because the live drop-shadow filters made repaints too slow. That's why the small ground text (stall names, INN, POST) sits on the label layer, always on top. Under reduced motion, clouds, the windmill and the boat stay still, and the token jumps straight to its destination.",
+  "shots": {
+   "desktop": "_shots/r1-12-desktop.jpg?v=1796729106",
+   "phone": "_shots/r1-12-phone.jpg?v=1796729106"
+  }
  },
  {
   "id": "r1-13",
@@ -207,10 +210,10 @@ window.GALLERY = [
   "title": "Cartridge shelf",
   "group": "B",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
+  "concept": "The portfolio is a shelf of nine boxed cartridges (BR-001 to BR-009) above a small original \"CR-9\" cartridge reader. Pull a box, open it, lift the cart out and slot it in; the reader's screen becomes the project's title card.",
+  "judge": "- Do the box, cart and reader read as their own designs (notched-top cart, purple band, red insert arrow; \"BR\" sleeve series) and not as any real console?\n- The handling sequence: box slides out and turns to face you, the lid swings open, the cart floats out, then flies down and latches into the slot with a click. Satisfying, or too many steps to reach a project?\n- Flat two-ink box art per project: is it distinct enough to recognize a project at a glance?\n- Is the title card on the reader screen a good \"project home\", or should inserting glide the camera into the screen?",
+  "tryIt": "Tap a spine (swipe the shelf sideways on a phone). Tap the box (or \"Open box\"), then \"Insert\" (or tap the floating cart). Eject with the round purple button or by tapping the cart stub. Pulling a second box and inserting it swaps carts automatically. \"Put back\", tapping the dim area or Esc returns the box. Play / Visit, Project page and the nav links show placeholder toasts. \"♪ sound\" toggles sound (off until your first tap anyway).",
+  "shortcuts": "- CSS 3D only (no WebGL): the boxes are real 6-sided cuboids with inner walls, but the cartridge itself is a flat molded-plastic drawing with no thickness.\n- Genre labels on the boxes (\"Media tracker\" and so on) are short category labels taken from the brief; all blurbs are copy slots.\n- Pulling the box whose cart is in the reader only shows a toast (\"press eject\"); it doesn't open an empty box.\n- On a phone the open lid swings partly off the left edge.\n- Reduced motion: no glides, bobbing or blinking; the box fades in and out and every state cuts.",
   "shots": null
  },
  {
@@ -219,10 +222,10 @@ window.GALLERY = [
   "title": "The manual",
   "group": "B",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
+  "concept": "The Hard 17 project page as a staple-bound, two-color (charcoal + muted purple, red accent) instruction booklet on toothy paper. You page through cover, contents, story, getting started, controls, rules, memory system, tips, credits, notes, warranty and back cover.",
+  "judge": "- Does the manual format work as a project page? Is it fun to page through, or does it hide the \"Play now\" too much?\n- The cover: a big Space Grotesk \"HARD 17\", the platform strip, the soft-17 cards and the \"Dealer hits soft 17\" stamp.\n- The diagram pages: Controls (callouts on the app's real 5 buttons, laid out as the app lays them out), the memory-system staircase (real SRS intervals from `srs.ts`) and the sample chart.\n- Desktop spreads with a 3D page turn vs. one page at a time on the phone.",
+  "tryIt": "Tap the right or left side of the booklet, swipe, or use ← → (Home/End too). The \"Contents\" button gives a jump menu, and the entries on the contents page also work. On a multi-page jump the pages riffle. Placeholder links (Play now, Projects, Contact) show a toast.",
+  "shortcuts": "All prose is copy slots. Facts are filled in as labels from the hard17 repo: house rules (6 decks, H17, DAS, late surrender), button names, the 1 min / 10 min / ×ease / 30-day-cap intervals, and the hard-totals chart rows (marked \"Sample\", partial). Short factual control glosses (\"take a card\") and one factual NOTE line (\"No chips, no bets…\") are mine, so swap them freely. The page turn is a rigid 3D leaf with no paper curl. On the phone a turned page swings off to the left; the page backs are blank. Reduced motion uses a crossfade. Content is sized for fixed logical pages (440×620 desktop, 360×680 phone) and scaled to fit, so a very short landscape phone gets small text.",
   "shots": null
  },
  {

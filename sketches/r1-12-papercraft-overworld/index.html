@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-12 Papercraft overworld · benratkey.com sketch</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport" aria-label="World map. Tap a town to travel there.">
+  <div id="world">
+    <svg id="ground" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div id="grain" aria-hidden="true"></div>
+    <svg id="live" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <svg id="labels" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+</div>
+
+<header class="plate">
+  <div class="plate-name">Ben Ratkey</div>
+  <div class="plate-where"><span class="pin"></span><span id="where">Home cottage</span></div>
+</header>
+
+<div class="hint" id="hint">
+  <span class="hint-tap">Tap a town to travel</span>
+  <span class="hint-keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>WASD</kbd> walk the roads</span>
+</div>
+
+<aside id="card" class="card" hidden aria-live="polite">
+  <button class="card-close" id="cardClose" aria-label="Close">×</button>
+  <div class="card-kind" id="cardKind"></div>
+  <h2 class="card-name" id="cardName"></h2>
+  <div class="card-sub" id="cardSub"></div>
+  <ul class="card-items" id="cardItems"></ul>
+  <div class="copy-slot" id="cardSlot"></div>
+  <a class="card-enter" id="cardEnter" href="#">Enter <span aria-hidden="true">→</span></a>
+</aside>
+
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
