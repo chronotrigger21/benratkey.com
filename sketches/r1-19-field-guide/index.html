@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Field Guide to the Projects of Ben Ratkey · r1-19</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="title-page">
+    <nav class="matter" aria-label="Front matter">
+      <span class="matter-h">Front matter</span>
+      <a href="#preface">Preface</a><a href="#howto">How to use this guide</a><a href="#contact">Correspondence</a>
+    </nav>
+    <div class="tp-kicker">A Field Guide to the</div>
+    <h1>Projects of<br>Ben Ratkey</h1>
+    <svg class="sprig" viewBox="0 0 240 30" aria-hidden="true"><g fill="none" stroke="#2f3b26" stroke-width="1.1" stroke-linecap="round"><path d="M10,15 H230"/><path d="M120,15 m-14,0 c4,-9 10,-11 14,-11 c4,0 10,2 14,11 c-4,9 -10,11 -14,11 c-4,0 -10,-2 -14,-11z" fill="#a3ae8a"/><path d="M106,15 H134" stroke-width=".7"/><path d="M40,15 q6,-8 14,-8 M54,15 q6,8 14,8 M68,15 q6,-8 14,-8 M158,15 q6,8 14,8 M172,15 q6,-8 14,-8 M186,15 q6,8 14,8"/></g></svg>
+    <div class="tp-sub">Nine plates · a key to the species · four appendices</div>
+    <div class="copy-slot tp-slot">One line: who you are</div>
+  </header>
+
+  <main>
+    <section class="home-grid">
+      <section id="key" class="key" aria-labelledby="key-h">
+        <div class="sec-head"><span class="sec-n">§ 1</span><h2 id="key-h">Key to the species</h2></div>
+        <div class="key-trail" id="key-trail" aria-live="polite"></div>
+        <div class="key-step" id="key-step"></div>
+        <div class="cands"><div class="cands-h" id="cands-h"></div><div class="cands-row" id="cands-row"></div></div>
+        <div class="key-tools"><button id="key-reset" class="btn-ghost" hidden>↺ Start the key again</button>
+          <details class="fullkey-wrap"><summary>Show the whole key</summary><ol class="fullkey" id="fullkey"></ol></details></div>
+      </section>
+      <section class="index" aria-labelledby="ix-h">
+        <div class="sec-head"><span class="sec-n">§ 2</span><h2 id="ix-h">Index of plates</h2></div>
+        <ol class="index-list" id="index-list"></ol>
+        <div class="lifelist" id="lifelist"></div>
+      </section>
+    </section>
+
+    <section class="plates-sec" aria-labelledby="pl-h">
+      <div class="sec-head"><span class="sec-n">§ 3</span><h2 id="pl-h">The plates</h2></div>
+      <div class="plates" id="plates"></div>
+    </section>
+  </main>
+
+  <footer class="appendices">
+    <div class="sec-head"><span class="sec-n">§ 4</span><h2>Appendices</h2></div>
+    <nav class="apx" aria-label="Appendices">
+      <a href="#writing"><span>A</span><b>Writing</b><i>What Hath God Wrought</i></a>
+      <a href="#guestbook"><span>B</span><b>Guestbook</b><i>Register of sightings</i></a>
+      <a href="#friends"><span>C</span><b>Friends</b><i>Fellow naturalists</i></a>
+      <a href="#colophon"><span>D</span><b>Colophon</b><i>How it was made</i></a>
+    </nav>
+    <div class="imprint">Sketch r1-19 · first edition, December 2026</div>
+  </footer>
+</div>
+
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Plate">
+  <div class="v-bar">
+    <button id="v-prev" class="v-btn" aria-label="Previous plate">←</button>
+    <span id="v-count" class="v-count"></span>
+    <button id="v-next" class="v-btn" aria-label="Next plate">→</button>
+    <button id="v-close" class="v-btn v-close" aria-label="Close plate">✕ <span>Close</span></button>
+  </div>
+  <div class="v-scroll" id="v-scroll"><article class="v-plate" id="v-plate"></article></div>
+  <div class="v-hint">swipe or use ← → between plates</div>
+</div>
+
+<div id="panel" class="viewer panel" hidden role="dialog" aria-modal="true" aria-label="Section">
+  <div class="v-bar"><span class="v-count">Field guide</span><button id="panel-close" class="v-btn v-close" aria-label="Close">✕ <span>Close</span></button></div>
+  <div class="v-scroll"><article class="panel-body" id="panel-body"></article></div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
