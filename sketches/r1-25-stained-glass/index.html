@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Ratkey · stained glass (r1-25)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scene">
+  <div id="win">
+    <div id="backlight"><div class="spot"></div></div>
+    <div id="glassWrap"></div>
+    <canvas id="tex"></canvas>
+    <div id="bloom"><div class="spot2"></div></div>
+    <div id="glows"></div>
+    <div id="topWrap"></div>
+  </div>
+  <div id="floor">
+    <div class="sill"></div>
+    <canvas id="pools"></canvas>
+    <div class="placard">
+      <div class="name">Ben Ratkey</div>
+      <div class="copy-slot">One line: who you are</div>
+    </div>
+    <div class="readout"><span id="clock">light</span><span class="hint">tap a medallion</span></div>
+  </div>
+</div>
+
+<aside id="card" class="card" role="dialog" aria-labelledby="cardTitle" hidden>
+  <span class="pin" aria-hidden="true"></span>
+  <button class="close" type="button" aria-label="Close">×</button>
+  <div class="kicker" id="cardKicker"></div>
+  <h2 id="cardTitle"></h2>
+  <div class="body" id="cardBody"></div>
+</aside>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
