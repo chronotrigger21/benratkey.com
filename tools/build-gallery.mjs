@@ -50,7 +50,10 @@ function section(md, label) {
 }
 
 // Per-sketch localStorage set before a screenshot, e.g. to show r1-03's dev mode on the phone shot.
-const PRESET = { "r1-03": { phone: { "r1-03-mode": "dev" } } };
+const PRESET = {
+  "r1-03": { phone: { "r1-03-mode": "dev" } },
+  "r1-28": { phone: { "r1-28:demo": "1" } },
+};
 
 const shotsDir = join(root, "_shots");
 mkdirSync(shotsDir, { recursive: true });
@@ -87,6 +90,9 @@ for (const [folder, title, group] of SKETCHES) {
       const preset = PRESET[id]?.[name];
       if (preset) await ctx.addInitScript((kv) => { for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); }, preset);
       const page = await ctx.newPage();
+      page.on("pageerror", (e) => console.log(`  ERROR ${id} ${name}: ${e.message}`));
+      page.on("console", (m) => { if (m.type() === "error") console.log(`  ERROR ${id} ${name}: ${m.text()}`); });
+      page.on("requestfailed", (r) => console.log(`  ERROR ${id} ${name}: failed ${r.url()}`));
       await page.goto(`http://100.121.146.27:8472/${folder}/`, { waitUntil: "load" });
       await page.waitForTimeout(4000);
       await page.screenshot({ path: out, type: "jpeg", quality: 78 });

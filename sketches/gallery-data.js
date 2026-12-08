@@ -11,8 +11,8 @@ window.GALLERY = [
   "tryIt": "Drag to pan (mouse or one finger). Use the wheel or pinch to zoom. Tap an island or its label (or use the chart) to glide there. On Projects, tap a project name to fly to its landmark. To get back out: ×, \"Back to the sea\", tap the open sea, or Escape. The compass recenters the whole chart. Arrow keys pan and +/- zoom. Tapping the sea also leaves a ripple. Small things to find: a paper boat circling the main island, the lighthouse beam, a blinking server light, the campfire, and Pepper (a very small dachshund) on About.",
   "shortcuts": "- Every \"page\" link is a placeholder and shows a status line instead.\n- Painter's-order sorting is heuristic. A prop can sometimes overlap a tier edge it should sit behind.\n- Phones (portrait) get a taller second layout of the same islands (`atP` in geometry.js), rebuilt when the orientation flips.\n- About 2,200 SVG nodes with blur filters are repainted every frame while the islands bob. That ran at 60 fps headless; I haven't tested it on a real Pixel.\n- Reduced motion turns off bobbing, water drift, the boat, the beam and blinking, and the camera cuts instead of gliding (with a short fade). The panel appears without unfolding.",
   "shots": {
-   "desktop": "_shots/r1-01-desktop.jpg?v=1796691250",
-   "phone": "_shots/r1-01-phone.jpg?v=1796691250"
+   "desktop": "_shots/r1-01-desktop.jpg?v=1796760657",
+   "phone": "_shots/r1-01-phone.jpg?v=1796760657"
   }
  },
  {
@@ -26,8 +26,8 @@ window.GALLERY = [
   "tryIt": "Click or tap a building (or its tag, or a tab at the bottom). Drag to turn the table. Back button, Esc, or tap empty ground to glide out. Tap another building while zoomed to hop over. Desktop: move the mouse for a little parallax; hover lifts a building like a picked-up card.",
   "shortcuts": "All links inside cards are placeholders (a toast says so). Friends is just a link in the Cottage card, with no building of its own. The guestbook has no form. The tag \"string\" is a simple line, and tags can overlap a bit on narrow phones. No day/night ambience. Under reduced motion the smoke, bird, flag and idle sway freeze and camera moves become a short fade. Hit areas are invisible boxes, so a tap near a building counts as a tap on it.",
   "shots": {
-   "desktop": "_shots/r1-02-desktop.jpg?v=1796690868",
-   "phone": "_shots/r1-02-phone.jpg?v=1796690868"
+   "desktop": "_shots/r1-02-desktop.jpg?v=1796760681",
+   "phone": "_shots/r1-02-phone.jpg?v=1796760681"
   }
  },
  {
@@ -41,8 +41,8 @@ window.GALLERY = [
   "tryIt": "Flip the switch (tap, or drag the lever), or press **`** (backtick). The mode is remembered in localStorage, so a reload comes back in dev mode. Everything from r1-01 still works in both modes: drag or pinch to pan and zoom, tap an island or label (or use the chart/index) to glide there, tap a project to fly to its landmark, and leave with ×/esc, \"surface · esc\", the compass, tapping the sea, or Escape. **X** in dev mode switches between hidden-line and x-ray. In dev mode the grid floor gets a slow sonar-like pulse from the Projects node every 8 s, the lighthouse beam becomes an orange wedge, and the paper boat keeps circling as a wireframe.",
   "shortcuts": "- Copied from r1-01 (its shortcuts still apply: placeholder pages, heuristic painter's order, a separate portrait layout on phones).\n- The wire layer's glow is a blur filter over the whole layer. If a device sustains under ~22 fps in dev mode, it drops the glow for the rest of the visit (`?glow=1` keeps it on).\n- **Performance is the open risk.** The transition animates about 4,000 SVG elements at once. Headless (software rendering, with other builds loading the CPU) it ran at only 5–8 fps during the sweep and about 25 fps steady in dev mode. I haven't tested it on a real Pixel. The faces use fill/stroke-opacity rather than opacity, and each island lifts as one group instead of per face: per-face tilts looked nicer but cost about three times as much.\n- Node IDs, coordinates and \"online\" status are decorative. The counts are real.\n- Reduced motion: the switch still moves (quickly), and the mode change is a 220 ms crossfade. There's no wavefront, peel, ignite, grid pulse or panel CRT effect.\n- Testing aid: `?slow=N` stretches the timer-driven steps to match a slowed animation clock (DevTools → Animations).",
   "shots": {
-   "desktop": "_shots/r1-03-desktop.jpg?v=1796729224",
-   "phone": "_shots/r1-03-phone.jpg?v=1796729224"
+   "desktop": "_shots/r1-03-desktop.jpg?v=1796760705",
+   "phone": "_shots/r1-03-phone.jpg?v=1796760705"
   }
  },
  {
@@ -56,8 +56,8 @@ window.GALLERY = [
   "tryIt": "Drag to pan, wheel or pinch to zoom. Hover (desktop) shows a tiny label; click or tap a town or hill for its card. ‹ › or the arrow keys step through items; ▶ replays from open sea to today; the slider scrubs. \"+ post\" → type a title → Grow hill.",
   "shortcuts": "- Project dates: the six Ben-repo projects use their first-commit dates, and Unciv uses Dec 4, 2026. Flight award tracker (~2025), Personal AI agent (~2026) and Time Travel (~2026) are guesses for ordering only; their cards say \"date to confirm\".\n- Hill size comes from post type plus seed (essay: tall peak with obelisk; interview: twin peaks; weekly round-up: low hill with a numbered cairn). There's no word count yet; that would be the sensible scale with real data.\n- The town size (3–6 houses) is seed-only. Position is by rank, not true time, so the 2024–2026 gap doesn't show as distance.\n- Fake posts don't persist and are always dated today. Stepping backward just removes land with no reverse animation.\n- No live ambience, dev mode or Konami code.",
   "shots": {
-   "desktop": "_shots/r1-04-desktop.jpg?v=1796690512",
-   "phone": "_shots/r1-04-phone.jpg?v=1796690512"
+   "desktop": "_shots/r1-04-desktop.jpg?v=1796760740",
+   "phone": "_shots/r1-04-phone.jpg?v=1796760740"
   }
  },
  {
@@ -71,8 +71,8 @@ window.GALLERY = [
   "tryIt": "Drag a page sideways to turn it by hand (let go past about a third and it finishes). Or tap the outer page edges, the round arrow buttons, ← → keys, or keys 1–5. The ribbon tabs jump to a region and flip through the spreads in between. Click a pop-up or a line in the printed key to open its placeholder card. The contents peaks are links. Look for a snake by the About signpost. On phone: swipe to turn, tap a page to look closer, and the chips under the book are the readable list.",
   "shortcuts": "Pages are stiff boards (realistic for pop-up books) with no paper curl. Every pop-up is a V-fold glued across the gutter, all sharing one fold angle, so they fold in lockstep and never collide. No pull-tabs or off-gutter mechanisms. Silhouettes are a \"skyline\" with no holes, so anything that overhangs is filled to the ground. Labels on the pop-ups are small on phone, which is why the caption repeats them as chips. The guestbook form saves nothing. Opening a link shows a placeholder card. Reduced motion: no cover-opening intro, pop-ups already raised, page changes cross-fade.",
   "shots": {
-   "desktop": "_shots/r1-05-desktop.jpg?v=1796707835",
-   "phone": "_shots/r1-05-phone.jpg?v=1796707835"
+   "desktop": "_shots/r1-05-desktop.jpg?v=1796760765",
+   "phone": "_shots/r1-05-phone.jpg?v=1796760765"
   }
  },
  {
@@ -86,8 +86,8 @@ window.GALLERY = [
   "tryIt": "Tap a summit name (or the hill itself) to glide in. Tap a sub-peak (project, post, Bio/Now/Uses, Sign/Read the register) to glide closer and open its field note. Small rises (Friends, Contact, Colophon) open their note directly. Pinch, scroll-wheel or +/− to zoom freely; drag to pan. The breadcrumb (Survey › Projects › Mosswick) and the **Zoom out** button (or Esc) step back up. **Index** opens a gazetteer list of the current level. Deep links for testing: `#projects`, `#projects/mosswick`, `#writing/post3`, `#contact`.",
   "shortcuts": "- The terrain is a deterministic sum of gaussian/super-gaussian peaks plus value noise. Fine contours are computed only around each section (5 m) and each item (1 m), so between sections the map stays coarse when you zoom in freely. The 1 m contours fade out in bands at the edge of each item's survey patch.\n- Elevations, grid references (E/N in metres) and the scale are generated, not meaningful.\n- Links in the field notes go to `#`. Guestbook has no real signing.\n- Post labels on the Writing ridge are tight on a phone. Labels don't do collision avoidance.\n- Ambient: only a very slow soft-light drift across the sheet (CSS), plus a one-time \"inking\" sweep of contours from low to high on load. Reduced motion: no drift and no sweep, and camera moves are instant.\n- The Index list is there for accessibility and as a fallback. It slightly undercuts the \"zoom, don't click links\" idea.",
   "shots": {
-   "desktop": "_shots/r1-06-desktop.jpg?v=1796690915",
-   "phone": "_shots/r1-06-phone.jpg?v=1796690915"
+   "desktop": "_shots/r1-06-desktop.jpg?v=1796760785",
+   "phone": "_shots/r1-06-phone.jpg?v=1796760785"
   }
  },
  {
@@ -101,8 +101,8 @@ window.GALLERY = [
   "tryIt": "Drag to pan (it coasts a little after you let go). Pinch or scroll-wheel to zoom; +/− and **Whole map** buttons. Tap any label (or a town's glyph) to open its card; tap the empty map, × or Esc to close. Keyboard: Tab walks the labels in order (the map glides to keep the focused one in view), Enter or Space opens a card, arrows pan, +/− zoom, 0 shows the whole map.",
   "shortcuts": "- Cards' \"Go there\" links go nowhere (`#`). Every card has a copy slot for Ben's words; the \"what it is\" lines are plain descriptors from the brief.\n- The cartouche's motto is a drawn SVG copy slot, not the shared `.copy-slot` div.\n- Label positions are hand-placed for this content, so new projects or posts would need placing by hand (or a later \"growing\" version).\n- The sheen is a slow CSS gradient sweep over the paper; the grain is a fixed overlay, so it doesn't pan with the map. Both are off or still under reduced motion (camera moves become instant).\n- The desktop card floats beside its place and follows it while you pan; on phones it's a bottom sheet.",
   "shots": {
-   "desktop": "_shots/r1-07-desktop.jpg?v=1796707452",
-   "phone": "_shots/r1-07-phone.jpg?v=1796707452"
+   "desktop": "_shots/r1-07-desktop.jpg?v=1796760802",
+   "phone": "_shots/r1-07-phone.jpg?v=1796760802"
   }
  },
  {
@@ -116,8 +116,8 @@ window.GALLERY = [
   "tryIt": "Desktop: click a fore-edge tab, a contents row, a plate outline on the key map, or an edge note on a map. Turn with ← → (PgUp/PgDn, Home for the contents). Click a gazetteer entry or a map symbol. Hovering an entry previews it on the map. Phone: tabs along the top; the map comes first with the gazetteer below; the bottom bar has ‹ ›, a Map/Gazetteer jump, and you can swipe left or right. `#plate-N` opens a plate directly.",
   "shortcuts": "Maps are generated from seeded noise plus hand-placed features, so the land on the key map only roughly matches the plates. The page turn is a plain leaf that rotates over a crossfade (under reduced motion it's a short fade, and the ping becomes a static ring). Map labels are small on a phone, so the gazetteer is the main way in there. \"Open →\" buttons only show a placeholder toast. Grid references for streets are typed in by hand. Every plate intro, the subtitle, the reader's note and the one-line project blurbs are copy slots.",
   "shots": {
-   "desktop": "_shots/r1-08-desktop.jpg?v=1796707801",
-   "phone": "_shots/r1-08-phone.jpg?v=1796707801"
+   "desktop": "_shots/r1-08-desktop.jpg?v=1796760816",
+   "phone": "_shots/r1-08-phone.jpg?v=1796760816"
   }
  },
  {
@@ -131,8 +131,8 @@ window.GALLERY = [
   "tryIt": "Tap any island or landmark (even uncharted ones), or any entry in the Ship's log. Drag to pan, pinch or scroll-wheel to zoom, +/−/all buttons. Reload: the chart stays inked. \"Reset chart\" (bottom of the log) brings back the first-visit state; \"Reveal all\" inks everything in a staggered burst. Chart all 16 for a small reward in the far eastern sea. On phone the log is a bottom sheet: tap its header.",
   "shortcuts": "Friction mitigations: the log lists all 16 places plus the harbor from the start, uncharted ones are tappable everywhere, every uncharted place shows its real name and a dotted ghost outline on the map (not hidden), neighbors of charted islands get pencil sketches, progress ticks (\"4 of 16 places charted\") reward visiting, and Reveal all / Reset are always one tap away. Place panels are placeholders with copy slots; links go to `#`. Island shapes are seeded noise, so they look hand-drawn but aren't hand-designed. The parchment texture is generated on a canvas at load (slightly soft when zoomed in). No back-button/URL handling. Phone first view shows the middle of the chart; you drag to see the west and east islands.",
   "shots": {
-   "desktop": "_shots/r1-09-desktop.jpg?v=1796708185",
-   "phone": "_shots/r1-09-phone.jpg?v=1796708185"
+   "desktop": "_shots/r1-09-desktop.jpg?v=1796760832",
+   "phone": "_shots/r1-09-phone.jpg?v=1796760832"
   }
  },
  {
@@ -146,8 +146,8 @@ window.GALLERY = [
   "tryIt": "Tap a station or its label to open its card. In the card, tap a neighbouring station to ride along the line. Tap a line in the legend to highlight it (the others dim and the camera glides to it); tap it again or press Esc to clear. Drag to pan, pinch or scroll-wheel to zoom, and use + / − / Whole map. Deep link: `#hard17`, `#wr03`, etc.",
   "shortcuts": "- Layout is hand-placed coordinates, not an automatic schematic layout. Adding a station means editing `STATIONS` and, if needed, a line's points in `main.js`.\n- Post labels on the map are split into two or three lines; the card shows the full title.\n- \"Alight here\" links go to `#id` and only show a \"not built\" note. Every blurb is a copy slot.\n- The phone opens at a mid zoom over the centre of the network rather than the whole map (labels would be about 4 px). \"Whole map\" shows it all.\n- Label placement has no collision avoidance; it was tuned by eye at desktop size.\n- Reduced motion: no trains, no pulsing halo, camera moves are instant.\n- The panel on desktop sits over the sheet's empty bottom-left corner. That only lines up at the \"whole map\" view.",
   "shots": {
-   "desktop": "_shots/r1-10-desktop.jpg?v=1796707553",
-   "phone": "_shots/r1-10-phone.jpg?v=1796707553"
+   "desktop": "_shots/r1-10-desktop.jpg?v=1796760853",
+   "phone": "_shots/r1-10-phone.jpg?v=1796760853"
   }
  },
  {
@@ -161,8 +161,8 @@ window.GALLERY = [
   "tryIt": "Drag anywhere on the disc to turn it (mouse or touch; it coasts and settles slowly). Use −1 h / +1 h / Now to step the time. Tap a star in the window to light it with a lamp-orange ring and open its card. Tap a constellation to glide it into the window, then use its star list to glide to a single star. Arrow keys turn the disc when the canvas has focus (Shift turns it faster).",
   "shortcuts": "Star positions are hand-placed, not real astronomy. The hour/date scales do behave like a real planisphere: one month is about two hours. The background starfield, Milky Way and paper grain are seeded, so they're the same on every load. Only star labels that don't collide get drawn: on a phone, some faint posts stay unlabelled until you select them or use the list. \"Open →\" only shows a \"page not built\" stub. Text printed on the disc rotates with it, so month names read upside down at the top, like the real thing. Under reduced motion there's no twinkle, no pulse and no coasting, and glides are instant.",
   "shots": {
-   "desktop": "_shots/r1-11-desktop.jpg?v=1796707972",
-   "phone": "_shots/r1-11-phone.jpg?v=1796707972"
+   "desktop": "_shots/r1-11-desktop.jpg?v=1796760899",
+   "phone": "_shots/r1-11-phone.jpg?v=1796760899"
   }
  },
  {
@@ -176,8 +176,8 @@ window.GALLERY = [
   "tryIt": "Tap a town's tag and the token walks the shortest route there, then an entry card pops up with real item names, a copy slot and a placeholder \"Enter\" button. Tap the town you're in to reopen its card. On desktop, arrow keys or WASD step to the next town along a road in that direction, and Esc closes the card. Drag to pan; pinch or the mouse wheel zooms. Tap another town mid-walk and the token reroutes at the next junction.",
   "shortcuts": "Every link inside the cards just shows a placeholder toast. Stall labels are tiny at desktop scale. Towns are hand-placed and routes use Dijkstra over road lengths. Clouds are cutouts on a separate layer that drift (shadows offset below), with no real lighting. The ground is built as SVG and then frozen into an SVG image, because the live drop-shadow filters made repaints too slow. That's why the small ground text (stall names, INN, POST) sits on the label layer, always on top. Under reduced motion, clouds, the windmill and the boat stay still, and the token jumps straight to its destination.",
   "shots": {
-   "desktop": "_shots/r1-12-desktop.jpg?v=1796729106",
-   "phone": "_shots/r1-12-phone.jpg?v=1796729106"
+   "desktop": "_shots/r1-12-desktop.jpg?v=1796760913",
+   "phone": "_shots/r1-12-phone.jpg?v=1796760913"
   }
  },
  {
@@ -191,8 +191,8 @@ window.GALLERY = [
   "tryIt": "By default it follows your real local time plus a fixed \"weather of the day\" picked from the date (`weatherOfDay()` in `js/ambience.js`), easing imperceptibly. Tap the purple \"dev · ambience\" pill (bottom-right) for the debug panel: time slider (0–24 h), weather select, \"Cycle demo\" (sweeps dawn → noon → golden hour → overcast rain → lamplit night → fog in 30 s, then stops on dawn), \"Live\" (back to real time), the current preset name, and the contact sheet (tap a frame to load that preset; Escape closes). The nav tabs (Projects, Writing, Guestbook, About) open placeholder paper panels.",
   "shortcuts": "- The sun follows a fixed 6:00–18:00 arc (no latitude or season); the moon simply mirrors it. Shadow length is capped at 18° elevation, so dawn and dusk shadows are long but never cross the whole scene.\n- Shadows are real projections: each prop's 3D points are projected along the light onto every terrace below and hulled, then clipped to that terrace. They're convex hulls, so the cottage's shadow ignores the roof's notch. Shadows that fall off a terrace edge land on the next one at the right height, with a small seam.\n- The weather of the day stays the same all day (fog doesn't burn off by noon). The live state is re-read every frame (or every 30 s with reduced motion).\n- The contact sheet renders six more full stages, scaled down, so it costs a moment the first time it opens.\n- Reduced motion: no particle motion (static rain at low opacity), no smoke drift, fog drift, ripples or boat bob, and no auto-cycle (the button is disabled with a note). The slider and select still work and apply instantly.",
   "shots": {
-   "desktop": "_shots/r1-13-desktop.jpg?v=1796729291",
-   "phone": "_shots/r1-13-phone.jpg?v=1796729291"
+   "desktop": "_shots/r1-13-desktop.jpg?v=1796760930",
+   "phone": "_shots/r1-13-phone.jpg?v=1796760930"
   }
  },
  {
@@ -206,8 +206,8 @@ window.GALLERY = [
   "tryIt": "Tap the power switch (or the \"press power\" hint). Then use the rocker (up/down moves, left is back, right selects), A (select), B (back), HOME and SOUND, or tap menu rows on the screen directly (dragging on the screen scrolls). Tapping the \"‹ parent\" in the status bar goes back. Keys: P power, arrows, Enter = A, Esc = B, H home, M sound. Guestbook → \"Sign the guestbook\" adds a visitor entry (localStorage). `?on` skips straight to the menu.",
   "shortcuts": "- The screen is a 2D canvas texture, so copy slots are drawn as dashed boxes in the canvas rather than `.copy-slot` divs. A hidden nav mirrors the five sections for screen readers.\n- Every leaf (project page, post, Friends, Colophon, contact links) shows a \"placeholder: …\" toast instead of a page.\n- Project tags reuse the brief's short descriptors. All blurbs are copy slots.\n- On a phone the screen text is small (about 11 px rows). It's readable but tight.\n- Sound is off until the first tap or key, then on (preference saved). Mouse parallax only: on touch the console just sways gently.\n- Reduced motion: no float or sway, instant boot, no screen slide transitions.",
   "shots": {
-   "desktop": "_shots/r1-14-desktop.jpg?v=1796691202",
-   "phone": "_shots/r1-14-phone.jpg?v=1796691202"
+   "desktop": "_shots/r1-14-desktop.jpg?v=1796760952",
+   "phone": "_shots/r1-14-phone.jpg?v=1796760952"
   }
  },
  {
@@ -221,8 +221,8 @@ window.GALLERY = [
   "tryIt": "Tap a spine (swipe the shelf sideways on a phone). Tap the box (or \"Open box\"), then \"Insert\" (or tap the floating cart). Eject with the round purple button or by tapping the cart stub. Pulling a second box and inserting it swaps carts automatically. \"Put back\", tapping the dim area or Esc returns the box. Play / Visit, Project page and the nav links show placeholder toasts. \"♪ sound\" toggles sound (off until your first tap anyway).",
   "shortcuts": "- CSS 3D only (no WebGL): the boxes are real 6-sided cuboids with inner walls, but the cartridge itself is a flat molded-plastic drawing with no thickness.\n- Genre labels on the boxes (\"Media tracker\" and so on) are short category labels taken from the brief; all blurbs are copy slots.\n- Pulling the box whose cart is in the reader only shows a toast (\"press eject\"); it doesn't open an empty box.\n- On a phone the open lid swings partly off the left edge.\n- Reduced motion: no glides, bobbing or blinking; the box fades in and out and every state cuts.",
   "shots": {
-   "desktop": "_shots/r1-15-desktop.jpg?v=1796729201",
-   "phone": "_shots/r1-15-phone.jpg?v=1796729201"
+   "desktop": "_shots/r1-15-desktop.jpg?v=1796760991",
+   "phone": "_shots/r1-15-phone.jpg?v=1796760991"
   }
  },
  {
@@ -236,8 +236,8 @@ window.GALLERY = [
   "tryIt": "Tap the right or left side of the booklet, swipe, or use ← → (Home/End too). The \"Contents\" button gives a jump menu, and the entries on the contents page also work. On a multi-page jump the pages riffle. Placeholder links (Play now, Projects, Contact) show a toast.",
   "shortcuts": "All prose is copy slots. Facts are filled in as labels from the hard17 repo: house rules (6 decks, H17, DAS, late surrender), button names, the 1 min / 10 min / ×ease / 30-day-cap intervals, and the hard-totals chart rows (marked \"Sample\", partial). Short factual control glosses (\"take a card\") and one factual NOTE line (\"No chips, no bets…\") are mine, so swap them freely. The page turn is a rigid 3D leaf with no paper curl. On the phone a turned page swings off to the left; the page backs are blank. Reduced motion uses a crossfade. Content is sized for fixed logical pages (440×620 desktop, 360×680 phone) and scaled to fit, so a very short landscape phone gets small text.",
   "shots": {
-   "desktop": "_shots/r1-16-desktop.jpg?v=1796729140",
-   "phone": "_shots/r1-16-phone.jpg?v=1796729140"
+   "desktop": "_shots/r1-16-desktop.jpg?v=1796761000",
+   "phone": "_shots/r1-16-phone.jpg?v=1796761000"
   }
  },
  {
@@ -251,8 +251,8 @@ window.GALLERY = [
   "tryIt": "Tap the cover. Desktop: hover a bottom page corner to see it lift, then drag it across (or click the page's outer edge, or press ← → / PgUp PgDn / Home End). Phone: swipe left or right on the page, or tap its outer edge. Tap a Contents or Index entry to riffle to that page. Pull the red ribbon (or the Contents button) to return to the Contents. Tap a footnote mark, then ↩. Sign the guestbook on p. 7 and your entry appears in the register on p. 8. `#page-N` in the URL opens at page index N.",
   "shortcuts": "Leaves are flat (no paper curl); the 3D tilt is rotateY with perspective, plus gradient shading and a projected cast shadow. Project, post and edition links show a \"would open\" toast. Guestbook entries live in localStorage only. Under reduced motion, a turn becomes a 0.28 s crossfade from a cloned snapshot, and a drag becomes a plain swipe. A resize during a turn is ignored until the turn ends. Facts in footnotes and margin notes come from the brief; every piece of real prose is a copy slot.",
   "shots": {
-   "desktop": "_shots/r1-17-desktop.jpg?v=1796690815",
-   "phone": "_shots/r1-17-phone.jpg?v=1796690815"
+   "desktop": "_shots/r1-17-desktop.jpg?v=1796761016",
+   "phone": "_shots/r1-17-phone.jpg?v=1796761016"
   }
  },
  {
@@ -266,8 +266,8 @@ window.GALLERY = [
   "tryIt": "Tap a spine on the shelf (tap again, \"Shelve it\", Esc or tap elsewhere to put it back). Tap a marked day on the calendar, or a Red-Letter Day in the list, to read it. On a phone, swipe the month strip sideways (it opens at the current month). Sign the Register. Tap \"unconfirmed\" in the census. Project, post, contact and archive links show a placeholder toast. Visit at different hours and seasons: the forecast sky, glyph and a faint page vignette change.",
   "shortcuts": "Notable days are anniversaries of the real post dates; the only \"work begun\" date is Unciv controller support (Dec 4, 2026), since brief.md has no launch dates: add the rest. Edition years 2024–2026 have no names yet (copy slots); only 2023 is \"the Courier site\". Sun times are a NOAA-style approximation for lat. 45° N at the middle of the visitor's time zone (labelled approximate); full moons and solstices are approximate too. The 2023 spine and card use the system Courier New where available (falls back to monospace; the headless test browser has neither, so it shows Space Grotesk there). Register entries and the \"consulted N times\" counter are localStorage only. Reduced motion: spine pull, card, ink-in and forecast drift are instant/static.",
   "shots": {
-   "desktop": "_shots/r1-18-desktop.jpg?v=1796729078",
-   "phone": "_shots/r1-18-phone.jpg?v=1796729078"
+   "desktop": "_shots/r1-18-desktop.jpg?v=1796761028",
+   "phone": "_shots/r1-18-phone.jpg?v=1796761028"
   }
  },
  {
@@ -281,8 +281,8 @@ window.GALLERY = [
   "tryIt": "Work the key (tap leads; tap a trail chip to step back; candidates dim as they're ruled out). \"Show the whole key\" prints it in full. Tap any plate or index row to open it large; ← → keys, the arrow buttons or a horizontal swipe move between plates; Esc or ✕ closes. The life list ticks itself as you open plates. Appendix B lets you sign the register (localStorage). On a phone the plates stack one per screen, and plate labels become letters with a parts legend.",
   "shortcuts": "Field marks and stacks come from the brief and the repos' own notes: check them, especially Memex/Monoco habitat (no public URL given) and the Flight award tracker (no stack given, so it only has \"built for a friend\"). Status mapping (common = public, rare = made for a few, captive = made for self) is my guess; Time Travel as \"rare\" is especially a guess. The key's lead wording and the part labels are filled in as labels; swap freely. The range maps are one invented continent with schematic ranges. All links out are placeholders. Specimens draw themselves in when a plate opens (instant under reduced motion); the only ambient loop is Mosswick's candle flicker, which is off under reduced motion.",
   "shots": {
-   "desktop": "_shots/r1-19-desktop.jpg?v=1796729875",
-   "phone": "_shots/r1-19-phone.jpg?v=1796729875"
+   "desktop": "_shots/r1-19-desktop.jpg?v=1796761037",
+   "phone": "_shots/r1-19-phone.jpg?v=1796761037"
   }
  },
  {
@@ -296,8 +296,8 @@ window.GALLERY = [
   "tryIt": "Tap any clipping (×, Esc or tap the dim area to put it back). Turn pages by swiping, with the arrow keys, or by tapping the folded corner (bottom right; bottom left goes back). Phone: one page at a time, folded corners fixed at the bottom of the screen. Hover on desktop lifts clippings slightly.",
   "shortcuts": "- All \"open\" buttons and post links are placeholders (a toast says so). The guestbook has no form.\n- Screenshots are drawn placeholders, labelled \"screenshot\". The ticket number (No. 000417) is a fake hit-counter nod.\n- Annotations are labels only; the two pencil-outlined boxes and every card's text are copy slots.\n- Page turn is a CSS 3D leaf built from clones of the pages, so the turning page can't be dragged by hand: a swipe triggers the full turn.\n- Phone annotations can wrap awkwardly in narrow gaps. Ribbon and elastic sit above the clippings and can overlap an edge.\n- Reduced motion: no ink-in, no lift glide (the card fades in), and the page swap is instant with a short fade.",
   "shots": {
-   "desktop": "_shots/r1-20-desktop.jpg?v=1796729950",
-   "phone": "_shots/r1-20-phone.jpg?v=1796729950"
+   "desktop": "_shots/r1-20-desktop.jpg?v=1796761046",
+   "phone": "_shots/r1-20-phone.jpg?v=1796761046"
   }
  },
  {
@@ -311,8 +311,8 @@ window.GALLERY = [
   "tryIt": "Click any bold → CROSS-REFERENCE (in body, infobox, or See also). Click a spine to go back to it (closes everything after it). × or Esc closes the last entry; browser/Android Back also steps back. ⁂ Random article. Index (filterable; Enter opens the first hit). Thumb tabs jump the index to a letter. Guide words in the running head (‹ PREV / NEXT ›) leaf alphabetically. External URLs, \"Play at…\" and \"Sign the guestbook\" show a placeholder toast. The trail lives in the URL hash, e.g. `#ratkey/projects/games/hard-17`.",
   "shortcuts": "29 entries: Ben, 7 sections, 3 topics (Games, AI, Tools), all 9 projects and all 9 posts; every prose bit is a copy slot. Infobox facts come from brief.md; stacks and the hard17.benratkey.com URL come from the repos (please check), and unknown years/statuses are dashed \"fill in\" fact slots. Page numbers are a deterministic hash, not real pagination. Desktop shows up to two open entries side by side and turns the rest into spines; very long trails collapse the oldest into a \"+N earlier\" spine. Phone shows one card with the trail as stacked strips above it (max 3 plus \"+N\"). Reduced motion: no slide, entries just appear.",
   "shots": {
-   "desktop": "_shots/r1-21-desktop.jpg?v=1796729808",
-   "phone": "_shots/r1-21-phone.jpg?v=1796729808"
+   "desktop": "_shots/r1-21-desktop.jpg?v=1796761056",
+   "phone": "_shots/r1-21-phone.jpg?v=1796761056"
   }
  },
  {
@@ -326,8 +326,8 @@ window.GALLERY = [
   "tryIt": "Scroll the wheel, drag the linen, or swipe to travel. Arrow keys, Home and End also work. Drag a thread in any direction, or tap a tassel, scene or thread. Tap a medallion for its post. Tap or drag the year ruler. Tap empty linen or press Esc to close the tag. The Writing nav item pulls the dark writing thread and lists every post; Projects glides to 2026; the other sections open placeholder tags. Threads are keyboard-focusable (Tab, then Enter).",
   "shortcuts": "Project start dates are placeholders: first git commits on masamune (some clones are shallow), with guesses for Flight award tracker, Personal AI agent and Time Travel. Ben should correct them in `data.js`. Facts on the tags are labels taken from the brief and the repos. All prose is in copy slots. The thread \"physics\" is a spring on one displacement vector with a Gaussian falloff along the thread, not a real rope simulation. Scenes are simple and hand-drawn in code. Under reduced motion there is no spring, inertia, wheel smoothing or tag unfold: the highlight is instant and glides jump. `?x=<n>` opens the strip at a given position (it's a test hook).",
   "shots": {
-   "desktop": "_shots/r1-22-desktop.jpg?v=1796730124",
-   "phone": "_shots/r1-22-phone.jpg?v=1796730124"
+   "desktop": "_shots/r1-22-desktop.jpg?v=1796761065",
+   "phone": "_shots/r1-22-phone.jpg?v=1796761065"
   }
  },
  {
@@ -341,8 +341,8 @@ window.GALLERY = [
   "tryIt": "Desktop: move the mouse over the cloth. A hole follows the pointer and the trail re-knits behind it. Links work inside the hole. Scroll down to unweave from the top, and scroll back up to re-weave. Tab through the links: each focused link opens a window around itself, and Enter follows it. Use **unravel all** (top right) to unweave everything, and press it again (re-knit) to weave it back. Phone: tap to pluck a hole that stays open for about 2 s, then tap a link inside it. Drag sideways to part the threads along your finger, and swipe up to unweave. Links show a placeholder toast.",
   "shortcuts": "This sketch is **deliberately high-friction**: the content is hidden on purpose. Mitigations: (a) links work inside an open hole, and on touch the first tap opens a hole and a second tap follows the link; (b) scrolling unweaves the whole cloth from the top down, an accessible fallback path that is always available; (c) the \"unravel all\" toggle comes first in the tab order; (d) keyboard focus on any link unweaves around it, and keyboard activation is never blocked; screen readers get the plain DOM (the canvas is aria-hidden). Link clicks are blocked where the cloth is still closed. On phones, vertical drags scroll and unweave rather than part the threads (the stage uses `touch-action: pan-y`), so drag sideways to part them. Holes are geometric, not a real cloth simulation: each thread node is pushed perpendicular to its own axis out of merged \"open intervals\", then compressed into a bunched band beside the hole on a spring. Trails crossing at an angle can leave a few threads straggling across the window as it re-knits. Reduced motion: no spring physics or scroll unweave; the first interaction (tap, scroll, Tab or the toggle) fades the cloth away and leaves a woven border, and the toggle brings it back.",
   "shots": {
-   "desktop": "_shots/r1-23-desktop.jpg?v=1796759632",
-   "phone": "_shots/r1-23-phone.jpg?v=1796759632"
+   "desktop": "_shots/r1-23-desktop.jpg?v=1796761077",
+   "phone": "_shots/r1-23-phone.jpg?v=1796761077"
   }
  },
  {
@@ -356,8 +356,8 @@ window.GALLERY = [
   "tryIt": "Move the mouse around: the gold follows it like a lamp, with a slow, heavy lag. On a phone the sheen sweeps across each initial as you scroll (and follows device tilt where the browser allows it; over plain http it usually doesn't). On load the ivy border grows from the top-left corner (about 7 s). Hover or focus a drollery for its caption. Tap a project, post or drollery to get a tipped-in slip (placeholder panel; Esc or × closes it). The manicule or \"Sign the book\" opens a guestbook form; signatures are saved in localStorage.",
   "shortcuts": "Slips are placeholders: no project or post pages behind them. The guestbook is local only. The drolleries are quick hand-placed paths: rough, especially the pigeon and the dachshund. The ruling only loosely matches the text baseline. On a phone, the ivy leaves can poke past the leaf edge. Reduced motion: no sheen tracking (one frozen highlight), no vine growth, no tail wag, tongue flick or snake slither.",
   "shots": {
-   "desktop": "_shots/r1-24-desktop.jpg?v=1796730070",
-   "phone": "_shots/r1-24-phone.jpg?v=1796730070"
+   "desktop": "_shots/r1-24-desktop.jpg?v=1796761164",
+   "phone": "_shots/r1-24-phone.jpg?v=1796761164"
   }
  },
  {
@@ -371,8 +371,8 @@ window.GALLERY = [
   "tryIt": "Tap a medallion: it glows, the light swings behind it, the camera glides in, and a pinned notice opens (× / Esc / tap the glass to close). Tap a project quarry, or a project name inside the Projects notice. Tap the sun to scrub the hour. On desktop, moving the mouse nudges the light. On a phone, tilting nudges it (deviceorientation, no permission prompt on Android). The guestbook \"Etch it\" form saves names to localStorage.",
   "shortcuts": "The window is generated from a fixed seed for the viewport's shape, so desktop and phone are two different compositions, and a big resize regenerates it. The floor pools are a faked projection (each pane re-drawn with a skew and a blur), not real light transport. Emblems are simple line marks. Links go to `#`. \"Status: public\" on three projects comes from brief.md.",
   "shots": {
-   "desktop": "_shots/r1-25-desktop.jpg?v=1796760015",
-   "phone": "_shots/r1-25-phone.jpg?v=1796760015"
+   "desktop": "_shots/r1-25-desktop.jpg?v=1796761194",
+   "phone": "_shots/r1-25-phone.jpg?v=1796761194"
   }
  },
  {
@@ -386,8 +386,8 @@ window.GALLERY = [
   "tryIt": "The Broadsheet / Wire switch (top right), or the \"Also on the Wire\" ear. In Wire mode, slips arrive one at a time and their tape types out slowly; \"Receive all\" finishes them at once. Tap any headline, slip or \"Read in full\" to see a placeholder toast. \"← back to benratkey.com\" also shows a placeholder. `#wire` in the URL opens Wire mode directly.",
   "shortcuts": "Word counts are made-up placeholders until the Ghost export exists. The weather label is a stub of the ambience layer (season + hour + a daily seed). Vol. = years since 2021; No. = post count. Photos are halftone placeholders. All excerpts, the standfirst and the masthead tagline are copy slots. Under reduced motion, the tape prints instantly and the stamps don't animate. Wire mode on a phone is a long scroll of nine forms.",
   "shots": {
-   "desktop": "_shots/r1-26-desktop.jpg?v=1796759833",
-   "phone": "_shots/r1-26-phone.jpg?v=1796759833"
+   "desktop": "_shots/r1-26-desktop.jpg?v=1796761212",
+   "phone": "_shots/r1-26-phone.jpg?v=1796761212"
   }
  },
  {
@@ -401,8 +401,8 @@ window.GALLERY = [
   "tryIt": "Hover or arrow keys to move the selection (d-pad style), Enter or double-click to LOAD, C copies the link, Delete/Backspace tries to delete, [ and ] switch slots, M toggles sound. On the phone, tap a save to open the sheet; close with ×, tap outside or swipe it down.",
   "shortcuts": "Sound stays silent until the first tap or key press, then turns on (the toggle is remembered). LOAD shows a fake loading bar and a placeholder panel. COPY copies a guessed Ghost-style URL (`benratkey.com/<slug>/`). Word counts are guesses, so playtime and size are labelled approximate. Every post is \"1 block\" (1 block ≈ up to 3,000 words), which keeps the meter at 9 / 15. Philadelphia and Vibecamp carries an \"OLD CARD\" badge because it has to be recovered from the old site. Excerpts and draft titles are copy slots. \"← back to benratkey.com\" shows a toast.",
   "shots": {
-   "desktop": "_shots/r1-27-desktop.jpg?v=1796759748",
-   "phone": "_shots/r1-27-phone.jpg?v=1796759748"
+   "desktop": "_shots/r1-27-desktop.jpg?v=1796761223",
+   "phone": "_shots/r1-27-phone.jpg?v=1796761223"
   }
  },
  {
@@ -411,10 +411,13 @@ window.GALLERY = [
   "title": "Developer console",
   "group": "E",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "concept": "A hidden terminal that slides down like a drawer over a stand-in parchment home page. The Konami code (or a swipe version on phone) opens it; commands list, open and re-tint the site.",
+  "judge": "- Does the drawer feel calm and physical, not jarring: the slow drop with a small settle, the page dimming and easing back?\n- The night-moss look: cream text, lamp-orange prompt and caret, purple links, Space Grotesk instead of a mono font. Does it still read as a console?\n- Is it discoverable enough? There's an engraved ↑↑↓↓←→←→BA in the footer that lights up as you enter the code, plus a plain \"open console\" button.\n- `ambience <preset>` re-tints the page underneath. Is the variation subtle enough (dawn, noon, golden, overcast, rain, night, fog)?",
+  "tryIt": "- Desktop: type ↑ ↑ ↓ ↓ ← → ← → B A anywhere, or press `` ` ``. Esc or `` ` `` closes it. Try `help`, `ls projects`, `ls posts`, `open moss` then Tab (or →, which accepts the grey suggestion), `ambience rain`, `whoami`, `history`, then ↑/↓ to walk through history and `!3` to rerun an entry. Every listed name can be clicked.\n- Phone: swipe up, up, down, down, left, right, left, right, then tap twice. Or long-press the footer glyphs, or tap \"open console\". The suggestion chips change with what you've typed (tap \"open …\" to get project chips). Drag the handle on the drawer's lip upward, or tap it, to close.\n- Hidden: `pet pepper`, `pet cats`, `ls -a`, `sudo`, `rm`, `konami`, `xyzzy`, `ping`.\n- `#console` in the URL (or localStorage `r1-28:demo` = `1`) opens it on load with `ls projects` already run, for screenshots.",
+  "shortcuts": "- The page underneath is a deliberate placeholder.\n- `open` shows a placeholder sheet, not a real page.\n- `ambience auto` uses local time only; weather isn't wired up.\n- History and the ambience choice persist in localStorage.\n- Not checked on a real Pixel: keeping the input above the on-screen keyboard (it uses visualViewport) works in theory but couldn't be tested headless.\n- The ← → arrows are drawn SVGs, because the vendored font subset lacks those glyphs.",
+  "shots": {
+   "desktop": "_shots/r1-28-desktop.jpg?v=1796761235",
+   "phone": "_shots/r1-28-phone.jpg?v=1796761235"
+  }
  }
 ];

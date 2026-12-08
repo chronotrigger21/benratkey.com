@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
+<title>r1-28 Developer console</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ Placeholder home page (the stand-in) ============ -->
+<div class="home" id="home">
+  <p class="stamp"><span>placeholder home page</span><span class="stamp-sep">·</span><span>the console is the test</span></p>
+
+  <header class="masthead">
+    <h1 class="site-name">Ben Ratkey</h1>
+    <div class="copy-slot">One line: who you are</div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#" data-open="projects">Projects</a>
+      <a href="#" data-open="writing">Writing</a>
+      <a href="#" data-open="guestbook">Guestbook</a>
+      <a href="#" data-open="about">About</a>
+      <a href="#" data-open="contact">Contact</a>
+      <a href="#" data-open="friends">Friends</a>
+      <a href="#" data-open="colophon">Colophon</a>
+    </nav>
+  </header>
+
+  <main class="cols">
+    <section class="block">
+      <h2>Projects</h2>
+      <ul class="list" id="page-projects"></ul>
+    </section>
+    <section class="block">
+      <h2>What Hath God Wrought</h2>
+      <ul class="list posts" id="page-posts"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <button class="konami-glyph" id="glyph" type="button" aria-label="Konami code hint. Long-press to open the console.">
+      <span class="g" data-i="0">↑</span><span class="g" data-i="1">↑</span><span class="g" data-i="2">↓</span><span class="g" data-i="3">↓</span><span class="g arrow-l" data-i="4"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M9 5H1.8M4.6 2.2 1.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="g arrow-r" data-i="5"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h7.2M5.4 2.2 8.2 5 5.4 7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="g arrow-l" data-i="6"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M9 5H1.8M4.6 2.2 1.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="g arrow-r" data-i="7"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h7.2M5.4 2.2 8.2 5 5.4 7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="g" data-i="8">B</span><span class="g" data-i="9">A</span>
+      <span class="hold-ring" aria-hidden="true"></span>
+    </button>
+    <button class="open-console" id="open-console" type="button"><span class="oc-icon" aria-hidden="true">›_</span> open console</button>
+    <p class="foot-meta">sketch r1-28 · <span id="amb-readout">ambience: auto</span></p>
+  </footer>
+
+</div>
+
+<!-- placeholder "page" shown by open <name> or by clicking a link -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="false" aria-labelledby="sheet-title">
+    <button class="sheet-back" id="sheet-back" type="button">‹ home</button>
+    <p class="sheet-path" id="sheet-path"></p>
+    <h2 id="sheet-title"></h2>
+    <p class="sheet-tag" id="sheet-tag"></p>
+    <div class="copy-slot" id="sheet-slot"></div>
+    <div class="sheet-shot" id="sheet-shot">screenshot</div>
+    <p class="sheet-note">placeholder page · only the home page exists in this sketch</p>
+  </div>
+</div>
+
+<!-- ambience washes: one layer per preset, crossfaded -->
+<div class="amb" aria-hidden="true">
+  <div class="wash" data-p="dawn"></div>
+  <div class="wash" data-p="noon"></div>
+  <div class="wash" data-p="golden"></div>
+  <div class="wash" data-p="overcast"></div>
+  <div class="wash" data-p="rain"><div class="rain"></div></div>
+  <div class="wash" data-p="night"></div>
+  <div class="wash" data-p="fog"></div>
+</div>
+
+<!-- konami progress meter (shows after a few correct inputs) -->
+<div class="kmeter" id="kmeter" aria-hidden="true"></div>
+
+<!-- ============ The console drawer ============ -->
+<div class="dim" id="dim" hidden></div>
+<section class="console" id="console" aria-label="Developer console" hidden>
+  <div class="con-bar">
+    <span class="con-title"><span class="dot"></span>console <span class="con-host">benratkey.com</span></span>
+    <span class="con-keys"><kbd>esc</kbd> or <kbd>`</kbd> to close</span>
+    <button class="con-x" id="con-x" type="button" aria-label="Close console">×</button>
+  </div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="chips" id="chips" aria-label="Suggestions"></div>
+  <form class="line" id="line" autocomplete="off">
+    <label class="prompt" for="cmd"><span class="p-host">ratkey</span> <span class="p-cwd">~</span> <span class="p-sym">›</span></label>
+    <div class="field">
+      <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Command">
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+    </div>
+    <button class="run" type="submit" >run</button>
+  </form>
+  <div class="handle" id="handle" aria-hidden="true"><span></span></div>
+</section>
+
+<script type="module" src="console.js"></script>
+</body>
+</html>
