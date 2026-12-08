@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-23 Unweaving · benratkey.com sketch</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--parchment); }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--forest);
+    background: var(--parchment);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The page is tall only so scrolling can unweave the cloth; the content stays put underneath. */
+  .scroller { height: 300vh; }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    touch-action: pan-y;
+    /* laid paper beneath the cloth */
+    background:
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60, 50, 25, 0.12) 100%),
+      repeating-linear-gradient(0deg, rgba(110, 100, 60, 0.07) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(90deg, rgba(110, 100, 60, 0.05) 0 1px, transparent 1px 56px),
+      var(--parchment);
+  }
+  .sheet {
+    height: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(40px, 7vh, 84px) clamp(34px, 5vw, 72px);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "head nav"
+      "proj nav"
+      "post post";
+    gap: clamp(18px, 3.4vh, 40px) clamp(28px, 5vw, 72px);
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin: 0 0 0.6em;
+    display: flex; align-items: center; gap: 0.6em;
+  }
+  .eyebrow::before {
+    content: ""; width: 26px; height: 0;
+    border-top: 2px dashed var(--oxblood);
+  }
+  header { grid-area: head; }
+  h1 {
+    margin: 0 0 0.35em;
+    font-weight: 650;
+    font-size: clamp(2.7rem, 6.4vw, 5.6rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--forest);
+  }
+  h1 .stitch { color: var(--oxblood); }
+  header .copy-slot { max-width: 26em; color: var(--olive); }
+
+  h2 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin: 0 0 0.8em;
+  }
+
+  /* nav as sewn-on labels */
+  nav { grid-area: nav; align-self: center; }
+  .nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .nav a {
+    display: grid;
+    grid-template-columns: 2.2em 1fr auto;
+    align-items: baseline;
+    gap: 0.4em;
+    padding: 0.7em 0.9em 0.65em;
+    text-decoration: none;
+    color: var(--forest);
+    background: #f6efdf;
+    border-radius: 3px;
+    outline: 1.5px dashed rgba(122, 46, 40, 0.55);
+    outline-offset: -5px;
+    box-shadow: 0 1px 0 rgba(60, 50, 25, 0.15), 0 3px 8px -4px rgba(60, 50, 25, 0.35);
+    transition: transform var(--t-press) ease, box-shadow var(--t-press) ease, background 200ms;
+  }
+  .nav a .no { font-size: 0.7rem; color: var(--oxblood); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  .nav a .name { font-size: 1.15rem; font-weight: 560; letter-spacing: -0.01em; }
+  .nav a .sub { font-size: 0.72rem; color: var(--olive); letter-spacing: 0.02em; text-align: right; }
+  .nav a:hover { background: #fbf6ea; }
+  .nav a:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(60, 50, 25, 0.15), 0 1px 3px -2px rgba(60, 50, 25, 0.35); }
+  a:focus-visible { outline: 3px solid var(--oxblood) !important; outline-offset: 2px !important; }
+
+  /* projects as swatch cards */
+  .projects { grid-area: proj; align-self: end; }
+  .swatches { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatches a {
+    display: inline-flex; align-items: center; gap: 0.55em;
+    padding: 0.45em 0.75em 0.45em 0.5em;
+    color: var(--forest); text-decoration: none;
+    font-size: 0.95rem; font-weight: 520;
+    background: rgba(246, 239, 223, 0.85);
+    border: 1px solid rgba(111, 116, 70, 0.35);
+    border-radius: 2px;
+    transition: transform var(--t-press) ease;
+  }
+  .swatches a:active { transform: translateY(1px); }
+  .swatches a::before {
+    content: ""; width: 14px; height: 14px; border-radius: 1px; flex: none;
+    background:
+      repeating-linear-gradient(45deg, var(--sw) 0 2px, transparent 2px 4px),
+      repeating-linear-gradient(-45deg, var(--sw2) 0 2px, transparent 2px 4px),
+      var(--parchment-deep);
+  }
+  .swatches a:hover { border-color: var(--oxblood); }
+
+  .post { grid-area: post; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4em 1.2em; border-top: 1.5px dashed rgba(111, 116, 70, 0.5); padding-top: 1em; }
+  .post h2 { margin: 0; }
+  .post a { color: var(--forest); font-weight: 560; text-decoration-color: var(--oxblood); text-underline-offset: 3px; }
+  .post time { font-size: 0.8rem; color: var(--olive); }
+
+  /* the cloth */
+  #cloth {
+    position: fixed; left: 0; top: 0;
+    width: 100%; height: 100vh; height: 100lvh;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 340ms ease;
+  }
+  .stage.covered a { cursor: default; }
+
+  /* controls over the cloth */
+  .ui { position: fixed; z-index: 3; font-family: var(--font); }
+  #unravel {
+    top: 14px; right: 14px;
+    display: inline-flex; align-items: center; gap: 0.5em;
+    font: 600 0.78rem/1 var(--font); letter-spacing: 0.06em; text-transform: lowercase;
+    color: var(--parchment);
+    background: var(--forest);
+    border: 0; border-radius: 3px;
+    padding: 0.7em 0.95em 0.7em 0.75em;
+    outline: 1.5px dashed rgba(239, 230, 210, 0.55); outline-offset: -4px;
+    box-shadow: 0 3px 0 #1d2617, 0 6px 14px -6px rgba(0,0,0,.5);
+    cursor: pointer;
+    transition: transform var(--t-press) ease, box-shadow var(--t-press) ease;
+  }
+  #unravel:active { transform: translateY(3px); box-shadow: 0 0 0 #1d2617, 0 2px 6px -4px rgba(0,0,0,.5); }
+  #unravel:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+  #unravel svg { width: 18px; height: 18px; }
+  #unravel[aria-pressed="true"] { background: var(--oxblood); box-shadow: 0 3px 0 #4e1c18, 0 6px 14px -6px rgba(0,0,0,.5); }
+
+  .hint {
+    left: 14px; bottom: 14px;
+    max-width: 21em;
+    font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.02em;
+    color: var(--forest);
+    background: rgba(246, 239, 223, 0.94);
+    padding: 0.6em 0.8em;
+    border-radius: 3px;
+    outline: 1.5px dashed rgba(122, 46, 40, 0.5); outline-offset: -4px;
+    box-shadow: 0 4px 12px -6px rgba(0,0,0,.45);
+    pointer-events: none;
+    transition: opacity 900ms ease;
+  }
+  .hint b { font-weight: 600; color: var(--oxblood); }
+  .hint.quiet { opacity: 0.35; }
+  .hint.gone { opacity: 0; }
+  .hint .touch { display: none; }
+  @media (hover: none) { .hint .mouse { display: none; } .hint .touch { display: inline; } }
+
+  .toast {
+    left: 50%; bottom: 18px;
+    transform: translate(-50%, 20px);
+    opacity: 0; pointer-events: none;
+    background: var(--forest); color: var(--parchment);
+    font-size: 0.85rem; padding: 0.75em 1.1em; border-radius: 3px;
+    outline: 1.5px dashed rgba(239,230,210,.5); outline-offset: -4px;
+    transition: opacity 250ms ease, transform 350ms var(--ease-glide);
+    max-width: calc(100vw - 28px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    .sheet {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto auto;
+      grid-template-areas: "head" "nav" "proj" "post";
+      padding: 64px 30px 30px;
+      gap: 18px;
+      align-content: start;
+    }
+    h1 { font-size: 3rem; }
+    .nav { grid-template-columns: 1fr 1fr; gap: 7px; }
+    .nav li:nth-child(2) { grid-column: 1 / -1; }
+    .nav a { grid-template-columns: 1.7em 1fr; padding: 0.6em 0.7em 0.55em; }
+    .nav a .name { font-size: 1rem; }
+    .nav a .sub { grid-column: 2; text-align: left; }
+    .swatches { gap: 6px; }
+    .swatches a { font-size: 0.85rem; padding: 0.4em 0.6em 0.4em 0.45em; }
+    .post { padding-top: 0.8em; }
+    .post a { font-size: 0.92rem; }
+    .hint { left: 50%; transform: translateX(-50%); bottom: 12px; width: calc(100vw - 28px); max-width: none; text-align: center; }
+    .toast { bottom: 70px; }
+  }
+  @media (max-height: 760px) and (max-width: 760px) {
+    .sheet { gap: 12px; padding-top: 56px; }
+    h1 { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+  <button id="unravel" class="ui" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h9M4 17h16" />
+      <path d="M13 12c3 0 3.5 3 6 3.5s1.5 3.5 0 4" stroke-dasharray="2 2.2" />
+    </svg>
+    <span class="lbl">unravel all</span>
+  </button>
+
+  <div class="scroller">
+    <div class="stage" id="stage">
+      <main class="sheet" id="content">
+        <header>
+          <p class="eyebrow">benratkey.com</p>
+          <h1>Ben<br>Ratkey<span class="stitch">.</span></h1>
+          <div class="copy-slot">One line: who you are</div>
+        </header>
+
+        <nav aria-label="Site">
+          <h2>Sections</h2>
+          <ul class="nav">
+            <li><a href="#projects"><span class="no">01</span><span class="name">Projects</span></a></li>
+            <li><a href="#writing"><span class="no">02</span><span class="name">Writing</span><span class="sub">What Hath God Wrought</span></a></li>
+            <li><a href="#guestbook"><span class="no">03</span><span class="name">Guestbook</span></a></li>
+            <li><a href="#about"><span class="no">04</span><span class="name">About</span></a></li>
+            <li><a href="#contact"><span class="no">05</span><span class="name">Contact</span></a></li>
+            <li><a href="#friends"><span class="no">06</span><span class="name">Friends</span></a></li>
+            <li><a href="#colophon"><span class="no">07</span><span class="name">Colophon</span></a></li>
+          </ul>
+        </nav>
+
+        <section class="projects" aria-label="Some projects">
+          <h2>On the loom</h2>
+          <ul class="swatches">
+            <li><a href="#memex" style="--sw:#6f7446;--sw2:#a3ae8a">Memex</a></li>
+            <li><a href="#hard-17" style="--sw:#7a2e28;--sw2:#6f7446">Hard 17</a></li>
+            <li><a href="#mosswick" style="--sw:#2f3b26;--sw2:#a3ae8a">Mosswick</a></li>
+            <li><a href="#monoco" style="--sw:#6f7446;--sw2:#2f3b26">Monoco</a></li>
+            <li><a href="#lumiere" style="--sw:#a3ae8a;--sw2:#7a2e28">Lumiere</a></li>
+            <li><a href="#time-travel" style="--sw:#2f3b26;--sw2:#7a2e28">Time Travel</a></li>
+            <li><a href="#unciv" style="--sw:#7a2e28;--sw2:#a3ae8a">Unciv controller support</a></li>
+          </ul>
+        </section>
+
+        <section class="post" aria-label="Latest writing">
+          <h2>Latest · What Hath God Wrought</h2>
+          <a href="#weekly-round-up-03">Weekly round up #03: AI and tech</a>
+          <time datetime="2026-06-24">Jun 24, 2026</time>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <canvas id="cloth" aria-hidden="true"></canvas>
+
+  <p class="hint ui" id="hint">
+    <span class="mouse"><b>Move</b> over the cloth to part the threads. <b>Scroll</b> to unweave it from the top, or Tab through the links.</span>
+    <span class="touch"><b>Tap or drag sideways</b> to part the threads. <b>Swipe up</b> to unweave it from the top.</span>
+  </p>
+  <div class="toast ui" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="cloth.js"></script>
+</body>
+</html>
