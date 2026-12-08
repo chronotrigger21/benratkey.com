@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-15 Cartridge shelf · Ben Ratkey</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a class="wordmark" href="#" data-toast="You're already home.">Ben Ratkey</a>
+    <div class="copy-slot tagline">One line: who you are</div>
+  </div>
+  <nav class="nav" aria-label="Site">
+    <a href="#" class="on" aria-current="page">Projects</a>
+    <a href="#" data-toast="Writing: “What Hath God Wrought” lives in its own room. Not in this sketch.">Writing</a>
+    <a href="#" data-toast="Guestbook: placeholder.">Guestbook</a>
+    <a href="#" data-toast="About: placeholder.">About</a>
+    <a href="#" data-toast="Contact: placeholder.">Contact</a>
+    <a href="#" data-toast="Friends: placeholder.">Friends</a>
+    <a href="#" data-toast="Colophon: placeholder.">Colophon</a>
+    <button class="snd" id="snd" aria-pressed="true" title="Sound">♪ sound</button>
+  </nav>
+</header>
+
+<main class="room">
+  <section class="shelf-region" id="shelfRegion" aria-label="Project cartridges">
+    <div class="shelf-scroll" id="shelfScroll">
+      <div class="shelf-track" id="track">
+        <div class="board-top"></div>
+        <div class="board-front"><span class="plate">PROJECTS · 9 TITLES · BR-001–009</span></div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Tap a box to pull it off the shelf</p>
+  </section>
+
+  <section class="reader-region" aria-label="Cartridge reader">
+    <div class="reader" id="reader">
+      <div class="reader-topband">
+        <div class="slot" id="slot">
+          <div class="slot-mouth"></div>
+          <div class="slot-well" id="well"></div>
+          <div class="slot-lip"></div>
+        </div>
+        <span class="vent"></span>
+      </div>
+      <div class="reader-front">
+        <div class="panel">
+          <div class="model"><b>BR</b> CARTRIDGE READER <i>CR-9</i></div>
+          <div class="leds">
+            <span class="led pwr" title="power"></span><small>PWR</small>
+            <span class="led rd" id="ledRead" title="read"></span><small>READ</small>
+          </div>
+          <button class="eject" id="eject" disabled><span class="cap">⏏</span><small>EJECT</small></button>
+          <div class="grille" aria-hidden="true"></div>
+        </div>
+        <div class="bezel">
+          <div class="screen" id="screen" data-mode="idle" aria-live="polite">
+            <div class="scr-idle">
+              <div class="scr-logo">BR<span>·</span>CR-9</div>
+              <div class="blink">INSERT CARTRIDGE</div>
+              <div class="sub">Pick a box from the shelf ↑</div>
+            </div>
+            <div class="scr-boot"><div class="scr-logo">BR<span>·</span>CR-9</div><div class="bar"><i></i></div><div class="sub" id="bootTxt">reading…</div></div>
+            <div class="scr-card" id="card"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- stage: the pulled-out box -->
+<div class="dim" id="dim"></div>
+<div class="stage" id="stage"></div>
+<div class="stage-ctl" id="ctl">
+  <p class="ctl-hint" id="ctlHint">Tap the box to open it</p>
+  <div class="ctl-row">
+    <button class="btn" id="bBack">Put back</button>
+    <button class="btn" id="bOpen">Open box</button>
+    <button class="btn primary" id="bInsert" hidden>Insert ▾</button>
+  </div>
+</div>
+<div class="fly" id="fly"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

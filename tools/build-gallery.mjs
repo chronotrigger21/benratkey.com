@@ -49,6 +49,9 @@ function section(md, label) {
   return m ? m[1].trim() : "";
 }
 
+// Per-sketch localStorage set before a screenshot, e.g. to show r1-03's dev mode on the phone shot.
+const PRESET = { "r1-03": { phone: { "r1-03-mode": "dev" } } };
+
 const shotsDir = join(root, "_shots");
 mkdirSync(shotsDir, { recursive: true });
 
@@ -81,6 +84,8 @@ for (const [folder, title, group] of SKETCHES) {
       ["phone", { width: 412, height: 915 }, true, phone],
     ]) {
       const ctx = await browser.newContext({ viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile });
+      const preset = PRESET[id]?.[name];
+      if (preset) await ctx.addInitScript((kv) => { for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); }, preset);
       const page = await ctx.newPage();
       await page.goto(`http://100.121.146.27:8472/${folder}/`, { waitUntil: "load" });
       await page.waitForTimeout(4000);
