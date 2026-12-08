@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Hath God Wrought · benratkey.com</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="gazette.css">
+</head>
+<body data-mode="broadsheet">
+
+<header class="topbar">
+  <a class="back" href="#" data-placeholder="Back to the benratkey.com home page">← back to benratkey.com</a>
+  <span class="crumb">Writing</span>
+  <div class="toggle" role="group" aria-label="Page layout">
+    <button type="button" data-set="broadsheet" aria-pressed="true">Broadsheet</button>
+    <button type="button" data-set="wire" aria-pressed="false">Wire</button>
+    <span class="knob" aria-hidden="true"></span>
+  </div>
+</header>
+
+<!-- ============ BROADSHEET ============ -->
+<main id="broadsheet" class="sheet">
+  <div class="ears">
+    <div class="ear">
+      <span class="ear-k">Section</span>
+      <span class="ear-v">Writing</span>
+      <span class="ear-s">benratkey.com</span>
+    </div>
+    <h1 class="masthead" aria-label="What Hath God Wrought">
+      <span class="mh-line"><span class="mh-a">What Hath</span> <span class="mh-b">God Wrought</span></span>
+    </h1>
+    <button class="ear ear-btn" type="button" data-set="wire">
+      <span class="ear-k">Also on the</span>
+      <span class="ear-v">Wire ⌁</span>
+      <span class="ear-s">9 dispatches</span>
+    </button>
+  </div>
+
+  <div class="morse" id="morse" aria-hidden="true"></div>
+
+  <div class="dateline">
+    <span id="vol">Vol. VI · No. 9</span>
+    <span id="today">—</span>
+    <span class="weather"><i>Weather</i> <b id="weather">—</b></span>
+    <span>Price: free</span>
+  </div>
+
+  <div class="tagline"><div class="copy-slot">Optional: one line under the masthead</div></div>
+
+  <!-- Lead + recurring column -->
+  <section class="row row-lead">
+    <article class="lead" data-post="0">
+      <p class="kicker">Weekly round up · No. 03 · Latest</p>
+      <h2 class="headline"><a href="#" data-open="0">Weekly round up #03: AI and tech</a></h2>
+      <p class="byline"><time>Jun 24, 2026</time> <span class="dot">·</span> <span data-words="0"></span></p>
+      <div class="lead-body">
+        <figure class="photo photo-lead"><span class="photo-tag">photo</span></figure>
+        <div class="lead-text">
+          <div class="copy-slot standfirst">Standfirst: one or two lines on what this round up covers</div>
+          <div class="copy-slot">Opening paragraph (or leave it to the standfirst)</div>
+          <p class="jump"><a href="#" data-open="0">Continued on p. 2 →</a></p>
+          <div class="mini-wire" data-wire-of="0" aria-label="Wire form of this post"></div>
+        </div>
+      </div>
+    </article>
+
+    <aside class="column-box">
+      <div class="col-head">
+        <svg viewBox="0 0 40 24" class="key" aria-hidden="true"><rect x="2" y="18" width="36" height="4" rx="1"/><rect x="8" y="10" width="24" height="3" rx="1.5"/><circle cx="30" cy="8" r="4"/><rect x="11" y="13" width="3" height="5"/></svg>
+        <div>
+          <p class="col-title">Weekly round up</p>
+          <p class="col-sub">A recurring column · 3 issues</p>
+        </div>
+      </div>
+      <article class="col-item" data-post="1">
+        <p class="col-no">No. 02</p>
+        <h3><a href="#" data-open="1">Games and emulation</a></h3>
+        <p class="byline"><time>Jun 11, 2026</time> · <span data-words="1"></span></p>
+        <div class="copy-slot">Excerpt: one line</div>
+      </article>
+      <article class="col-item" data-post="2">
+        <p class="col-no">No. 01</p>
+        <h3><a href="#" data-open="2">Personal updates from Oregon</a></h3>
+        <p class="byline"><time>May 27, 2026</time> · <span data-words="2"></span></p>
+        <div class="copy-slot">Excerpt: one line</div>
+      </article>
+      <p class="col-foot">Next issue: <span class="blank">______</span></p>
+    </aside>
+  </section>
+
+  <div class="rule-double"></div>
+
+  <section class="row row-three">
+    <article class="story" data-post="3">
+      <p class="kicker">Books</p>
+      <h3 class="h-mid"><a href="#" data-open="3">books I read in 2023</a></h3>
+      <p class="byline"><time>Jan 17, 2024</time> · <span data-words="3"></span></p>
+      <figure class="photo photo-sm"><span class="photo-tag">photo</span></figure>
+      <div class="copy-slot">Excerpt: one or two lines</div>
+    </article>
+    <article class="story" data-post="4">
+      <p class="kicker">Letters</p>
+      <h3 class="h-mid"><a href="#" data-open="4">advice to my past self</a></h3>
+      <p class="byline"><time>Jul 13, 2023</time> · <span data-words="4"></span></p>
+      <div class="copy-slot">Excerpt: one or two lines</div>
+      <div class="pull">“<span class="copy-slot inline">Pull quote from the post</span>”</div>
+    </article>
+    <article class="story" data-post="5">
+      <p class="kicker">Dispatch <span class="morgue">From the morgue</span></p>
+      <h3 class="h-mid"><a href="#" data-open="5">Philadelphia and Vibecamp</a></h3>
+      <p class="byline"><time>Jun 12, 2023</time> · <span data-words="5"></span></p>
+      <figure class="photo photo-sm photo-tall"><span class="photo-tag">photo</span></figure>
+      <div class="copy-slot">Excerpt: one or two lines</div>
+    </article>
+  </section>
+
+  <div class="rule-single"></div>
+
+  <section class="row row-three">
+    <article class="story" data-post="6">
+      <p class="kicker">Letters</p>
+      <h3 class="h-mid"><a href="#" data-open="6">an open letter to jesus christ</a></h3>
+      <p class="byline"><time>Jan 30, 2022</time> · <span data-words="6"></span></p>
+      <div class="copy-slot">Excerpt: one or two lines</div>
+    </article>
+    <div class="series span2">
+      <p class="series-head"><span>Worldview interviews</span><span class="series-n">2 conversations</span></p>
+      <div class="series-cols">
+        <article class="story" data-post="7">
+          <h3 class="h-mid"><a href="#" data-open="7">worldview interview with deepfates</a></h3>
+          <p class="byline"><time>Dec 15, 2021</time> · <span data-words="7"></span></p>
+          <div class="copy-slot">Excerpt: one line</div>
+        </article>
+        <article class="story" data-post="8">
+          <h3 class="h-mid"><a href="#" data-open="8">worldview interview with BEAST</a></h3>
+          <p class="byline"><time>Oct 30, 2021</time> · <span data-words="8"></span></p>
+          <div class="copy-slot">Excerpt: one line</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sheet-foot">
+    <a href="#" data-placeholder="RSS feed">Subscribe: RSS</a>
+    <a href="#" data-placeholder="Full archive of every post">Back issues</a>
+    <a href="#" data-placeholder="Back to the benratkey.com home page">← benratkey.com</a>
+    <span class="foot-end">End of edition</span>
+  </footer>
+</main>
+
+<!-- ============ WIRE ============ -->
+<main id="wire-view" class="wire" hidden>
+  <div class="wire-head">
+    <p class="wire-title">What Hath God Wrought</p>
+    <p class="wire-sub">Wire service · newest first</p>
+    <div class="wire-status">
+      <span class="lamp" id="lamp"></span>
+      <span id="status">Line idle</span>
+      <button type="button" class="receive-all" id="receiveAll">Receive all</button>
+    </div>
+  </div>
+  <div class="slips" id="slips"></div>
+  <p class="wire-end" id="wireEnd" hidden>END OF TRANSMISSION · <a href="#" data-set="broadsheet">back to the broadsheet</a></p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="gazette.js"></script>
+</body>
+</html>
