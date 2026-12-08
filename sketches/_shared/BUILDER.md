@@ -1,0 +1,62 @@
+# Sketch builder conventions (round 1)
+
+You are building **one** rough home-page sketch for Ben's personal site. First read:
+- `/home/ben/projects/benratkey.com/CLAUDE.md` (rules, especially the copy-slot rule)
+- `/home/ben/projects/benratkey.com/docs/brief.md` (taste profile and content inventory)
+- `/home/ben/projects/benratkey.com/docs/sketch-round-1.md` (round goals and sketch rules)
+
+## Folder
+
+Everything for your sketch lives in `sketches/r1-NN-slug/` (the exact folder is in your brief). Touch nothing outside that folder.
+- `index.html` is the entry point. Plain HTML/CSS/JS, ES modules OK. No build step, no npm, and no CDN or network requests: everything loads from your own folder.
+- `notes.md` follows the template below.
+- Copy shared assets **into your folder** so it stays self-contained:
+  - `sketches/_shared/tokens.css` → `tokens.css` (palettes, `--font`, `.copy-slot` style, motion easing). Use these colors; you may add shades.
+  - `sketches/_shared/fonts/*.woff2` → `fonts/` (Space Grotesk variable, 300–700). tokens.css expects them at `fonts/`.
+  - Only if you need real 3D: `sketches/_shared/three-0.187.0/three.module.js` and `three.core.js` → `lib/`, plus any addon you actually import from `_shared/three-0.187.0/addons/...` (keep its relative path under `lib/addons/` and check its imports resolve). Use an import map: `{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}`. three.js is **r187**. Prefer SVG/CSS/Canvas 2D when they do the job; use three.js only when the concept truly needs real 3D.
+  - Other libraries: avoid. If one is essential, vendor a pinned exact version into `lib/` and record the version in notes.md.
+
+## Content rules (non-negotiable)
+
+- **Never write prose in Ben's voice.** Anywhere real copy goes (a bio, an intro, a project blurb, a post excerpt), put a copy slot: `<div class="copy-slot">One line: who you are</div>`. Keep prompts short and sparse. Labels, navigation words, project names, post titles and dates are fine to fill in.
+- Use the **real** project names and post titles from brief.md (no lorem ipsum). Projects: Memex, Hard 17, Mosswick, Monoco, Lumiere, Flight award tracker, Personal AI agent, Time Travel, Unciv controller support. Site sections: Projects, Writing ("What Hath God Wrought"), Guestbook, About, Contact, Friends, Colophon.
+- Links can go to `#` or show a placeholder panel: this is the home page only. But every place the concept says is reachable must be reachable and visibly respond.
+
+## Quality bar
+
+- **Rough is fine, broken is not.** About an hour of work. Spend effort on the concept's core feeling, not on edge polish.
+- Must work on a **phone** (Ben uses a Pixel: touch, ~412×915 CSS px, no hover) and on **desktop**. Add `<meta name="viewport" content="width=device-width, initial-scale=1">`. Panning and zooming must work with touch (pointer events; `touch-action: none` on the canvas or map you pan).
+- **Respect `prefers-reduced-motion`:** no ambient loops, and camera moves become instant or short fades. The sketch must still make sense.
+- Motion is slow and physical: ambient float, slow sky shift, camera glide with easing, tactile press. Nothing frantic.
+- Taste: Space Grotesk for everything (Archivo Expanded, Krona One and Dela Gothic One are liked as display faces but are not vendored: skip them). Avoid didone, blackletter, jewel tones, pure monochrome, pixel art, clay, watercolor, pea-green LCD and amber phosphor.
+- Make it feel original and crafted, not like a template. Small delightful details count.
+
+## Check your work
+
+A static server already serves `sketches/` at `http://127.0.0.1:8471/` (do not start another one). Screenshot both sizes and look at them:
+
+```
+. ~/.local/share/ms-playwright/env.sh && node /home/ben/projects/benratkey.com/tools/shot.mjs http://127.0.0.1:8471/r1-NN-slug/ /tmp/claude-1000/-home-ben-projects-benratkey-com/6fd3c025-3aaf-5338-977a-5ed14bdcbfe3/scratchpad/r1-NN --wait 3000
+```
+
+It prints console errors, failed requests and page errors; fix them all. Then view `...-desktop.png` and `...-phone.png` with the Read tool. WebGL runs via SwiftShader there (slow but correct). To test an interaction (a click, a toggle), write a small throwaway Playwright script in the scratchpad modeled on `tools/shot.mjs`. Delete your scratch PNGs when done. Don't leave any process running.
+
+## notes.md template
+
+```
+# r1-NN Title
+
+**Concept:** two lines.
+
+**Judge:** what Ben should look at and decide (2–4 bullets).
+
+**Try:** how to interact (tap, drag, keys).
+
+**Shortcuts:** what's faked, rough or missing. Say so if the sketch is deliberately high-friction.
+
+**Tech:** plain / Canvas / SVG / three.js r187, any vendored libs with versions.
+```
+
+## Report back
+
+Reply in under 120 words: the folder, what you built, anything broken or faked, and anything you're unsure Ben will like.
