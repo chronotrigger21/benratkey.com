@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-08 Book of maps</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="desk">
+  <div class="book" id="book">
+    <div class="cover" aria-hidden="true"></div>
+    <div class="edges" aria-hidden="true"></div>
+    <div class="block" id="block"></div>
+    <nav class="tabs" id="tabs" aria-label="Plates"></nav>
+  </div>
+  <p class="deskhint">← → to turn · tap a place in a gazetteer</p>
+</main>
+<nav class="pbar" id="pbar" aria-label="Pages">
+  <button id="prev" aria-label="Previous">‹</button>
+  <div class="seg"><button id="seg-l" class="on">Map</button><button id="seg-r">Gazetteer</button></div>
+  <span id="pg" class="pg"></span>
+  <button id="next" aria-label="Next">›</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
