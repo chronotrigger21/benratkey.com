@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r1-05 Pop-up book atlas · benratkey.com sketch</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+  <div id="stage" aria-hidden="true"></div>
+
+  <header class="mast">
+    <span class="mast-name">benratkey.com</span>
+  </header>
+
+  <!-- Ribbon tabs: jump to a region. Built by main.js -->
+  <nav id="tabs" aria-label="Regions"></nav>
+
+  <button class="edge edge-prev" id="prev" aria-label="Previous spread"><span>&#8592;</span></button>
+  <button class="edge edge-next" id="next" aria-label="Next spread"><span>&#8594;</span></button>
+
+  <section id="caption" aria-live="polite">
+    <div class="cap-kicker" id="capKicker"></div>
+    <h1 class="cap-title" id="capTitle"></h1>
+    <div class="copy-slot cap-slot" id="capSlot"></div>
+    <div class="cap-chips" id="capChips"></div>
+    <p class="cap-hint" id="capHint">Drag a page, tap an edge, or use ← →</p>
+  </section>
+
+  <div id="tip" role="tooltip"></div>
+
+  <div id="panel" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <div class="card-kicker" id="panelKicker"></div>
+      <h2 id="panelTitle"></h2>
+      <div id="panelBody"></div>
+      <div class="card-actions">
+        <a href="#" class="btn" id="panelGo">Open</a>
+        <button class="btn btn-ghost" id="panelClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fail" hidden>
+    <p>This sketch needs WebGL to fold its pop-ups.</p>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

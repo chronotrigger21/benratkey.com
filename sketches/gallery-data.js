@@ -63,11 +63,14 @@ window.GALLERY = [
   "title": "Pop-up book atlas",
   "group": "A",
   "built": true,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "shots": null
+  "concept": "A cloth-bound atlas lying open on a table. Each spread is one region of the site, and its papercraft scenery pops up off the page as the spread opens and folds flat again as you turn away.",
+  "judge": "- The hero moment: turn a page slowly (drag it) and watch one scene fold down while the next rises. Is it physical enough to carry the site?\n- Real V-fold mechanics put every pop-up on the gutter, so each scene reads as layered stage flats and labels sitting on the fold bend around the corner (\"Lumiere\", \"Home\"). Charming, or too hard to read?\n- Phone: the camera sits close, and you tap a page to glide to it. Does it still read as a book?\n- Is a whole book (five spreads) the right size for a home page, or should it be one spread that opens on load?",
+  "tryIt": "Drag a page sideways to turn it by hand (let go past about a third and it finishes). Or tap the outer page edges, the round arrow buttons, ← → keys, or keys 1–5. The ribbon tabs jump to a region and flip through the spreads in between. Click a pop-up or a line in the printed key to open its placeholder card. The contents peaks are links. Look for a snake by the About signpost. On phone: swipe to turn, tap a page to look closer, and the chips under the book are the readable list.",
+  "shortcuts": "Pages are stiff boards (realistic for pop-up books) with no paper curl. Every pop-up is a V-fold glued across the gutter, all sharing one fold angle, so they fold in lockstep and never collide. No pull-tabs or off-gutter mechanisms. Silhouettes are a \"skyline\" with no holes, so anything that overhangs is filled to the ground. Labels on the pop-ups are small on phone, which is why the caption repeats them as chips. The guestbook form saves nothing. Opening a link shows a placeholder card. Reduced motion: no cover-opening intro, pop-ups already raised, page changes cross-fade.",
+  "shots": {
+   "desktop": "_shots/r1-05-desktop.jpg?v=1796707835",
+   "phone": "_shots/r1-05-phone.jpg?v=1796707835"
+  }
  },
  {
   "id": "r1-06",
