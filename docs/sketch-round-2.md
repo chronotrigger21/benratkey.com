@@ -10,7 +10,7 @@ Approved by Ben on 2026-12-08, one question at a time. It supersedes `round-2-dr
 |---|---|---|
 | 1 | The Wire | The Wire becomes Ben's **microblog**: short posts (a couple of hundred words or fewer) shown as telegrams. It's part of What Hath God Wrought, no longer a second view of the long posts. It's the baseline in every blog variant. |
 | 2 | Sorting the broadsheet | Only **real series** get grouped (Weekly round up, Worldview interviews), each in its own column box. **Recency and length** decide each post's size and position. **Back issues** (past front pages) and **the morgue** (a plain index by date) cover the chronology. **Form labels** (Letter, Review, Dispatch…) versus no labels is one of the things the variants test. No invented subject categories. |
-| 3 | Order | The performance spike and the blog variants run **in parallel**. The world prototypes start after Ben sends the Pixel numbers. |
+| 3 | Order | The performance spike and the blog variants run **in parallel**. The world prototypes start after Ben sends the Pixel numbers. **Renderer chosen 2026-12-09: WebGL** (see step 0e). |
 | 4 | Count | **5 blog variants** (each with a front page, the Wire and one post page) and **6 world prototypes** built in layers. The bench pages don't count and aren't rated. |
 | 5 | Performance | The **Pixel 10a** must be smooth: p95 frame time ≤ 16.7 ms during the bench script. Slower devices must stay usable, through an automatic **lighter tier**. Bench devices: the Pixel 10a, Ben's wife's ~3-year-old iPhone, an iPhone SE (2nd gen) and a couple of older Androids. |
 | 5b | Reaching the bench | A **temporary bench server on the home network** (`192.168.0.132`), serving only the bench pages and recording each run's results to a file. It runs only for the benchmarking session. The gallery stays tailnet-only. |
@@ -72,6 +72,8 @@ Each bench page also builds its **lighter tier**: static waves, baked shadows an
 **Pre-flight check** before Ben's session: run every bench page in headless Chromium with the CPU slowed down. This is only a rough stand-in. With no GPU here, WebGL falls back to software rendering and looks far worse than it would on a phone.
 
 **0e. The decision.** Pick the renderer that meets the Pixel target with the most headroom, keeps the lighter tier usable on the iPhone SE and the old Androids, and still looks like r1-01/r1-03 to Ben. Record it in this file.
+
+**Decided 2026-12-09: WebGL (three.js r187).** Ben ran the bench on six devices (the Pixel 10a, an iPhone 15, an iPhone SE 2nd gen, a Pixel 1 and a ThinkPad X240; numbers in `docs/perf-spike.md`). WebGL was best or tied on every device and the only renderer to hold 60 fps on both iPhones; optimized SVG crashed on the iPhone 15 and stuttered on the SE; Canvas missed the target on both iPhones. Ben reviewed `r2-bench-webgl` on his Pixel and found no dealbreakers in its look: "We'll tune as we go and polish things along the way." The world prototypes start from `sketches/r2-bench-webgl/`.
 
 In the gallery, the bench pages sit in their own **Bench** section with no ratings.
 
