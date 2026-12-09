@@ -1,0 +1,18 @@
+/* Display faces Ben likes (brief.md). Vendored from Fontsource 5.3.1 (SIL OFL 1.1; licenses alongside).
+   Copy this folder into your sketch as fonts-display/ and link this file. Latin subset only. */
+@font-face {
+  font-family: "Archivo";
+  src: url("archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+/* "Archivo Expanded" = Archivo with font-stretch: 125% (or font-variation-settings: "wdth" 125). */
+@font-face {
+  font-family: "Krona One";
+  src: url("krona-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Dela Gothic One";
+  src: url("dela-gothic-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}

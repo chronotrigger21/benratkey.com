@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Hath God Wrought · benratkey.com</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="dense.css">
+</head>
+<body data-view="front">
+
+<div class="lamp-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="#" data-placeholder="The benratkey.com home page">← benratkey.com</a>
+  <span class="crumb">Writing</span>
+  <nav class="nav" aria-label="What Hath God Wrought">
+    <a href="#/" data-nav="front">Front page</a>
+    <a href="#/wire" data-nav="wire">The Wire <span class="nav-new" id="navNew" hidden></span></a>
+    <a href="#/back-issues" data-nav="back-issues">Back issues</a>
+    <a href="#/morgue" data-nav="morgue">Morgue</a>
+  </nav>
+  <a class="rss" href="#" data-placeholder="RSS feed">RSS</a>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="amb" id="amb">
+  <button type="button" class="amb-pill" id="ambPill" aria-expanded="false" aria-controls="ambPanel">◐ ambience</button>
+  <div class="amb-panel" id="ambPanel" hidden>
+    <p class="amb-read"><b id="ambName">—</b> <span id="ambTime">—</span></p>
+    <label>Hour <input type="range" id="ambHour" min="0" max="24" step="0.05" value="12"></label>
+    <label>Weather
+      <select id="ambWeather">
+        <option value="clear">clear</option>
+        <option value="overcast">overcast</option>
+        <option value="rain">rain</option>
+        <option value="fog">fog</option>
+      </select>
+    </label>
+    <button type="button" id="ambLive">Live</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

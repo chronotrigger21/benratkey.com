@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Hath God Wrought · benratkey.com</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="front">
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="back" href="#" data-placeholder="The benratkey.com home page">← benratkey.com</a>
+  <nav class="nav" aria-label="What Hath God Wrought">
+    <a href="#/" data-nav="front">Front page</a>
+    <a href="#/wire" data-nav="wire">The Wire <span class="nav-new" id="navNew" hidden></span></a>
+    <a href="#/issues" data-nav="issues">Back issues</a>
+    <a href="#/morgue" data-nav="morgue">Morgue</a>
+  </nav>
+  <a class="rss" href="#" data-placeholder="The RSS feed">RSS</a>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<button class="dev-pill" id="devPill" type="button" aria-expanded="false" aria-controls="devPanel">dev · edition</button>
+<section class="dev-panel" id="devPanel" hidden aria-label="Ambience debug">
+  <div class="dev-row">
+    <b id="devEdition">—</b>
+    <span id="devTime">—</span>
+    <span class="dev-live" id="devLive">live</span>
+  </div>
+  <label class="dev-slider">
+    <span>Time of day</span>
+    <input type="range" id="devHour" min="0" max="24" step="0.05" value="12">
+  </label>
+  <div class="dev-presets">
+    <button type="button" data-preset="morning">Morning</button>
+    <button type="button" data-preset="midday">Midday</button>
+    <button type="button" data-preset="evening">Evening</button>
+    <button type="button" data-preset="late">Late</button>
+  </div>
+  <label class="dev-select">
+    <span>Weather</span>
+    <select id="devWeather">
+      <option value="">Weather of the day</option>
+      <option value="clear">Clear</option>
+      <option value="overcast">Overcast</option>
+      <option value="rain">Rain</option>
+      <option value="fog">Fog</option>
+    </select>
+  </label>
+  <div class="dev-presets">
+    <button type="button" id="devLiveBtn">Live</button>
+    <button type="button" id="devTwoNew" title="Mark all but the two newest telegrams as seen">Wire: 2 unseen</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

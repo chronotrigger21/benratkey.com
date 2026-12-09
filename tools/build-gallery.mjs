@@ -1,6 +1,6 @@
 // Builds the sketch gallery data and screenshots.
 // Usage: . ~/.local/share/ms-playwright/env.sh && node tools/build-gallery.mjs [--only r1-01,r1-02] [--no-shots]
-// Reads sketches/r1-*/notes.md, screenshots each built sketch (desktop 1440x900, phone 412x915) from the
+// Reads each listed sketch's notes.md (round 1 and round 2), screenshots each built sketch (desktop 1440x900, phone 412x915) from the
 // tailnet gallery server (100.121.146.27:8472) into sketches/_shots/, and writes sketches/gallery-data.js.
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
@@ -42,7 +42,20 @@ const SKETCHES = [
   ["r1-26-gazette", "The Gazette", "E"],
   ["r1-27-memory-card", "Memory card", "E"],
   ["r1-28-dev-console", "Developer console", "E"],
+  // Round 2: blog variants (R2B), world prototypes (R2W, added after the bench), and unrated bench pages (BENCH).
+  ["r2-01-gazette-refined", "Gazette: Refined", "R2B"],
+  ["r2-02-gazette-dense", "Gazette: Dense", "R2B"],
+  ["r2-03-gazette-gilded", "Gazette: Gilded", "R2B"],
+  ["r2-04-gazette-evening", "Gazette: Evening edition", "R2B"],
+  ["r2-05-gazette-display", "Gazette: Display face", "R2B"],
+  ["r2-bench-run", "Run every bench", "BENCH"],
+  ["r2-bench-baseline", "Bench: baseline (r1-03 as-is)", "BENCH"],
+  ["r2-bench-svg", "Bench: optimized SVG", "BENCH"],
+  ["r2-bench-canvas", "Bench: Canvas 2D", "BENCH"],
+  ["r2-bench-webgl", "Bench: WebGL", "BENCH"],
 ];
+// r1-01-slug -> r1-01; r2-bench-svg -> r2-bench-svg
+const idOf = (folder) => folder.match(/^r\d-(?:bench-[a-z]+|\d\d)/)[0];
 
 function section(md, label) {
   const m = md.match(new RegExp(`\\*\\*${label}:\\*\\*([\\s\\S]*?)(?=\\n\\*\\*[A-Z][a-z]+:\\*\\*|$)`));
@@ -66,7 +79,7 @@ if (!noShots) {
 
 const data = [];
 for (const [folder, title, group] of SKETCHES) {
-  const id = folder.slice(0, 5);
+  const id = idOf(folder);
   const dir = join(root, folder);
   const built = existsSync(join(dir, "index.html"));
   const notesPath = join(dir, "notes.md");
@@ -77,6 +90,7 @@ for (const [folder, title, group] of SKETCHES) {
     judge: section(notes, "Judge"),
     tryIt: section(notes, "Try"),
     shortcuts: section(notes, "Shortcuts"),
+    pages: section(notes, "Pages"),
     shots: null,
   };
   const desk = join(shotsDir, `${id}-desktop.jpg`);

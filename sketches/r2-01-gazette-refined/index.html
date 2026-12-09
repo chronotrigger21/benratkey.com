@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Hath God Wrought · benratkey.com</title>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="gazette.css">
+</head>
+<body data-view="front">
+
+<header class="topbar">
+  <a class="back" href="#" data-placeholder="The benratkey.com home page">← benratkey.com</a>
+  <span class="crumb">Writing</span>
+  <nav class="toggle" aria-label="What Hath God Wrought">
+    <a href="#/" data-v="front"><span class="long">Front page</span><span class="short">Front</span></a>
+    <a href="#/wire" data-v="wire">Wire</a>
+    <a href="#/morgue" data-v="morgue">Morgue</a>
+    <span class="knob" aria-hidden="true"></span>
+  </nav>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ambience debug: scrub the time of day (for review) -->
+<div class="amb" id="amb">
+  <button type="button" class="amb-pill" id="ambPill" aria-expanded="false" aria-controls="ambPanel" title="Ambience (debug)">
+    <span class="amb-dot" aria-hidden="true"></span><span id="ambClock">--:--</span>
+  </button>
+  <div class="amb-panel" id="ambPanel" hidden>
+    <p class="amb-title">Ambience · debug</p>
+    <label class="amb-row">Time <output id="ambOut">--:--</output>
+      <input type="range" id="ambHour" min="0" max="24" step="0.05" value="12">
+    </label>
+    <label class="amb-row">Weather
+      <select id="ambWeather">
+        <option value="clear">Clear</option>
+        <option value="overcast">Overcast</option>
+        <option value="rain">Rain</option>
+        <option value="fog">Fog</option>
+      </select>
+    </label>
+    <div class="amb-btns">
+      <button type="button" id="ambLive">Live</button>
+      <span id="ambState">live</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

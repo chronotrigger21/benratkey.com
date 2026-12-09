@@ -62,3 +62,30 @@ It prints console errors, failed requests and page errors; fix them all. Then vi
 ## Report back
 
 Reply in under 120 words: the folder, what you built, anything broken or faked, and anything you're unsure Ben will like.
+
+---
+
+# Round 2 additions
+
+Round 2 builds **fuller prototypes**, not rough home pages. Everything above still applies, with these changes. Where they conflict, this section wins.
+
+**Read first, in addition to the files above:** `/home/ben/projects/benratkey.com/docs/sketch-round-2.md` (the approved plan), `docs/sketch-round-1-results.md` (Ben's verdicts) and the `notes.md` of every round 1 sketch your brief names. Your brief is the final word on your prototype.
+
+- **Folder:** `sketches/r2-NN-slug/` (exact name in your brief). Touch nothing outside it. You may read any round 1 folder and copy code from it into yours, but **never edit a round 1 folder.**
+- **Several pages, all working.** A prototype can have several pages or views (separate HTML files, or routes in one page). Links between them work, the browser back button works, and each view has its own URL that survives a reload (hash or query routes are fine). Only things outside the prototype (other parts of the site, RSS) may be placeholders, and they must visibly respond (a toast or a panel).
+- **Time:** spend what the prototype needs, roughly 2–3 hours of agent work. Still prefer a working whole over polished corners.
+- **Display fonts:** `sketches/_shared/fonts-display/` now holds Archivo (variable, with a width axis: Archivo Expanded is `font-stretch: 125%`), Krona One and Dela Gothic One. Copy the folder into yours as `fonts-display/` and link its `display.css`. Use them only where your brief says.
+- **Ambience:** where your brief asks for it, reuse r1-13's model (season, hour and a daily weather seed) by copying the code you need from `sketches/r1-13-ambience-showcase/js/`, plus a small debug control to scrub the time of day.
+- **Placeholders that aren't copy:** invented dates, word counts and counts of things are fine when the brief allows them, but list them under **Shortcuts** in your notes.
+
+**Check your work** with this session's scratchpad (not the round 1 path above):
+
+```
+. ~/.local/share/ms-playwright/env.sh && node /home/ben/projects/benratkey.com/tools/shot.mjs http://100.121.146.27:8472/r2-NN-slug/ /tmp/claude-1000/-home-ben-projects-benratkey-com/986b7765-d667-58af-9a87-22ec551171e7/scratchpad/r2-NN/shot --wait 3000
+```
+
+Keep all scratch files inside your own `scratchpad/r2-NN/` subfolder. Screenshot **every** view of your prototype at both sizes, not just the first, and click through its navigation with a small Playwright script (including the back button and a reload on a deep URL).
+
+**notes.md:** same template, titled `# r2-NN Title`. Add a line `**Pages:**` listing each view and its URL, so the gallery can link to them.
+
+**Report back** in under 150 words.

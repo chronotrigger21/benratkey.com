@@ -75,11 +75,17 @@
   #out textarea { min-height: 11em; background: var(--night-2); color: var(--night-cream); border-color: var(--olive); }
   #out .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.85rem; }
   #out button { background: var(--parchment); }
+  .pages { margin: 4px 0 0; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .pages a { color: var(--oxblood); }
+  .tool { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+  details.round1 { margin-top: 2.5rem; }
+  details.round1 > summary { cursor: pointer; font-size: 1.15rem; font-weight: 600; padding: 0.6rem 0; }
+  .lead-note { max-width: 60ch; font-size: 0.9rem; opacity: 0.8; margin: 0.2rem 0 0.8rem; }
 </style>
 </head>
 <body>
 <header>
-  <h1>benratkey.com <small>· sketch round 1</small></h1>
+  <h1>benratkey.com <small>· sketch round 2</small></h1>
   <span class="tally" id="tally"></span>
   <span class="spacer"></span>
   <div class="filters" role="group" aria-label="Filter">
@@ -98,6 +104,13 @@
 </div>
 <script src="gallery-data.js"></script>
 <script>
+  // Round 2 first. BENCH pages are measuring tools: no ratings. Round 1 sits in a collapsed section below.
+  const ROUND2 = {
+    R2B: "Round 2 · Blog: What Hath God Wrought",
+    R2W: "Round 2 · World",
+    BENCH: "Bench (measuring tools, not rated)",
+  };
+  const RATED2 = ["R2B", "R2W"];
   const GROUPS = {
     A: "A · Papercraft and geography",
     B: "B · Handheld console",
@@ -117,19 +130,49 @@
     const main = document.getElementById("main");
     main.innerHTML = "";
     const data = window.GALLERY || [];
-    let built = 0, rated = 0;
-    for (const d of data) { if (d.built) built++; if (state[d.id]?.r) rated++; }
-    document.getElementById("tally").textContent = `${built}/${data.length} built · ${rated} rated`;
-    for (const [g, label] of Object.entries(GROUPS)) {
+    tally();
+    const section = (target, g, label) => {
       const items = data.filter((d) => d.group === g).filter((d) => {
+        if (g === "BENCH") return filter === "all";
         const r = state[d.id]?.r;
         return filter === "all" || (filter === "todo" ? !r && d.built : r === filter);
       });
-      if (!items.length) continue;
-      const h = document.createElement("h2"); h.textContent = label; main.append(h);
-      const grid = document.createElement("div"); grid.className = "grid"; main.append(grid);
+      if (!items.length) return;
+      const h = document.createElement("h2"); h.textContent = label; target.append(h);
+      if (g === "BENCH") {
+        const p = document.createElement("p"); p.className = "lead-note";
+        p.textContent = "These pages measure frame rates to pick the world's renderer. Open “Run every bench” on a phone, tap once and wait.";
+        target.append(p);
+      }
+      const grid = document.createElement("div"); grid.className = "grid"; target.append(grid);
       for (const d of items) grid.append(card(d));
+    };
+    for (const [g, label] of Object.entries(ROUND2)) section(main, g, label);
+    const r1 = document.createElement("details"); r1.className = "round1";
+    r1.open = sessionStorage.getItem("r1-open") === "1";
+    r1.addEventListener("toggle", () => sessionStorage.setItem("r1-open", r1.open ? "1" : "0"));
+    r1.innerHTML = `<summary>Round 1 · 28 home-page sketches (rated 2026-12-08)</summary>`;
+    for (const [g, label] of Object.entries(GROUPS)) section(r1, g, label);
+    if (r1.querySelector(".card")) main.append(r1);
+  }
+
+  function tally() {
+    const data = (window.GALLERY || []).filter((d) => RATED2.includes(d.group));
+    document.getElementById("tally").textContent =
+      `Round 2: ${data.filter((d) => d.built).length} built · ${data.filter((d) => state[d.id]?.r).length} rated`;
+  }
+
+  // "Pages" in notes.md: link every `backticked` relative URL (page.html, ?x, #x) to the sketch's folder.
+  function pagesHtml(d) {
+    if (!d.pages) return "";
+    const links = [];
+    for (const line of d.pages.split("\n")) {
+      const m = line.match(/`([^`\s]+)`/);
+      if (!m || /^(https?:|\/)/.test(m[1])) continue;
+      const label = line.split("`")[0].replace(/^[\s*-]+/, "").replace(/[\s:–—-]+$/, "").trim() || m[1];
+      links.push(`<a href="${d.folder}/${m[1].replace(/^\.\//, "")}">${esc(label)}</a>`);
     }
+    return links.length ? `<p class="pages">${links.join("")}</p>` : "";
   }
 
   function card(d) {
@@ -147,9 +190,10 @@
     el.innerHTML = `
       <div class="shots">${shots}</div>
       <div class="title"><code>${d.id}</code><b>${esc(d.title)}</b>${d.built ? `<a class="btn open" href="${href}">Open →</a>` : ""}</div>
+      ${pagesHtml(d)}
       ${d.concept ? `<p class="concept">${esc(d.concept)}</p>` : ""}
       ${more ? `<details><summary>What to judge, how to try it</summary>${more}</details>` : ""}
-      ${d.built ? `<div class="rate">
+      ${d.group === "BENCH" ? `<p class="tool">Measuring tool · not rated</p>` : d.built ? `<div class="rate">
         ${Object.entries(MARK).map(([k, m]) => `<button data-r="${k}" aria-pressed="${s.r === k}" aria-label="${k}">${m}</button>`).join("")}
       </div>
       <textarea placeholder="Note" aria-label="Note for ${esc(d.title)}">${esc(s.n || "")}</textarea>` : ""}`;
@@ -159,9 +203,7 @@
       state[d.id] = cur; save();
       el.querySelectorAll("[data-r]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.r === cur.r));
       if (cur.r) el.dataset.rating = cur.r; else delete el.dataset.rating;
-      const data = window.GALLERY;
-      document.getElementById("tally").textContent =
-        `${data.filter((x) => x.built).length}/${data.length} built · ${data.filter((x) => state[x.id]?.r).length} rated`;
+      tally();
     }));
     el.querySelector("textarea")?.addEventListener("input", (e) => {
       state[d.id] = { ...(state[d.id] || {}), n: e.target.value }; save();
@@ -176,7 +218,7 @@
   }));
 
   function results() {
-    return (window.GALLERY || []).filter((d) => d.built).map((d) => {
+    return (window.GALLERY || []).filter((d) => d.built && RATED2.includes(d.group)).map((d) => {
       const s = state[d.id] || {};
       const note = (s.n || "").trim().replace(/\s*\n\s*/g, " / ");
       return `${d.id} ${d.title}: ${s.r ? MARK[s.r] : "?"}${note ? ` - ${note}` : ""}`;
