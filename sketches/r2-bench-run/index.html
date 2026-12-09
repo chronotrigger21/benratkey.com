@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bench · run everything · benratkey.com</title>
+  <link rel="stylesheet" href="../_shared/bench/bench.css">
+  <style>
+    html { background: #0c0f0d; }
+    body { margin: 0; color: #e9efe6; font: 14px/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    main { max-width: 760px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 18px 40px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 15px; margin: 26px 0 8px; }
+    p { margin: 0 0 12px; max-width: 66ch; }
+    .dim { opacity: 0.65; }
+    label.dev { display: block; margin: 18px 0 6px; font-weight: 600; }
+    input[type=text] {
+      width: 100%; max-width: 360px; box-sizing: border-box; padding: 10px 12px; border-radius: 6px;
+      border: 1px solid rgba(233, 239, 230, 0.35); background: #151a16; color: inherit; font: inherit; font-size: 16px;
+    }
+    ul.pages { list-style: none; margin: 0; padding: 0; }
+    ul.pages li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(233, 239, 230, 0.12); }
+    ul.pages li.missing { opacity: 0.45; }
+    ul.pages input { width: 20px; height: 20px; margin: 0; accent-color: #8fe0a0; }
+    ul.pages .name { flex: 1; }
+    ul.pages .name b { display: block; font-weight: 600; }
+    ul.pages a { color: #b9d3f0; }
+    .go { margin: 20px 0 8px; }
+    .go .bx-btn { font-size: 16px; padding: 14px 22px; }
+    .status span { display: inline-block; margin-right: 14px; }
+    .ok { color: #8fe0a0; } .warn { color: #ffc451; }
+    #summary:empty { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Bench: run everything</h1>
+  <p class="dim">Plays the same 14-second script on every bench page below, 3 times in each tier (full and lite), one page after another. Tap once, then leave the phone alone with the screen on until the summary appears (about 2 minutes per page).</p>
+  <p class="status"><span id="srv">Bench server: checking…</span><span id="wake"></span><span id="hz"></span></p>
+
+  <label class="dev" for="device">Device name</label>
+  <input type="text" id="device" placeholder="for example Pixel 10a" autocomplete="off">
+
+  <h2>Pages</h2>
+  <ul class="pages" id="pages"></ul>
+
+  <p class="go"><button class="bx-btn" id="run">Run all</button></p>
+  <p class="dim" id="hint">Before you start: plug the phone in if you can, close other apps, and set the screen timeout to 10 minutes (browsers only keep the screen on over https, and the bench server is plain http).</p>
+
+  <section id="summary"></section>
+</main>
+<script type="module">
+  import { getDevice, setDevice, hasServer, htmlTable, clipboardText, copyText, phaseTable } from '../_shared/bench/results.js';
+  import { startQueue, getAll, getQueue, setQueue, pageUrl } from '../_shared/bench/queue.js';
+  import { sample, estimateRefresh, REFRESH_KEY } from '../_shared/bench/frames.js';
+
+  // this page is light, so it can see the display's real refresh rate; bench pages reuse it
+  const hzReady = sample(1500).then((d) => { const hz = estimateRefresh(d); if (hz) { try { localStorage.setItem(REFRESH_KEY, String(hz)); } catch (e) {} document.getElementById('hz').textContent = `Display: ~${hz} Hz.`; } });
+
+  const PAGES = [
+    ['r2-bench-baseline', 'Baseline', 'r1-03 as-is (SVG with live filters)'],
+    ['r2-bench-svg', 'Optimized SVG', 'pre-rendered shadows, no live filters, compositor transforms'],
+    ['r2-bench-canvas', 'Canvas 2D', 'islands cached as bitmaps, redraw only what moves'],
+    ['r2-bench-webgl', 'WebGL', 'three.js r187, orthographic camera'],
+  ];
+
+  const dev = document.getElementById('device');
+  dev.value = getDevice();
+  dev.addEventListener('change', () => { if (dev.value.trim()) setDevice(dev.value.trim()); });
+
+  hasServer().then((ok) => {
+    const el = document.getElementById('srv');
+    el.textContent = ok ? 'Bench server: connected, results are saved on masamune.' : 'Bench server: not connected (results stay on this screen; use Copy).';
+    el.className = ok ? 'ok' : 'warn';
+  });
+  document.getElementById('wake').textContent = ('wakeLock' in navigator && isSecureContext) ? 'Screen: kept on while benching.' : 'Screen: may sleep, set the timeout.';
+
+  // which pages exist? (a folder without index.html isn't built yet)
+  const list = document.getElementById('pages');
+  const present = await Promise.all(PAGES.map(([f]) => fetch(pageUrl(f, 'index.html'), { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok).catch(() => false)));
+  list.innerHTML = PAGES.map(([f, name, what], i) => `
+    <li class="${present[i] ? '' : 'missing'}">
+      <input type="checkbox" id="p-${f}" value="${f}" ${present[i] ? 'checked' : 'disabled'}>
+      <label class="name" for="p-${f}"><b>${name}</b><span class="dim">${f} · ${present[i] ? what : 'not built yet'}</span></label>
+      ${present[i] ? `<a href="${pageUrl(f, '?bench')}">only this</a>` : ''}
+    </li>`).join('');
+
+  document.getElementById('run').addEventListener('click', async () => {
+    const name = dev.value.trim() || (prompt('Name this device for the results (for example "Pixel 10a"):', '') || '').trim();
+    if (!name) { dev.focus(); return; }
+    setDevice(name); dev.value = name;
+    const chosen = [...list.querySelectorAll('input:checked')].map((c) => c.value);
+    if (!chosen.length) return;
+    await hzReady; // let the refresh-rate estimate finish first (at most 1.5 s)
+    startQueue(chosen);
+  });
+
+  // back from a queue: the combined summary
+  if (new URLSearchParams(location.search).has('done')) {
+    const all = getAll();
+    const q = getQueue();
+    setQueue(null);
+    const s = document.getElementById('summary');
+    if (all.length) {
+      s.innerHTML = `<h2>Results · ${all.length} runs · device "${all[0].device}"</h2>
+        <p class="dim">Bold rows are the median of each page's 3 runs per tier; ✓ marks p95 ≤ 16.7 ms (the Pixel 10a target). ${all.filter((r) => r._sent).length}/${all.length} runs were sent to the bench server.</p>
+        <div class="bx-scroll" id="t1"></div><h2>p95 by phase (ms, median of runs)</h2><div class="bx-scroll" id="t2"></div>
+        <p class="bx-row"><button class="bx-btn" id="copy">Copy results</button></p><p class="dim" id="note" aria-live="polite"></p>`;
+      s.querySelector('#t1').appendChild(htmlTable(all));
+      const pt = phaseTable(all);
+      s.querySelector('#t2').innerHTML = `<table class="bx-table"><thead><tr><th>page</th><th>tier</th>${pt.phases.map((p) => `<th>${p}</th>`).join('')}</tr></thead><tbody>${pt.rows.map((r) => `<tr class="${r.tier}"><td>${r.page.replace(/^r2-bench-/, '')}</td><td>${r.tier}</td>${pt.phases.map((p) => `<td>${r.phase[p]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      s.querySelector('#copy').addEventListener('click', async () => {
+        s.querySelector('#note').textContent = (await copyText(clipboardText(all))) ? 'Copied.' : 'Copy failed: select the table and copy by hand.';
+      });
+      s.scrollIntoView();
+    } else {
+      s.innerHTML = `<p class="warn">No results came back${q ? '' : ' (the queue was lost: was the tab closed?)'}.</p>`;
+    }
+  }
+</script>
+</body>
+</html>
