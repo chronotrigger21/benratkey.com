@@ -148,3 +148,25 @@ The same bench with the gallery's SwiftShader flags (a standalone `?bench`, phon
 - No GPU here. The software rasteriser stands in for the phone's GPU, so raster-heavy costs (blurs, big dirty areas) are probably overstated, and the per-frame main-thread costs (layerize, style, paint) are the more trustworthy signal.
 - CPU throttling slows only the main thread. How 4× compares with a Pixel 10a's main thread is not calibrated: treat it as pessimistic for the Pixel and closer to the older phones. The real verdict comes from the phones in Ben's session.
 - Each figure comes from one 5 s trace per scenario (the bench numbers from 3 runs). Run-to-run noise was about ±1 frame bucket (16.7 ms) on p95.
+
+## Real-device results (2026-12-09)
+
+Ben ran "Run every bench" on six devices over the temporary home-network bench server. The raw results (146 runs) are in `bench-results/results.jsonl` (client IPs removed). Below: p95 frame time in ms (median of 3 runs; lower is better; 16.7 = a smooth 60 fps). Every device measured a 60 Hz display.
+
+| Device (browser) | Baseline full / lite | Optimized SVG full / lite | Canvas 2D full / lite | WebGL full / lite |
+|---|---|---|---|---|
+| Pixel 10a (Chrome 158) | 133 / 133 | 16.8 / 16.8 | 16.7 / 16.8 | 16.7 / 16.8 |
+| Pixel 10a, Smooth Display on | 142 / 158 | 16.8 / 16.8 | 16.8 / 16.8 | 16.8 / 16.8 |
+| iPhone 15 (Safari, iOS 18.7) | 231 / 100 | 41 / 36 (1 run; crashed mid-bench) | 33 / 26 | **17 / 17** |
+| iPhone SE 2nd gen (Safari) | 151 / 74 | 84 / 62 | 24 / 19 | **17 / 17** |
+| Pixel 1 (Android 13, WebView-based browser, Chromium 120) | 2,885 / 402 | 50 / 50 | 67 / 67 | **34 / 34** |
+| ThinkPad X240 (Chrome 158, Linux, 1× DPR) | 150 / 83 | 50 / 50 | 50 / 33 | **33 / 33** |
+
+**Findings**
+- **r1-03 as built doesn't work on any of them:** 4–7 fps during glides and the flip even on the Pixel 10a, and multi-second freezes on the Pixel 1.
+- **On the Pixel 10a all three renderers hit the 60 fps ceiling**, so it can't separate them. Smooth Display didn't help: Chrome still delivered 60 Hz frames.
+- **WebGL is the best or tied on every device**, and the only renderer that holds 60 fps on both iPhones. It also has the smallest hitches (worst frames). Its remaining misses are on the two oldest devices (the Pixel 1 and the X240): about 30 fps during the flip and glides, which is usable.
+- **Optimized SVG is the weakest under Safari:** the flip runs at 12–20 fps on the iPhone SE, and the iPhone 15 crashed during the SVG bench in two of three attempts. That's most likely layer memory: one composited layer per island at 3× DPR, which this doc warned about.
+- **Canvas 2D is in the middle:** it misses the target on both iPhones (24–33 ms) and is the slowest on the Pixel 1.
+
+**Recommendation:** WebGL (three.js r187), subject to Ben's judgement of its look (see `sketches/r2-bench-webgl/notes.md` for its trade-offs). Tuning left for the old devices: drop MSAA (edge smoothing) and lower the pixel ratio further in the lite tier, and let the auto-tier helper switch to lite sooner.
