@@ -1,4 +1,6 @@
-# Round 2: draft plan (not yet approved)
+# Round 2: draft plan (superseded)
+
+> **Superseded on 2026-12-08 by `sketch-round-2.md`, the approved plan.** Kept for the record.
 
 Drafted 2026-12-08 from Ben's round 1 review (`sketch-round-1-results.md`). **This is a proposal.** Go through the open questions with Ben and settle them before building anything; then rewrite this file as the approved plan.
 

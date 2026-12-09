@@ -7,11 +7,11 @@ Read these before doing anything:
 - `docs/brief.md`: goals, audience, taste profile, design principles, content inventory, and the concept list
 - `docs/sketch-round-1.md`: round 1's plan (28 home-page sketches, done)
 - `docs/sketch-round-1-results.md`: Ben's verdict on every sketch, verbatim, plus a summary
-- `docs/round-2-draft.md`: the next task, a **draft** plan with open questions to settle with Ben first
+- `docs/sketch-round-2.md`: the **approved** round 2 plan (settled with Ben on 2026-12-08); `docs/round-2-draft.md` is the superseded draft, kept for the record
 
 ## Where we are
 
-Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done) → **round 2: about 12 fuller prototypes (planning now)** → pick, combine, iterate → build for real.
+Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done, tagged `sketch-round-1`) → **round 2: a performance spike plus 11 fuller prototypes (plan approved, building next)** → pick, combine, iterate → build for real.
 
 Infrastructure: work is on the local branch `reboot` (nothing pushed yet). The gallery (`sketches/index.html`) is served tailnet-only at http://masamune:8472/ by the user unit `benratkey-sketches` (`tools/benratkey-sketches.service`). `tools/build-gallery.mjs` screenshots sketches into the gallery; `sketches/_shared/BUILDER.md` holds the conventions every builder subagent follows.
 
