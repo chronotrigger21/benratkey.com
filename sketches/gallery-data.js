@@ -533,64 +533,79 @@ window.GALLERY = [
   "folder": "r2-bench-run",
   "title": "Run every bench",
   "group": "BENCH",
-  "built": false,
+  "built": true,
   "concept": "",
   "judge": "",
   "tryIt": "",
   "shortcuts": "",
   "pages": "",
-  "shots": null
+  "shots": {
+   "desktop": "_shots/r2-bench-run-desktop.jpg?v=1796803632",
+   "phone": "_shots/r2-bench-run-phone.jpg?v=1796803632"
+  }
  },
  {
   "id": "r2-bench-baseline",
   "folder": "r2-bench-baseline",
   "title": "Bench: baseline (r1-03 as-is)",
   "group": "BENCH",
-  "built": false,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
+  "built": true,
+  "concept": "r1-03 (the dev-mode archipelago) copied unchanged and wired to the shared bench harness, so every renderer is measured against what Ben already saw. A measuring tool, not a design candidate: don't rate it.",
+  "judge": "- Nothing to judge on looks: it should look and behave exactly like r1-03.\n- Its numbers are the bar the three renderer pages (`r2-bench-svg`, `r2-bench-canvas`, `r2-bench-webgl`) have to beat.",
+  "tryIt": "Everything from r1-03 still works. Add `?debug` for the frame meter, `?bench` to play the fixed script 3 times per tier (the page reloads between runs and shows a results table at the end), and `?tier=lite` or `?tier=full` to force a tier. To bench every page in one go, use `r2-bench-run/`.",
+  "shortcuts": "- **Full tier** = r1-03 as-is: live `feGaussianBlur` shadows, the `#wire` glow filter, bobbing islands, drifting paper waves, the boat, the lighthouse beam, the grid pulse and the CSS lamp loops.\n- **Lite tier** = only switches r1-03 already had: the glow filter off (its own `.lite` class) and ambient motion frozen the way its reduced-motion path does it (no bob, waves, boat motion, beam, grid pulse or lamp loops). Glides and the paper/dev transition are unchanged. Nothing was redesigned, so the lite tier is still heavy.\n- r1-03's own \"drop the glow after sustained slow frames\" rule is switched off in bench mode, so each run keeps its tier.\n- The bench always starts in paper mode and doesn't read or write the remembered mode. Outside the bench the mode is remembered under its own key (`r2-bench-baseline-mode`), so it doesn't share r1-03's.\n- Edits to the copy: `js/main.js` (the harness import, a `still` flag for the lite tier, promises for glides and mode changes, and the scene API at the bottom), the boot script in `index.html` and three lines at the end of `style.css`.",
   "pages": "",
-  "shots": null
+  "shots": {
+   "desktop": "_shots/r2-bench-baseline-desktop.jpg?v=1796803644",
+   "phone": "_shots/r2-bench-baseline-phone.jpg?v=1796803644"
+  }
  },
  {
   "id": "r2-bench-svg",
   "folder": "r2-bench-svg",
   "title": "Bench: optimized SVG",
   "group": "BENCH",
-  "built": false,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
+  "built": true,
+  "concept": "r1-03's archipelago (paper look, dev look and the flip between them) rebuilt to follow the optimized-SVG plan in `docs/perf-spike.md`: still SVG and DOM, but every shadow and glow baked into a bitmap, one composited layer per island, and all ambient motion and the flip running on the compositor. A measuring tool, not a design candidate: don't rate it.",
+  "judge": "- Does it look close enough to r1-03 (and `r2-bench-baseline`) that its numbers are a fair comparison? Check the paper look, the dev look and the flip on a phone.\n- Its `?bench` numbers on Ben's Pixel, next to the baseline's and the canvas and WebGL pages'.",
+  "tryIt": "Works like r1-03: drag or pinch to pan and zoom, tap an island to glide to it and open its panel, tap the sea to close it, flip with the switch or the backtick key, open the chart. Add `?debug` for the frame meter, `?bench` to play the fixed script 3 times per tier (it reloads between runs and shows a results table at the end), and `?tier=lite` or `?tier=full` to force a tier. To bench every page in one go, use `r2-bench-run/`. With reduced motion it picks the lite tier, and the flip becomes a short crossfade (outside bench mode).\n\n**Shortcuts** (every fidelity trade-off versus r1-03):\n- **Shadows are baked bitmaps** (a canvas blur at 2.5 px per world unit), not live `feGaussianBlur`. Tier shadows are clipped by filling the tier top with a pattern of the bitmap, so their clip edge stays vector-sharp, but the soft part is a bitmap, which can look a little smoother or blockier than r1-03's when zoomed right in.\n- **The dev glow is one baked bitmap per island** (1.25 px per world unit), not a live filter. It doesn't change colour when an island is selected or hovered (the thin lines still recolour), and it is slightly softer when zoomed in. The lite tier hides it.\n- **The draw-on and dissolve are masks, not per-edge or per-face work.** r1-03 draws each edge on with `stroke-dashoffset` and fades each face; here the wavefront is a soft radial-gradient mask on whole layers (sea, wire, paper), so the paper dissolves and the wire appears as one band following the ellipse, rather than edge by edge.\n- **\"Edges flash hot, then cool\" happens per island, not per edge:** a white-hot copy of each island's wireframe (one path plus a wide halo) fades out over about 1 s, starting when the front reaches that island. The paper lift is per island too, with the same staggered timing as r1-03.\n- **Wire stroke width scales with the camera mid-glide** (layers are scaled rasters), then snaps back to its fixed width and re-rasters crisply when the glide ends. During a zoom glide lines can look a touch soft or thick for a moment.\n- **The boat turns in 48 heading steps** (prebuilt sprites swapped as it turns) and follows its orbit as a 64-keyframe compositor animation, so its path is a polyline through r1-03's curve rather than exact.\n- **The dev grid pulse** is one screen-space ring mask over a pre-drawn hot grid, not a per-frame redraw of the floor.\n- **No x-ray look:** r1-03's **X** key (hidden-line vs see-through) is dropped; only hidden-line, r1-03's default, is built. Selected and hovered islands still recolour.\n- **Reduced motion** gives a short crossfade between looks instead of r1-03's instant swap (as the brief asks).\n- **The lite tier** = the baseline's lite rules (no bob, waves, boat motion, beam, grid pulse or lamp loops) plus the glow bitmap hidden. It can't lower the backing-store resolution: SVG and DOM always raster at the device's DPR.\n- Labels are HTML (crisp at every zoom), positioned with `translate()` only; they fade per island with the flip like r1-03's.\n- The mode is remembered under its own key (`r2-bench-svg-mode`), and mute under `r2-bench-svg-muted`.",
   "shortcuts": "",
   "pages": "",
-  "shots": null
+  "shots": {
+   "desktop": "_shots/r2-bench-svg-desktop.jpg?v=1796803682",
+   "phone": "_shots/r2-bench-svg-phone.jpg?v=1796803682"
+  }
  },
  {
   "id": "r2-bench-canvas",
   "folder": "r2-bench-canvas",
   "title": "Bench: Canvas 2D",
   "group": "BENCH",
-  "built": false,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
+  "built": true,
+  "concept": "r1-03 (the papercraft archipelago and its paper-to-dev flip) redrawn with Canvas 2D: every island is baked into cached bitmaps (paper, wireframe, a white-hot \"ignite\" copy), so each frame is about 20 `drawImage` calls instead of thousands of SVG nodes. This is a measuring tool, not a design candidate: don't rate it as a sketch.",
+  "judge": "- Does it still look like r1-03? Compare it with `r2-bench-baseline/` in paper mode, mid-flip and in dev mode, overview and zoomed in on an island.\n- The flip: the wavefront, paper lift, dissolve and the hot edges cooling to sage are computed per island in bands behind the front, not per face. Does it read as the same transition?\n- Its bench numbers against the baseline, `r2-bench-svg` and `r2-bench-webgl` (on the phones, not headless).",
+  "tryIt": "As r1-03: drag or pinch to pan and zoom, tap an island or its label (or the chart) to glide there, tap a project in the panel to fly to its landmark, tap the sea, × or Escape to leave. Flip the switch (tap or drag the lever) or press **`**. `?debug` shows the frame meter, `?bench` plays the bench script (3 runs per tier), `?tier=lite|full` forces a tier. `r2-bench-run/` runs every bench page.\n\n**Shortcuts** (every fidelity trade-off against r1-03):\n- **The flip is per island, not per face.** r1-03 gives each of ~3,200 faces and edges its own delay. Here each island is drawn several times through ring-shaped clips behind the wavefront, each with its own alpha: the paper fades in 4 steps (outside, 250, 400, 520 to 620 ms behind the front), the edges appear in 2 steps, and a pre-baked white-hot copy of the wireframe fades in 3 steps (to 850 ms). So the dissolve is stepped bands, not face-by-face. The edges don't literally draw themselves on (no `stroke-dashoffset`), and the ignite is one white-hot look that fades, not white to peach to sage with a shrinking stroke width.\n- **Zoom is bitmap-based.** Mid-glide, islands are cached bitmaps drawn scaled (soft when scaled up a lot) until the cache for the zoom the camera is heading to is ready. At rest the cache is redrawn at the exact zoom, so still frames are crisp. The first view after landing can be soft for a moment on a slow device.\n- **Hidden-line only:** the X key (x-ray) isn't implemented.\n- The dev glow is r1-03's blur + alpha x1.6 + merge, approximated by a downsample/upsample blur baked into each island's cache (no `ctx.filter`). It has no glow on the white-hot copy's colour shift. The wireframe boat gets a cheap wide-stroke glow instead.\n- The paper boat's water shadow is unblurred (lower alpha). In r1-03 it stays visible until the flip ends; here it fades with the paper like everything else, and the wireframe boat appears with the edges.\n- Labels are HTML, not SVG: same cards, sizes and colours, slightly different text metrics. The wavefront ring is drawn on the canvas, so it passes under the labels (in r1-03 it passes over them).\n- Hovered/selected wireframe colours need a re-baked cache, which takes a frame or two to appear.\n- **Lite tier:** canvas backing store capped at DPR 1.5 (full: 2), no dev glow, no bob, waves frozen, boat parked, no beam, no grid pulse, no blinking faces, and nothing is redrawn while nothing moves. Glides and the flip still play.\n- Reduced motion: lite tier, and the flip is a 220 ms crossfade.",
   "shortcuts": "",
   "pages": "",
-  "shots": null
+  "shots": {
+   "desktop": "_shots/r2-bench-canvas-desktop.jpg?v=1796803728",
+   "phone": "_shots/r2-bench-canvas-phone.jpg?v=1796803728"
+  }
  },
  {
   "id": "r2-bench-webgl",
   "folder": "r2-bench-webgl",
   "title": "Bench: WebGL",
   "group": "BENCH",
-  "built": false,
-  "concept": "",
-  "judge": "",
-  "tryIt": "",
-  "shortcuts": "",
-  "pages": "",
-  "shots": null
+  "built": true,
+  "concept": "r1-03's papercraft archipelago and its paper-to-dev flip, redrawn with WebGL (three.js r187, orthographic isometric camera) to be as fast as possible while still looking like r1-03. **A measuring tool, not a design candidate:** judge it only on speed and on how faithful it looks.",
+  "judge": "- On each phone, the bench numbers against `r2-bench-baseline`, `r2-bench-svg` and `r2-bench-canvas`.\n- Fidelity: do the soft drop shadows, card thickness, lamination lines and crisp labels still feel like r1-01/r1-03? Is the hidden-line wireframe and its glow close enough?\n- The flip: the wavefront ellipse, the paper lifting and dissolving face by face, edges drawing on white-hot and cooling to sage and cream.",
+  "tryIt": "Drag or pinch to pan and zoom, tap an island or a label to glide there (the panel opens), tap the sea or × to leave, use the chart or compass, and flip the switch (or press **`**). Add `?debug` for the frame meter, `?bench` for the 6-run bench, or `?tier=lite` / `?tier=full` to force a tier. `window.__glInfo()` in the console returns draw calls and triangles for the current view.",
+  "shortcuts": "every fidelity trade-off against r1-03:\n- **Occlusion uses a depth buffer, not r1-03's painter's order.** It is more correct, so a few props look slightly different from r1-03: a tree on the Projects plateau that r1-03 half-hid now shows, the castle's crenellations show, and the Monoco flag is partly hidden behind its house.\n- **Dev glow:** no blur of the rendered layer. Each edge is a screen-space capsule with a Gaussian halo (sigma 2.2 × zoom, like r1-03's filter). r1-03's blur also smeared the dark face fills, which dimmed the glow inside the islands, so I damped the halo to 0.55 of its theoretical strength. Halos next to a nearer face can be clipped by the depth test. The lite tier has no glow, just the lines.\n- **Labels** are HTML cards (r1-03 drew SVG cards counter-scaled in the camera). Same fonts, sizes, colours and timings; the box metrics differ by a pixel or so.\n- **Boat:** its drop shadow is a soft ellipse fitted to the shadow hull, not a blurred hull. The dev-mode boat has no dashed wake.\n- **Lighthouse beam:** drawn without depth after all the islands, so the lighthouse's own roof doesn't cover it. Hidden in the lite tier (r1-03's lite tier kept a frozen beam).\n- **Lamp glows** are drawn over everything rather than in painter's order, and they don't get hidden behind nearer islands.\n- **Missing:** tap ripples on the sea, the X-ray look (**X** key), the dev-mode `.flicker` on lamp edges, and the 450 ms colour fade on hover and selection (it switches instantly).\n- **Flip reversed halfway:** flipping back before a flip has finished jumps to the new transition instead of reversing smoothly from where it was.\n- Lamination lines are 0.52 units tall, measured vertically (r1-03: a 0.45 stroke across a slanted line). Shadow textures are 1.5 texels per unit (water shadows 0.75), so the shadows are a touch softer when zoomed right in.\n- Reduced motion: the lite tier, and the flip is a 220 ms crossfade outside bench mode. In bench mode the full flip plays, as in every bench page. During the crossfade, overlapping paper faces show through each other a little.\n- **Headless timings are meaningless.** The pre-flight bench (`?bench`, 412×915 at DPR 2.625, SwiftShader software WebGL) completed all 6 runs in about 2 minutes, with no timeouts. Full p50 100–133 / p95 283–350 ms, lite p50 16.7 / p95 167–200 ms. That measures SwiftShader, not a phone GPU: only the phone runs count.",
+  "pages": "one view, `index.html` (`?debug`, `?bench`, `?tier=lite|full`).",
+  "shots": {
+   "desktop": "_shots/r2-bench-webgl-desktop.jpg?v=1796803742",
+   "phone": "_shots/r2-bench-webgl-phone.jpg?v=1796803742"
+  }
  }
 ];
