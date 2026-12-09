@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>r2-06 · World base</title>
+  <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <script>
+    // Every visit opens in paper mode. Dev mode lasts until the tab closes (sessionStorage), and
+    // ?mode=dev opens straight into it. Set before first paint so a dev reload never flashes paper.
+    // Mirrors js/mode.js (the bench always starts in paper mode).
+    try {
+      var q = location.search, m = (q.match(/[?&]mode=(dev|paper)\b/) || [])[1] || sessionStorage.getItem('r2-06:mode');
+      if (!/[?&]bench\b/.test(q) && m === 'dev') document.documentElement.classList.add('boot-dev');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="stage" role="application" aria-label="A sea of papercraft islands. Use the chart to visit each one.">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+
+  <header class="slip chrome">
+    <p class="prompt dv-only" aria-hidden="true">~/benratkey.com <b>$</b> whoami</p>
+    <h1>Ben Ratkey</h1>
+    <div class="copy-slot">One line: who you are</div>
+    <p class="how"><span class="pv-only">Drag to drift · tap an island<span class="kb"><br><kbd>`</kbd> or the switch: look under</span></span><span class="dv-only">Drag · tap a node<span class="kb"> · <kbd>`</kbd> to surface</span></span></p>
+  </header>
+
+  <nav class="chart chrome" aria-label="Islands">
+    <p class="chart-title"><span class="pv-only">Chart of the islands</span><span class="dv-only">index · 7 nodes</span></p>
+    <ul></ul>
+  </nav>
+
+  <button class="compass chrome" aria-label="Back to the whole chart" title="Back to the whole chart">
+    <svg viewBox="-30 -30 60 60" aria-hidden="true">
+      <circle r="26" class="c-sh" cx="1.5" cy="2.5"/>
+      <circle r="26" class="c-card"/>
+      <circle r="19" class="c-ring"/>
+      <path class="c-n" d="M0 -22 L5 0 L0 -3 Z"/><path class="c-n2" d="M0 -22 L-5 0 L0 -3 Z"/>
+      <path class="c-s" d="M0 22 L5 0 L0 3 Z"/><path class="c-s2" d="M0 22 L-5 0 L0 3 Z"/>
+      <path class="c-e" d="M22 0 L0 4 L3 0 Z M-22 0 L0 -4 L-3 0 Z"/>
+      <text y="-9.5" x="9" class="c-t">N</text>
+    </svg>
+  </button>
+
+  <!-- The switch: a small molded plate with a chunky toggle lever. Down = under. -->
+  <div class="plate" id="plate">
+    <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+    <span class="eng top">Surface</span>
+    <button class="toggle" id="toggle" role="switch" aria-checked="false" aria-label="Dev mode: show the wireframe world underneath" title="Dev mode ( ` )">
+      <span class="collar"><span class="nut"></span><span class="hole"></span></span>
+      <span class="bat-shadow"></span>
+      <span class="bat"><span class="cap"></span></span>
+    </button>
+    <span class="eng bot">Under</span>
+    <span class="led-row"><i class="led"></i><span>Dev</span><button class="snd" id="snd" aria-label="Switch sound" aria-pressed="true" title="Switch sound"><i></i><i></i><i></i></button></span>
+  </div>
+
+  <aside id="panel" aria-hidden="true" aria-labelledby="panel-title" role="dialog">
+    <div class="leaf head">
+      <p class="kicker"></p>
+      <h2 id="panel-title"></h2>
+      <p class="sub"></p>
+      <button class="close" aria-label="Back to the sea">×</button>
+    </div>
+    <div class="leaf body">
+      <p class="hint"></p>
+      <ul class="items"></ul>
+      <div class="leaf foot">
+        <div class="slot"></div>
+        <div class="row">
+          <a href="#" class="btn visit"></a>
+          <button class="btn ghost back">← Back to the sea</button>
+        </div>
+        <p class="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="term">
+      <div class="t-bar">
+        <span class="t-dots"><i></i><i></i><i></i></span>
+        <span class="t-path"></span>
+        <button class="close t-x" aria-label="Back to the map">esc</button>
+      </div>
+      <div class="t-body"></div>
+    </div>
+  </aside>
+
+  <!-- project pages (js/pages/) mount here -->
+  <div id="pages"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
