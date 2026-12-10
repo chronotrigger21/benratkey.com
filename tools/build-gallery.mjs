@@ -80,6 +80,8 @@ const QUERY = {
   "r2-08": { phone: "?mode=dev" },
   "r2-11": { phone: "?mode=dev" },
 };
+// Extra settle time (ms) for heavy WebGL scenes under headless software rendering.
+const WAIT = { "r2-09": 15000 };
 
 const shotsDir = join(root, "_shots");
 mkdirSync(shotsDir, { recursive: true });
@@ -121,7 +123,7 @@ for (const [folder, title, group] of SKETCHES) {
       page.on("console", (m) => { if (m.type() === "error") console.log(`  ERROR ${id} ${name}: ${m.text()}`); });
       page.on("requestfailed", (r) => console.log(`  ERROR ${id} ${name}: failed ${r.url()}`));
       await page.goto(`http://100.121.146.27:8472/${folder}/${QUERY[id]?.[name] ?? ""}`, { waitUntil: "load" });
-      await page.waitForTimeout(4000);
+      await page.waitForTimeout(WAIT[id] ?? 4000);
       await page.screenshot({ path: out, type: "jpeg", quality: 78 });
       await ctx.close();
       console.log(`shot ${id} ${name}`);
