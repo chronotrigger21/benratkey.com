@@ -8,10 +8,11 @@ Read these before doing anything:
 - `docs/sketch-round-1.md`: round 1's plan (28 home-page sketches, done)
 - `docs/sketch-round-1-results.md`: Ben's verdict on every sketch, verbatim, plus a summary
 - `docs/sketch-round-2.md`: the **approved** round 2 plan (settled with Ben on 2026-12-08); `docs/round-2-draft.md` is the superseded draft, kept for the record
+- `docs/sketch-round-2-results.md`: Ben's verdict on round 2, verbatim, plus a summary
 
 ## Where we are
 
-Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done, tagged `sketch-round-1`) → **round 2: a performance spike plus 15 fuller prototypes (all built, including four mainland shapes r2-12 to r2-15 added 2026-12-09; renderer chosen: WebGL; awaiting Ben's ratings, which go in `docs/sketch-round-2-results.md`)** → pick, combine, iterate → build for real.
+Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done, tagged `sketch-round-1`) → **round 2: a performance spike plus 15 fuller prototypes (all built, including four mainland shapes r2-12 to r2-15 added 2026-12-09; renderer chosen: WebGL; rated 2026-12-10, see `docs/sketch-round-2-results.md`)** → **next: pick, combine, iterate (round 3 plan to settle with Ben)** → build for real.
 
 Infrastructure: work is on the branch `reboot`, pushed to the public GitHub repo `chronotrigger21/benratkey.com` (Ben approved this on 2026-12-09; round 1 is tagged `sketch-round-1`). Pushes to `reboot` are fine; `main` and any deploy still need Ben's OK. The gallery (`sketches/index.html`) is served tailnet-only at http://masamune:8472/ by the user unit `benratkey-sketches` (`tools/benratkey-sketches.service`). `tools/build-gallery.mjs` screenshots sketches into the gallery; `sketches/_shared/BUILDER.md` holds the conventions every builder subagent follows.
 
