@@ -92,6 +92,12 @@ const QUERY = {
   "r2-08": { phone: "?mode=dev" },
   "r2-11": { phone: "?mode=dev" },
   "r3-01": { desktop: "?amb=golden", phone: "?mode=dev" },
+  // Mainland variants: their Projects island. Page variants: a project page (each phone shot shows another project).
+  "r3-03": { desktop: "?amb=golden#/projects", phone: "?amb=golden#/projects" },
+  "r3-04": { desktop: "?amb=golden#/projects", phone: "?amb=golden#/projects" },
+  "r3-05": { desktop: "?amb=golden#/projects/monoco", phone: "?amb=golden#/projects/memex" },
+  "r3-06": { desktop: "?amb=golden#/projects/mosswick", phone: "?amb=golden#/projects/monoco" },
+  "r3-07": { desktop: "?amb=golden#/projects/monoco", phone: "?amb=golden#/projects/mosswick" },
 };
 // Extra settle time (ms) for heavy WebGL scenes under headless software rendering.
 const WAIT = {
