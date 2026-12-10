@@ -1,6 +1,6 @@
 // Builds the sketch gallery data and screenshots.
 // Usage: . ~/.local/share/ms-playwright/env.sh && node tools/build-gallery.mjs [--only r1-01,r1-02] [--no-shots]
-// Reads each listed sketch's notes.md (round 1 and round 2), screenshots each built sketch (desktop 1440x900, phone 412x915) from the
+// Reads each listed sketch's notes.md (rounds 1 to 3), screenshots each built sketch (desktop 1440x900, phone 412x915) from the
 // tailnet gallery server (100.121.146.27:8472) into sketches/_shots/, and writes sketches/gallery-data.js.
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
@@ -42,6 +42,14 @@ const SKETCHES = [
   ["r1-26-gazette", "The Gazette", "E"],
   ["r1-27-memory-card", "Memory card", "E"],
   ["r1-28-dev-console", "Developer console", "E"],
+  // Round 3: the combined world and its forks (R3W), the combined blog (R3B).
+  ["r3-01-world", "World: combined", "R3W"],
+  ["r3-03-mainland-lobes", "Mainland: lobes", "R3W"],
+  ["r3-04-mainland-swell", "Mainland: swell", "R3W"],
+  ["r3-05-page-side-by-side", "Project page: side by side", "R3W"],
+  ["r3-06-page-popup", "Project page: pop-up folder", "R3W"],
+  ["r3-07-page-in-world", "Project page: in the world", "R3W"],
+  ["r3-02-gazette", "Gazette: combined", "R3B"],
   // Round 2: blog variants (R2B), world prototypes (R2W, added after the bench), and unrated bench pages (BENCH).
   ["r2-01-gazette-refined", "Gazette: Refined", "R2B"],
   ["r2-02-gazette-dense", "Gazette: Dense", "R2B"],
@@ -68,7 +76,7 @@ const SKETCHES = [
 const idOf = (folder) => folder.match(/^r\d-(?:bench-[a-z]+|\d\d)/)[0];
 
 function section(md, label) {
-  const m = md.match(new RegExp(`\\*\\*${label}:\\*\\*([\\s\\S]*?)(?=\\n\\*\\*[A-Z][a-z]+:\\*\\*|$)`));
+  const m = md.match(new RegExp(`\\*\\*${label}:\\*\\*([\\s\\S]*?)(?=\\n\\*\\*[A-Z][^*\\n]*:\\*\\*|$)`));
   return m ? m[1].trim() : "";
 }
 
@@ -83,9 +91,25 @@ const QUERY = {
   "r2-07": { phone: "?amb=golden" },
   "r2-08": { phone: "?mode=dev" },
   "r2-11": { phone: "?mode=dev" },
+  "r3-01": { desktop: "?amb=golden", phone: "?mode=dev" },
 };
 // Extra settle time (ms) for heavy WebGL scenes under headless software rendering.
-const WAIT = { "r2-09": 15000, "r2-12": 15000, "r2-13": 15000, "r2-14": 15000, "r2-15": 15000 };
+const WAIT = {
+  "r2-09": 15000, "r2-12": 15000, "r2-13": 15000, "r2-14": 15000, "r2-15": 15000,
+  "r3-01": 15000, "r3-03": 15000, "r3-04": 15000, "r3-05": 15000, "r3-06": 15000, "r3-07": 15000,
+};
+
+// Ben's recorded verdicts from docs/sketch-round-N-results.md ("r2-07 Title: ★ - note"), shown on past rounds
+// cards when this browser has no rating of its own stored.
+const VERDICT = {};
+const MARKS = { "★": "star", "✓": "yes", "✗": "no" };
+for (const n of [1, 2, 3]) {
+  const f = join(root, "..", "docs", `sketch-round-${n}-results.md`);
+  if (!existsSync(f)) continue;
+  for (const m of readFileSync(f, "utf8").matchAll(/^(r\d-\d\d) [^\n]+?: (★|✓|✗|\?)(?: - (.*))?$/gm)) {
+    VERDICT[m[1]] = { r: MARKS[m[2]], n: (m[3] || "").trim() };
+  }
+}
 
 const shotsDir = join(root, "_shots");
 mkdirSync(shotsDir, { recursive: true });
@@ -100,9 +124,12 @@ const data = [];
 for (const [folder, title, group] of SKETCHES) {
   const id = idOf(folder);
   const dir = join(root, folder);
-  const built = existsSync(join(dir, "index.html"));
   const notesPath = join(dir, "notes.md");
-  const notes = existsSync(notesPath) ? readFileSync(notesPath, "utf8") : "";
+  const raw = existsSync(notesPath) ? readFileSync(notesPath, "utf8") : "";
+  // A fork in progress starts as a copy of its source, notes and all: ignore notes that aren't its own,
+  // and count it as built only once they are.
+  const notes = !raw || raw.startsWith(`# ${id}`) ? raw : "";
+  const built = existsSync(join(dir, "index.html")) && (!raw || Boolean(notes));
   const entry = {
     id, folder, title, group, built,
     concept: section(notes, "Concept"),
@@ -110,6 +137,7 @@ for (const [folder, title, group] of SKETCHES) {
     tryIt: section(notes, "Try"),
     shortcuts: section(notes, "Shortcuts"),
     pages: section(notes, "Pages"),
+    verdict: VERDICT[id] || null,
     shots: null,
   };
   const desk = join(shotsDir, `${id}-desktop.jpg`);

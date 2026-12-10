@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>benratkey.com · sketch round 1</title>
+<title>benratkey.com · sketch round 3</title>
 <link rel="stylesheet" href="_shared/tokens.css">
 <style>
   * { box-sizing: border-box; }
@@ -85,7 +85,7 @@
 </head>
 <body>
 <header>
-  <h1>benratkey.com <small>· sketch round 2</small></h1>
+  <h1>benratkey.com <small>· sketch round 3</small></h1>
   <span class="tally" id="tally"></span>
   <span class="spacer"></span>
   <div class="filters" role="group" aria-label="Filter">
@@ -104,13 +104,18 @@
 </div>
 <script src="gallery-data.js"></script>
 <script>
-  // Round 2 first. BENCH pages are measuring tools: no ratings. Round 1 sits in a collapsed section below.
+  // Round 3 first (rated). Rounds 2 and 1 sit in collapsed sections below, with their ratings kept.
+  // BENCH pages are measuring tools: no ratings.
+  const ROUND3 = {
+    R3W: "Round 3 · World",
+    R3B: "Round 3 · Blog: What Hath God Wrought",
+  };
+  const RATED3 = ["R3W", "R3B"];
   const ROUND2 = {
     R2B: "Round 2 · Blog: What Hath God Wrought",
     R2W: "Round 2 · World",
     BENCH: "Bench (measuring tools, not rated)",
   };
-  const RATED2 = ["R2B", "R2W"];
   const GROUPS = {
     A: "A · Papercraft and geography",
     B: "B · Handheld console",
@@ -121,6 +126,8 @@
   const MARK = { star: "★", yes: "✓", no: "✗" };
   const KEY = "brk-sketch-r1";
   const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+  // Past rounds: fall back to Ben's recorded verdict (from docs/sketch-round-N-results.md) when this browser has none.
+  for (const d of window.GALLERY || []) if (d.verdict && !state[d.id]?.r) state[d.id] = { ...d.verdict, ...(state[d.id] || {}), r: d.verdict.r };
   const save = () => localStorage.setItem(KEY, JSON.stringify(state));
   let filter = "all";
 
@@ -147,19 +154,23 @@
       const grid = document.createElement("div"); grid.className = "grid"; target.append(grid);
       for (const d of items) grid.append(card(d));
     };
-    for (const [g, label] of Object.entries(ROUND2)) section(main, g, label);
-    const r1 = document.createElement("details"); r1.className = "round1";
-    r1.open = sessionStorage.getItem("r1-open") === "1";
-    r1.addEventListener("toggle", () => sessionStorage.setItem("r1-open", r1.open ? "1" : "0"));
-    r1.innerHTML = `<summary>Round 1 · 28 home-page sketches (rated 2026-12-08)</summary>`;
-    for (const [g, label] of Object.entries(GROUPS)) section(r1, g, label);
-    if (r1.querySelector(".card")) main.append(r1);
+    for (const [g, label] of Object.entries(ROUND3)) section(main, g, label);
+    const past = (key, summary, groups) => {
+      const el = document.createElement("details"); el.className = "round1";
+      el.open = sessionStorage.getItem(key) === "1";
+      el.addEventListener("toggle", () => sessionStorage.setItem(key, el.open ? "1" : "0"));
+      el.innerHTML = `<summary>${summary}</summary>`;
+      for (const [g, label] of Object.entries(groups)) section(el, g, label);
+      if (el.querySelector(".card")) main.append(el);
+    };
+    past("r2-open", "Round 2 · 15 prototypes and the bench (rated 2026-12-10)", ROUND2);
+    past("r1-open", "Round 1 · 28 home-page sketches (rated 2026-12-08)", GROUPS);
   }
 
   function tally() {
-    const data = (window.GALLERY || []).filter((d) => RATED2.includes(d.group));
+    const data = (window.GALLERY || []).filter((d) => RATED3.includes(d.group));
     document.getElementById("tally").textContent =
-      `Round 2: ${data.filter((d) => d.built).length} built · ${data.filter((d) => state[d.id]?.r).length} rated`;
+      `Round 3: ${data.filter((d) => d.built).length} built · ${data.filter((d) => state[d.id]?.r).length} rated`;
   }
 
   // "Pages" in notes.md: link every `backticked` relative URL (page.html, ?x, #x) to the sketch's folder.
@@ -218,7 +229,7 @@
   }));
 
   function results() {
-    return (window.GALLERY || []).filter((d) => d.built && RATED2.includes(d.group)).map((d) => {
+    return (window.GALLERY || []).filter((d) => d.built && RATED3.includes(d.group)).map((d) => {
       const s = state[d.id] || {};
       const note = (s.n || "").trim().replace(/\s*\n\s*/g, " / ");
       return `${d.id} ${d.title}: ${s.r ? MARK[s.r] : "?"}${note ? ` - ${note}` : ""}`;

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Hath God Wrought · benratkey.com</title>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="fonts-display/display.css">
+<link rel="stylesheet" href="gazette.css">
+</head>
+<body data-view="front" data-mast="r2-01">
+
+<header class="topbar">
+  <a class="back" href="#" data-placeholder="The benratkey.com home page">← benratkey.com</a>
+  <span class="crumb">Writing</span>
+  <nav class="toggle" aria-label="What Hath God Wrought">
+    <a href="#/" data-v="front"><span class="long">Front page</span><span class="short">Front</span></a>
+    <a href="#/wire" data-v="wire">Wire</a>
+    <a href="#/morgue" data-v="morgue">Morgue</a>
+    <span class="knob" aria-hidden="true"></span>
+  </nav>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ?debug only: the masthead face toggle (and the Wire replay) -->
+<div class="dbg" id="dbg" hidden>
+  <button type="button" class="dbg-pill" id="dbgToggle" aria-expanded="false" aria-controls="dbgPanel">debug</button>
+  <div class="dbg-panel" id="dbgPanel" hidden>
+    <fieldset>
+      <legend>Masthead face</legend>
+      <label><input type="radio" name="mast" value="r2-01"> <span class="f-r201">r2-01 · Space Grotesk</span></label>
+      <label><input type="radio" name="mast" value="r2-05"> <span class="f-r205">r2-05 · Archivo Expanded</span></label>
+      <p class="dbg-note">Kept for this tab. Link one directly with <code>?mast=r2-01</code> or <code>?mast=r2-05</code>.</p>
+    </fieldset>
+    <fieldset>
+      <legend>The Wire</legend>
+      <button type="button" id="replayBtn">↺ Replay arrival</button>
+      <p class="dbg-note">Forgets which telegrams you've seen.</p>
+    </fieldset>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

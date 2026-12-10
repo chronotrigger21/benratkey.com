@@ -89,3 +89,32 @@ Keep all scratch files inside your own `scratchpad/r2-NN/` subfolder. Screenshot
 **notes.md:** same template, titled `# r2-NN Title`. Add a line `**Pages:**` listing each view and its URL, so the gallery can link to them.
 
 **Report back** in under 150 words.
+
+---
+
+# Round 3 additions
+
+Round 3 **combines round 2's winners**. Everything above still applies (round 1 rules and the round 2 additions); where they conflict, this section wins.
+
+**Read first, in addition to the files above:** `/home/ben/projects/benratkey.com/docs/sketch-round-3.md` (the approved plan), `docs/sketch-round-2-results.md` (Ben's verdicts, **including his verbatim review at the bottom**: read it whole), `docs/perf-spike.md` (the WebGL rules), and the `notes.md` of every earlier folder your brief names. Your brief is the final word on your prototype.
+
+- **Folder:** `sketches/r3-NN-slug/` (exact name in your brief). Touch nothing outside it. You may read any earlier folder and copy from it, but **never edit an earlier folder** (round 1, round 2, or another round 3 folder).
+- **Forking:** when your brief says you fork a folder, start with a full copy of it (`cp -r sketches/<source>/. sketches/r3-NN-slug/`), then delete what you don't need (old `growth/` screenshots, stale notes) and rewrite `notes.md` from scratch for your prototype. Say in the notes what you changed from the source.
+- **Everything round 2 required still holds:** several working pages, routes in the URL that survive a reload, a working back button. **World prototypes** also keep paper/dev mode (every visit opens in paper; the mode lasts for the tab; `?mode=dev`), the **lite tier** (auto, `?tier=lite|full`, and under `prefers-reduced-motion`), `?debug` (frame meter and debug panel) and `?bench`; the blog (r3-02) needs none of those but keeps `?debug` for its masthead toggle. Phone (Pixel, ~412×915, touch) and desktop.
+- **Copy:** Ben writes every word. Every tab of a project folder, every project blurb, telegram, excerpt and post body is a copy slot. Labels, navigation words, project names and post titles are fine.
+- **Screenshots of Ben's apps are placeholders, never captures of his real app data.** Draw a neutral placeholder card (a labelled frame, simple shapes) instead.
+- **Mainland variants (r3-03, r3-04)** share these rules: Ben's 9 real projects, then generic ones for testing; debug **Fill to 12 / 18 / 24 / 30** plus **New seed**; `growth/` screenshots at 9, 18 and 30, desktop and phone, saved in your folder; the other islands keep clear of the mainland as it grows; every project stays findable and tappable, and labels never collide. No circle, no symmetry, no roads splitting the island into thirds, no visible chronology. An empty plot should feel intentional and charming, as in r2-12.
+- **Project page variants (r3-05, r3-06, r3-07)** share these rules: real pages for **Monoco, Memex and Mosswick**; other projects can keep a "page coming" card. Fix the round 2 diorama's problems: smaller, screenshots readable (tap to enlarge), and copy slots in every folder tab. Back and reload work on every page.
+- **Headless WebGL is slow** (SwiftShader). Give world screenshots `--wait 15000`.
+
+**Check your work** with this session's scratchpad (not the round 1 or round 2 paths above):
+
+```
+. ~/.local/share/ms-playwright/env.sh && node /home/ben/projects/benratkey.com/tools/shot.mjs http://100.121.146.27:8472/r3-NN-slug/ /tmp/claude-1000/-home-ben-projects-benratkey-com/ebce3700-ab39-5af1-b3d2-b3b5b4e4fcac/scratchpad/r3-NN/shot --wait 15000
+```
+
+Keep all scratch files inside your own `scratchpad/r3-NN/` subfolder. Screenshot **every** view at both sizes, and click through the navigation with a small Playwright script (back button, reload on a deep URL, the paper/dev flip). Delete scratch PNGs when done; leave no process running.
+
+**notes.md:** same template, titled `# r3-NN Title`, with `**Pages:**` listing each view and its URL (backticked relative URLs, as in round 2, so the gallery can link them).
+
+**Report back** in under 150 words.

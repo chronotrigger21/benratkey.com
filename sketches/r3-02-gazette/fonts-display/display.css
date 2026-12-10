@@ -1,0 +1,7 @@
+/* Archivo (variable, width axis), vendored from Fontsource 5.3.1 (SIL OFL 1.1; license alongside), latin subset.
+   "Archivo Expanded" = Archivo with font-stretch: 125%. It is r2-05's masthead face, offered here by the debug toggle. */
+@font-face {
+  font-family: "Archivo";
+  src: url("archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
