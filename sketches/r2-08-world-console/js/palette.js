@@ -1,0 +1,53 @@
+// Paper palette: each card stock has a top colour (flat, lit faces) and a lo/hi ramp for
+// side faces, picked by how much the face turns toward the sun. r1-03 can swap this file.
+import { LIGHT } from './iso.js';
+
+export const MATS = {
+  sand:      { top: '#e3cda4', lo: '#a68456', hi: '#d6bb8c' },
+  kraft:     { top: '#cdac7c', lo: '#8a6a42', hi: '#c4a272' },
+  kraftDark: { top: '#a98758', lo: '#6a4f31', hi: '#9c7b4f' },
+  meadow:    { top: '#b3bb90', lo: '#727b4d', hi: '#a3ae8a' },
+  moss:      { top: '#929c63', lo: '#555c34', hi: '#848e5a' },
+  olive:     { top: '#7a7d4c', lo: '#464a2a', hi: '#6f7446' },
+  forest:    { top: '#55633e', lo: '#27311f', hi: '#46543a' },
+  cream:     { top: '#f5eedd', lo: '#c4b690', hi: '#ebe1c7' },
+  parchment: { top: '#efe6d2', lo: '#bcad88', hi: '#e2d6bb' },
+  oxblood:   { top: '#9a463b', lo: '#55201b', hi: '#86362e' },
+  charcoal:  { top: '#5a5853', lo: '#2b2a2e', hi: '#4a4844' },
+  slate:     { top: '#a3a89f', lo: '#5d635f', hi: '#8b918a' },
+  lamp:      { emit: '#f0a24a' },
+  // r2-08: the console's eggs (Pepper, the cats, the garter snake)
+  pup:       { top: '#a5643a', lo: '#5c3019', hi: '#93562f' },
+  pupDark:   { top: '#5f3520', lo: '#331a0d', hi: '#54301c' },
+  ginger:    { top: '#d49558', lo: '#8a5527', hi: '#c4844a' },
+  stripe:    { top: '#dcc57a', lo: '#8f7c3c', hi: '#c9b36a' },
+};
+
+export const WATER = {
+  base: '#9cb1ad',
+  light: '#b3c5bf',
+  lighter: '#c7d4cd',
+  edge: '#86a09b',
+  foam: '#efe6d2',
+  shadow: '#24332e',
+};
+
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+export const mix = (a, b, t) => {
+  const A = hex(a), B = hex(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+};
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+/** Fill for a face with normal n; j in about [-0.05, 0.05] nudges each facet's tint. */
+export function faceFill(mat, n, j = 0) {
+  const m = MATS[mat] || MATS.kraft;
+  if (m.emit) return m.emit;
+  let c;
+  if (n[2] > 0.92) c = m.top;
+  else {
+    const b = n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];
+    c = mix(m.lo, m.hi, clamp((b + 0.75) / 1.3));
+  }
+  return j > 0 ? mix(c, '#fffaf0', j) : mix(c, '#1a140c', -j);
+}
