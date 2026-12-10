@@ -135,6 +135,15 @@ These start after the renderer decision. Every one has:
 
 r2-09 to r2-11 each change one thing, so each answers one question.
 
+### Added 2026-12-09: four mainland shapes (r2-12 to r2-15)
+
+Ben liked r2-09's big Projects mainland and asked how it grows, how much room it has, and whether new projects need new land. Tested: r2-09 puts 3 projects inland and the rest on 12 coastal headlands, then pushes headlands further out; the core and its interior never take projects. At 18 projects it's a starburst that works; at 27 it sprawls into the other islands. Screenshots: `sketches/_shots/r2-09-growth-{9,18,27}.png`. He asked for 3–4 shape variants before his review. Each forks r2-09, holds 30 projects on phone and desktop, and adds debug "Fill to 12/18/24/30" buttons and `growth/` screenshots.
+
+7. **r2-12 Surveyed plots:** a pre-sized mainland with about 30 surveyed plots; projects infill empty lots, and the silhouette doesn't change until a new quarter is reclaimed.
+8. **r2-13 Spiral:** a coil from the oldest project at the centre to the newest at the tip; the timeline is the shape.
+9. **r2-14 Growth rings:** one round landmass that accretes evenly, ring by ring, like tree rings.
+10. **r2-15 Terraced hill:** a hill town that grows upward as well as outward.
+
 ## Gallery
 
 - `tools/build-gallery.mjs` gets the round 2 entries and two new groups: **Round 2** (rated) and **Bench** (unrated). Round 1 stays in the gallery below them, with its ratings kept.

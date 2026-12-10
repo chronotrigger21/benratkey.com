@@ -54,6 +54,10 @@ const SKETCHES = [
   ["r2-09-world-island", "World: Projects island variant", "R2W"],
   ["r2-10-world-transition", "World: transition variant", "R2W"],
   ["r2-11-world-palette", "World: wireframe palette variant", "R2W"],
+  ["r2-12-island-plots", "Mainland: surveyed plots", "R2W"],
+  ["r2-13-island-spiral", "Mainland: spiral", "R2W"],
+  ["r2-14-island-rings", "Mainland: growth rings", "R2W"],
+  ["r2-15-island-terraces", "Mainland: terraced hill", "R2W"],
   ["r2-bench-run", "Run every bench", "BENCH"],
   ["r2-bench-baseline", "Bench: baseline (r1-03 as-is)", "BENCH"],
   ["r2-bench-svg", "Bench: optimized SVG", "BENCH"],
@@ -81,7 +85,7 @@ const QUERY = {
   "r2-11": { phone: "?mode=dev" },
 };
 // Extra settle time (ms) for heavy WebGL scenes under headless software rendering.
-const WAIT = { "r2-09": 15000 };
+const WAIT = { "r2-09": 15000, "r2-12": 15000, "r2-13": 15000, "r2-14": 15000, "r2-15": 15000 };
 
 const shotsDir = join(root, "_shots");
 mkdirSync(shotsDir, { recursive: true });
