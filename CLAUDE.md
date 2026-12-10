@@ -11,7 +11,7 @@ Read these before doing anything:
 
 ## Where we are
 
-Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done, tagged `sketch-round-1`) → **round 2: a performance spike plus 11 fuller prototypes (blog variants built and awaiting Ben's ratings; renderer chosen: WebGL; world prototypes building)** → pick, combine, iterate → build for real.
+Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done, tagged `sketch-round-1`) → **round 2: a performance spike plus 11 fuller prototypes (all built; renderer chosen: WebGL; awaiting Ben's ratings, which go in `docs/sketch-round-2-results.md`)** → pick, combine, iterate → build for real.
 
 Infrastructure: work is on the branch `reboot`, pushed to the public GitHub repo `chronotrigger21/benratkey.com` (Ben approved this on 2026-12-09; round 1 is tagged `sketch-round-1`). Pushes to `reboot` are fine; `main` and any deploy still need Ben's OK. The gallery (`sketches/index.html`) is served tailnet-only at http://masamune:8472/ by the user unit `benratkey-sketches` (`tools/benratkey-sketches.service`). `tools/build-gallery.mjs` screenshots sketches into the gallery; `sketches/_shared/BUILDER.md` holds the conventions every builder subagent follows.
 
