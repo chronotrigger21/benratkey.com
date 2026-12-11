@@ -1,0 +1,15 @@
+# A project on the Projects mainland, and its folder (/projects/unciv/).
+# Facts and labels only; every sentence is a copy slot Ben writes.
+
+name: Unciv controller support
+landmark: castle   # the model on its plot (site/world/geometry.js PROPS)
+label: Unciv   # its label on the island
+added: 2026-12-05      # only the order counts: it decides which plots are free when the project arrives. Never shown.
+url: https://github.com/chronotrigger21/Unciv
+stack: [Kotlin, libGDX, Gradle, Android]
+summary: ""   # required · One line for the island's list and link previews: what Unciv controller support is
+story: ""     # required · A few lines: what Unciv controller support is and why you built it
+audience: ""  # optional · One line: who it's for
+shots: ""     # optional · One line: what these screenshots show
+built: ""     # optional · A few lines: how it's built
+notes: ""     # optional · Anything else for the Notes tab

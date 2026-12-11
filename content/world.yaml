@@ -1,0 +1,86 @@
+# The world: the papercraft archipelago at /, /projects/ and the other islands.
+#
+# Copy slots: a field whose comment starts with "required ·" or "optional ·" is
+# a copy slot, and the rest of the comment is its prompt. Ben writes every word.
+
+intro: ""   # required · One line under your name: who you are
+
+# The dev console (dev mode, ~ or /).
+console:
+  motd: ""     # optional · One line: the console's message of the day
+  whoami: ""   # optional · Two lines for the console's `whoami`: who you are
+
+mainland:
+  # The Projects mainland grows from content/projects/ at build time. The seed
+  # picks its shape; Ben chooses it from the contact sheet (sketches/seeds/).
+  seed: 7
+
+# Each island's card (its panel). Kickers, titles and item names are labels;
+# items without an `href` aren't built yet. Island order is the chart's order.
+islands:
+  projects:
+    node: "0x01"
+    kicker: Island · the workshop
+    title: Projects
+    hint: Tap a project to open its folder
+    blurb: ""   # required · One line on the Projects card: what you make and why
+    cta: All projects
+  writing:
+    node: "0x02"
+    kicker: Island · the telegraph office
+    title: Writing
+    sub: What Hath God Wrought
+    blurb: ""   # required · One line on the Writing card: what the blog is for
+    cta: Read the Gazette
+    # Until the Gazette is built (step 5), these are titles only.
+    items:
+      - { name: "Weekly round up #03: AI and tech", meta: "Jun 24, 2026" }
+      - { name: "Weekly round up #02: Games and emulation", meta: "Jun 11, 2026" }
+      - { name: "Weekly round up #01: Personal updates from Oregon", meta: "May 27, 2026" }
+      - { name: "books I read in 2023", meta: "Jan 17, 2024" }
+      - { name: "advice to my past self", meta: "Jul 13, 2023" }
+  guestbook:
+    node: "0x03"
+    kicker: Island · the inn
+    title: Guestbook
+    blurb: ""   # required · One line on the Guestbook card: an invitation to sign
+    cta: Sign the guestbook
+    items:
+      - { name: Sign the book }
+      - { name: Read the entries }
+  about:
+    node: "0x04"
+    kicker: Island · the lighthouse
+    title: About
+    blurb: ""   # required · Two lines on the About card: who you are
+    cta: More about Ben
+    items:
+      - { name: Bio }
+  contact:
+    node: "0x05"
+    kicker: Islet · the mailbox
+    title: Contact
+    blurb: ""   # required · One line on the Contact card: how and why to get in touch
+    cta: Send a letter
+    items:
+      - { name: Email }
+      - { name: GitHub, meta: chronotrigger21, href: "https://github.com/chronotrigger21" }
+  friends:
+    node: "0x06"
+    kicker: Islets · the campsite
+    title: Friends
+    blurb: ""   # required · One line on the Friends card: who lives nearby
+    cta: Visit the neighbors
+    items:
+      - { name: Neighbors }
+      - { name: Webrings }
+  colophon:
+    node: "0x07"
+    kicker: Islet · the cutting mat
+    title: Colophon
+    blurb: ""   # required · One line on the Colophon card: how this site was made
+    cta: Read the colophon
+    items:
+      - { name: Built with Claude Code }
+      - { name: Version archive }
+      - { name: "2023: the Courier site", meta: first edition }

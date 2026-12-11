@@ -1,6 +1,8 @@
 // Every prerendered path loads on phone and desktop with no console errors,
-// no failed requests and no sideways scrolling. The path list comes from the
+// no failed requests and no sideways scrolling, as its plain page (?nogl: what
+// visitors without WebGL 2 or JavaScript get). The path list comes from the
 // build itself (dist/build.json), so new routes are covered automatically.
+// Then the world itself starts on a few of them (WebGL through SwiftShader).
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,7 +31,7 @@ function watch(page, { documentStatus404 = false } = {}) {
 for (const path of build.paths) {
   test(`${path} loads cleanly`, async ({ page }) => {
     const problems = watch(page);
-    const res = await page.goto(path, { waitUntil: 'networkidle' });
+    const res = await page.goto(`${path}?nogl`, { waitUntil: 'networkidle' });
     expect(res.status()).toBe(200);
     await expect(page).toHaveTitle(/\S/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -43,6 +45,44 @@ for (const path of build.paths) {
     expect(problems).toEqual([]);
   });
 }
+
+// The world: it starts, lands where the path says, and titles the tab to match.
+const WORLD = [
+  ['/', null],
+  ['/projects/', 'Projects'],
+  ['/projects/memex/', 'Memex'],
+  ['/projects/memex/notes/', 'Memex: Notes'],
+  ['/about/', 'About'],
+];
+for (const [path, title] of WORLD) {
+  test(`${path}: the world starts`, async ({ page }) => {
+    const problems = watch(page);
+    await page.goto(path);
+    await page.waitForFunction(() => window.__ml?.()?.count > 0, null, { timeout: 30000 });
+    await expect(page.locator('html')).toHaveClass(/\bworld\b/);
+    await expect(page.locator('#plain')).toBeHidden();
+    await expect(page).toHaveTitle(title ? `${title} · Ben Ratkey` : 'Ben Ratkey');
+    expect(new URL(page.url()).pathname).toBe(path);
+    if (path.startsWith('/projects/') && path !== '/projects/') await expect(page.locator('.mx')).toBeVisible();
+    expect(problems).toEqual([]);
+  });
+}
+
+test('the world moves between real paths, and back', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/');
+  await page.waitForFunction(() => window.__ml?.()?.count > 0, null, { timeout: 30000 });
+  await page.locator('.chart button[data-go="projects"]').click();
+  await expect(page).toHaveURL(/\/projects\/$/);
+  await expect(page).toHaveTitle('Projects · Ben Ratkey');
+  await page.locator('#panel .items .item').first().click();
+  await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+\/$/);
+  await page.locator('.mx-tab[data-tab="notes"]').click();
+  await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+\/notes\/$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/projects\/$/);
+  expect(problems).toEqual([]);
+});
 
 test('an unknown path gets the 404 page with status 404', async ({ page }) => {
   const problems = watch(page, { documentStatus404: true });

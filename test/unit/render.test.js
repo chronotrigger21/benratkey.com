@@ -1,19 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { prodAssets } from '../../tools/prerender/assets.mjs';
-import { parseContent } from '../../tools/prerender/content.mjs';
+import { join } from 'node:path';
+import { loadContent, parseContent } from '../../tools/prerender/content.mjs';
 import { html, raw, render } from '../../tools/prerender/html.mjs';
 import { renderSite, robotsTxt } from '../../tools/prerender/render.mjs';
 import { matchRoute, outputFile, routes } from '../../tools/prerender/routes.mjs';
 import { slot } from '../../site/pages/slot.mjs';
 
+// The real content/, with site.yaml swapped for a test one.
+const real = loadContent(join(import.meta.dirname, '../../content'));
 function content(description = '') {
   const { data, slots } = parseContent(
     `title: Ben Ratkey\nurl: https://benratkey.com\ndescription: ${JSON.stringify(description)}  # required · One sentence\n`,
     'site',
   );
-  return { site: data, slots };
+  return { ...real, site: data, slots: new Map([...real.slots, ...slots]) };
 }
 const build = { sha: '0123456789abcdef', builtAt: '2026-12-11T12:00:00Z' };
+const bootSrc = '/assets/boot-x.js';
 const assets = () => raw('<script type="module" src="/assets/x.js"></script>');
 
 describe('html', () => {
@@ -78,26 +82,43 @@ describe('slots', () => {
 
 describe('renderSite', () => {
   it('marks staging pages noindex and production pages not', () => {
-    const staging = renderSite({ content: content(), env: 'staging', build }, assets);
-    const prod = renderSite({ content: content('A papercraft world.'), env: 'production', build }, assets);
+    const staging = renderSite({ content: content(), env: 'staging', build, bootSrc }, assets);
+    const prod = renderSite({ content: content('A papercraft world.'), env: 'production', build, bootSrc }, assets);
     for (const p of staging) expect(p.html).toContain('<meta name="robots" content="noindex, nofollow">');
     for (const p of prod) expect(p.html).not.toContain('noindex');
   });
   it('gives the home page a canonical URL and the 404 none', () => {
-    const pages = renderSite({ content: content(), env: 'staging', build }, assets);
+    const pages = renderSite({ content: content(), env: 'staging', build, bootSrc }, assets);
     const home = pages.find((p) => p.path === '/');
     const missing = pages.find((p) => p.path === '/404.html');
     expect(home.html).toContain('<link rel="canonical" href="https://benratkey.com/">');
     expect(missing.html).not.toContain('rel="canonical"');
   });
   it('uses the description slot for link previews once filled', () => {
-    const [home] = renderSite({ content: content('A papercraft world.'), env: 'production', build }, assets);
+    const [home] = renderSite({ content: content('A papercraft world.'), env: 'production', build, bootSrc }, assets);
     expect(home.html).toContain('<meta name="description" content="A papercraft world.">');
     expect(home.html).toContain('<meta property="og:description" content="A papercraft world.">');
   });
+  it('loads the boot script on world pages only', () => {
+    const pages = renderSite({ content: content(), env: 'staging', build, bootSrc }, assets);
+    expect(pages.find((p) => p.path === '/projects/memex/').html).toContain('<script src="/assets/boot-x.js"></script>');
+    expect(pages.find((p) => p.path === '/404.html').html).not.toContain('boot-x');
+  });
+  it('gives every world page its shell and its plain page', () => {
+    for (const p of renderSite({ content: content(), env: 'staging', build, bootSrc }, assets)) {
+      if (p.path === '/404.html') continue;
+      expect(p.html).toContain('<div class="world-shell">');
+      expect(p.html).toContain('<div id="plain" class="plain">');
+    }
+  });
+  it('titles project tabs after the project and the tab', () => {
+    const pages = renderSite({ content: content(), env: 'staging', build, bootSrc }, assets);
+    expect(pages.find((p) => p.path === '/projects/hard-17/how-its-built/').html).toContain('<title>Hard 17: How it’s built · Ben Ratkey</title>');
+    expect(pages.find((p) => p.path === '/about/').html).toContain('<title>About · Ben Ratkey</title>');
+  });
   it('shows the build stamp on staging only', () => {
-    const [stg] = renderSite({ content: content(), env: 'staging', build }, assets);
-    const [prod] = renderSite({ content: content('x'), env: 'production', build }, assets);
+    const [stg] = renderSite({ content: content(), env: 'staging', build, bootSrc }, assets);
+    const [prod] = renderSite({ content: content('x'), env: 'production', build, bootSrc }, assets);
     expect(stg.html).toContain('0123456');
     expect(prod.html).not.toContain('build-stamp');
   });

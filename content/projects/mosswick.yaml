@@ -1,0 +1,15 @@
+# A project on the Projects mainland, and its folder (/projects/mosswick/).
+# Facts and labels only; every sentence is a copy slot Ben writes.
+
+name: Mosswick
+landmark: mushroom   # the model on its plot (site/world/geometry.js PROPS)
+label: Mosswick   # its label on the island
+added: 2026-10-05T19:41      # only the order counts: it decides which plots are free when the project arrives. Never shown.
+url: https://mosswick.benratkey.com
+stack: [Preact, Vite, TypeScript, Node API, SQLite, PWA]
+summary: ""   # required · One line for the island's list and link previews: what Mosswick is
+story: ""     # required · A few lines: what Mosswick is and why you built it
+audience: ""  # optional · One line: who it's for
+shots: ""     # optional · One line: what these screenshots show
+built: ""     # optional · A few lines: how it's built
+notes: ""     # optional · Anything else for the Notes tab

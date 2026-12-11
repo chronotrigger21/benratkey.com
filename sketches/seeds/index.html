@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed contact sheet · the Projects mainland</title>
+<style>
+  @font-face { font-family: "Space Grotesk"; src: url("../r3-01-world/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 300 700; }
+  :root { --parchment: #efe6d2; --deep: #e2d5b8; --kraft: #c9a878; --forest: #2f3b26; --olive: #6f7446; --oxblood: #7a2e28; --ink: #2a2a22; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--parchment); color: var(--ink); font: 15px/1.45 "Space Grotesk", system-ui, sans-serif; }
+  header { max-width: 980px; padding: 24px 18px 8px; }
+  h1 { margin: 0 0 6px; font-size: 1.6rem; color: var(--forest); }
+  header p { margin: 0 0 8px; max-width: 60em; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 18px; background: var(--deep); box-shadow: 0 1px 0 var(--kraft); }
+  .bar label { display: flex; gap: 6px; align-items: center; }
+  .bar button { font: inherit; padding: 6px 12px; border: 0; border-radius: 4px; background: var(--forest); color: var(--parchment); cursor: pointer; }
+  .bar output { color: var(--olive); }
+  section { padding: 18px; border-bottom: 1px dashed var(--kraft); scroll-margin-top: 56px; }
+  section h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 10px; font-size: 1.25rem; color: var(--forest); }
+  section h2 small { font-size: 0.8rem; font-weight: 400; color: var(--olive); }
+  .marks { display: inline-flex; gap: 4px; }
+  .marks button { font: inherit; min-width: 40px; padding: 3px 10px; border: 1px solid var(--kraft); border-radius: 99px; background: transparent; cursor: pointer; }
+  .marks button[aria-pressed="true"] { background: var(--oxblood); border-color: var(--oxblood); color: var(--parchment); }
+  .grid { display: grid; gap: 10px; }
+  .grid.desktop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.phone { grid-template-columns: repeat(3, minmax(0, 180px)); margin-top: 10px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 16px -10px rgba(40, 30, 15, 0.5); }
+  figcaption { font-size: 0.78rem; color: var(--olive); margin-top: 3px; }
+  body.hide-phone .phone, body.hide-desktop .desktop { display: none; }
+  @media (max-width: 700px) { .grid.desktop { grid-template-columns: 1fr; } .grid.phone { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Seed contact sheet</h1>
+  <p>The Projects mainland on 12 seeds. Each row is one seed at 10, 18, 30 projects (the first 10 are the real ones; the rest are imagined workshops), on desktop and phone. The island has one shape on every device now, so the phone and desktop shots show the same land framed two ways. Fixed noon light; the overview, as a visitor first sees it. Tap an image to open it full size.</p>
+  <p>Mark the one you want ★, and any others worth a second look ✓, then Copy picks. The chosen seed goes into <code>content/world.yaml</code>. Built from ddd8bc2 on 2026-12-11.</p>
+</header>
+<div class="bar">
+  <label><input type="checkbox" id="desk" checked> desktop</label>
+  <label><input type="checkbox" id="phone" checked> phone</label>
+  <button type="button" id="copy">Copy picks</button>
+  <output id="said"></output>
+</div>
+<section id="seed-7" data-seed="7">
+  <h2>Seed 7
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 17 plots (arm) · 18: 3 pieces of land, 24 plots (arm, arm) · 30: 5 pieces of land, 37 plots (arm, arm, peninsula, peninsula)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s7-n10-desktop.jpg"><img src="shots/s7-n10-desktop.jpg" alt="Seed 7, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s7-n18-desktop.jpg"><img src="shots/s7-n18-desktop.jpg" alt="Seed 7, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s7-n30-desktop.jpg"><img src="shots/s7-n30-desktop.jpg" alt="Seed 7, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s7-n10-phone.jpg"><img src="shots/s7-n10-phone.jpg" alt="Seed 7, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s7-n18-phone.jpg"><img src="shots/s7-n18-phone.jpg" alt="Seed 7, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s7-n30-phone.jpg"><img src="shots/s7-n30-phone.jpg" alt="Seed 7, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-42" data-seed="42">
+  <h2>Seed 42
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 19 plots (peninsula) · 18: 3 pieces of land, 24 plots (peninsula, peninsula) · 30: 5 pieces of land, 35 plots (peninsula, peninsula, arm, arm)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s42-n10-desktop.jpg"><img src="shots/s42-n10-desktop.jpg" alt="Seed 42, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s42-n18-desktop.jpg"><img src="shots/s42-n18-desktop.jpg" alt="Seed 42, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s42-n30-desktop.jpg"><img src="shots/s42-n30-desktop.jpg" alt="Seed 42, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s42-n10-phone.jpg"><img src="shots/s42-n10-phone.jpg" alt="Seed 42, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s42-n18-phone.jpg"><img src="shots/s42-n18-phone.jpg" alt="Seed 42, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s42-n30-phone.jpg"><img src="shots/s42-n30-phone.jpg" alt="Seed 42, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-3" data-seed="3">
+  <h2>Seed 3
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 19 plots (peninsula) · 18: 3 pieces of land, 25 plots (peninsula, peninsula) · 30: 5 pieces of land, 36 plots (peninsula, peninsula, peninsula, peninsula)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s3-n10-desktop.jpg"><img src="shots/s3-n10-desktop.jpg" alt="Seed 3, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s3-n18-desktop.jpg"><img src="shots/s3-n18-desktop.jpg" alt="Seed 3, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s3-n30-desktop.jpg"><img src="shots/s3-n30-desktop.jpg" alt="Seed 3, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s3-n10-phone.jpg"><img src="shots/s3-n10-phone.jpg" alt="Seed 3, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s3-n18-phone.jpg"><img src="shots/s3-n18-phone.jpg" alt="Seed 3, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s3-n30-phone.jpg"><img src="shots/s3-n30-phone.jpg" alt="Seed 3, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-8" data-seed="8">
+  <h2>Seed 8
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 19 plots (bulge) · 18: 3 pieces of land, 24 plots (bulge, arm) · 30: 5 pieces of land, 35 plots (bulge, arm, arm, bulge)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s8-n10-desktop.jpg"><img src="shots/s8-n10-desktop.jpg" alt="Seed 8, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s8-n18-desktop.jpg"><img src="shots/s8-n18-desktop.jpg" alt="Seed 8, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s8-n30-desktop.jpg"><img src="shots/s8-n30-desktop.jpg" alt="Seed 8, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s8-n10-phone.jpg"><img src="shots/s8-n10-phone.jpg" alt="Seed 8, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s8-n18-phone.jpg"><img src="shots/s8-n18-phone.jpg" alt="Seed 8, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s8-n30-phone.jpg"><img src="shots/s8-n30-phone.jpg" alt="Seed 8, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-11" data-seed="11">
+  <h2>Seed 11
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 17 plots (bulge) · 18: 3 pieces of land, 23 plots (bulge, arm) · 30: 5 pieces of land, 36 plots (bulge, arm, bulge, bulge)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s11-n10-desktop.jpg"><img src="shots/s11-n10-desktop.jpg" alt="Seed 11, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s11-n18-desktop.jpg"><img src="shots/s11-n18-desktop.jpg" alt="Seed 11, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s11-n30-desktop.jpg"><img src="shots/s11-n30-desktop.jpg" alt="Seed 11, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s11-n10-phone.jpg"><img src="shots/s11-n10-phone.jpg" alt="Seed 11, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s11-n18-phone.jpg"><img src="shots/s11-n18-phone.jpg" alt="Seed 11, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s11-n30-phone.jpg"><img src="shots/s11-n30-phone.jpg" alt="Seed 11, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-19" data-seed="19">
+  <h2>Seed 19
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 17 plots (arm) · 18: 3 pieces of land, 23 plots (arm, peninsula) · 30: 5 pieces of land, 36 plots (arm, peninsula, arm, arm)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s19-n10-desktop.jpg"><img src="shots/s19-n10-desktop.jpg" alt="Seed 19, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s19-n18-desktop.jpg"><img src="shots/s19-n18-desktop.jpg" alt="Seed 19, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s19-n30-desktop.jpg"><img src="shots/s19-n30-desktop.jpg" alt="Seed 19, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s19-n10-phone.jpg"><img src="shots/s19-n10-phone.jpg" alt="Seed 19, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s19-n18-phone.jpg"><img src="shots/s19-n18-phone.jpg" alt="Seed 19, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s19-n30-phone.jpg"><img src="shots/s19-n30-phone.jpg" alt="Seed 19, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-64" data-seed="64">
+  <h2>Seed 64
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 17 plots (arm) · 18: 3 pieces of land, 23 plots (arm, bulge) · 30: 5 pieces of land, 36 plots (arm, bulge, arm, arm)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s64-n10-desktop.jpg"><img src="shots/s64-n10-desktop.jpg" alt="Seed 64, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s64-n18-desktop.jpg"><img src="shots/s64-n18-desktop.jpg" alt="Seed 64, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s64-n30-desktop.jpg"><img src="shots/s64-n30-desktop.jpg" alt="Seed 64, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s64-n10-phone.jpg"><img src="shots/s64-n10-phone.jpg" alt="Seed 64, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s64-n18-phone.jpg"><img src="shots/s64-n18-phone.jpg" alt="Seed 64, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s64-n30-phone.jpg"><img src="shots/s64-n30-phone.jpg" alt="Seed 64, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-101" data-seed="101">
+  <h2>Seed 101
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 18 plots (arm) · 18: 3 pieces of land, 25 plots (arm, arm) · 30: 5 pieces of land, 37 plots (arm, arm, bulge, bulge)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s101-n10-desktop.jpg"><img src="shots/s101-n10-desktop.jpg" alt="Seed 101, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s101-n18-desktop.jpg"><img src="shots/s101-n18-desktop.jpg" alt="Seed 101, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s101-n30-desktop.jpg"><img src="shots/s101-n30-desktop.jpg" alt="Seed 101, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s101-n10-phone.jpg"><img src="shots/s101-n10-phone.jpg" alt="Seed 101, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s101-n18-phone.jpg"><img src="shots/s101-n18-phone.jpg" alt="Seed 101, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s101-n30-phone.jpg"><img src="shots/s101-n30-phone.jpg" alt="Seed 101, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-256" data-seed="256">
+  <h2>Seed 256
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 17 plots (bulge) · 18: 3 pieces of land, 24 plots (bulge, peninsula) · 30: 5 pieces of land, 37 plots (bulge, peninsula, peninsula, arm)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s256-n10-desktop.jpg"><img src="shots/s256-n10-desktop.jpg" alt="Seed 256, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s256-n18-desktop.jpg"><img src="shots/s256-n18-desktop.jpg" alt="Seed 256, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s256-n30-desktop.jpg"><img src="shots/s256-n30-desktop.jpg" alt="Seed 256, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s256-n10-phone.jpg"><img src="shots/s256-n10-phone.jpg" alt="Seed 256, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s256-n18-phone.jpg"><img src="shots/s256-n18-phone.jpg" alt="Seed 256, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s256-n30-phone.jpg"><img src="shots/s256-n30-phone.jpg" alt="Seed 256, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-777" data-seed="777">
+  <h2>Seed 777
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 19 plots (arm) · 18: 3 pieces of land, 25 plots (arm, peninsula) · 30: 5 pieces of land, 37 plots (arm, peninsula, peninsula, bulge)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s777-n10-desktop.jpg"><img src="shots/s777-n10-desktop.jpg" alt="Seed 777, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s777-n18-desktop.jpg"><img src="shots/s777-n18-desktop.jpg" alt="Seed 777, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s777-n30-desktop.jpg"><img src="shots/s777-n30-desktop.jpg" alt="Seed 777, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s777-n10-phone.jpg"><img src="shots/s777-n10-phone.jpg" alt="Seed 777, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s777-n18-phone.jpg"><img src="shots/s777-n18-phone.jpg" alt="Seed 777, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s777-n30-phone.jpg"><img src="shots/s777-n30-phone.jpg" alt="Seed 777, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-1234" data-seed="1234">
+  <h2>Seed 1234
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 18 plots (bulge) · 18: 3 pieces of land, 25 plots (bulge, arm) · 30: 5 pieces of land, 36 plots (bulge, arm, bulge, arm)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s1234-n10-desktop.jpg"><img src="shots/s1234-n10-desktop.jpg" alt="Seed 1234, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s1234-n18-desktop.jpg"><img src="shots/s1234-n18-desktop.jpg" alt="Seed 1234, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s1234-n30-desktop.jpg"><img src="shots/s1234-n30-desktop.jpg" alt="Seed 1234, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s1234-n10-phone.jpg"><img src="shots/s1234-n10-phone.jpg" alt="Seed 1234, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s1234-n18-phone.jpg"><img src="shots/s1234-n18-phone.jpg" alt="Seed 1234, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s1234-n30-phone.jpg"><img src="shots/s1234-n30-phone.jpg" alt="Seed 1234, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<section id="seed-2026" data-seed="2026">
+  <h2>Seed 2026
+    <span class="marks"><button type="button" data-mark="★" aria-pressed="false">★</button><button type="button" data-mark="✓" aria-pressed="false">✓</button><button type="button" data-mark="✗" aria-pressed="false">✗</button></span>
+    <small>10: 2 pieces of land, 19 plots (arm) · 18: 3 pieces of land, 24 plots (arm, arm) · 30: 5 pieces of land, 35 plots (arm, arm, bulge, bulge)</small>
+  </h2>
+  <div class="grid desktop"><figure><a href="shots/s2026-n10-desktop.jpg"><img src="shots/s2026-n10-desktop.jpg" alt="Seed 2026, 10 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>10 projects · desktop</figcaption></figure><figure><a href="shots/s2026-n18-desktop.jpg"><img src="shots/s2026-n18-desktop.jpg" alt="Seed 2026, 18 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>18 projects · desktop</figcaption></figure><figure><a href="shots/s2026-n30-desktop.jpg"><img src="shots/s2026-n30-desktop.jpg" alt="Seed 2026, 30 projects, desktop" loading="lazy" width="1440" height="900"></a><figcaption>30 projects · desktop</figcaption></figure></div>
+  <div class="grid phone"><figure><a href="shots/s2026-n10-phone.jpg"><img src="shots/s2026-n10-phone.jpg" alt="Seed 2026, 10 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>10 · phone</figcaption></figure><figure><a href="shots/s2026-n18-phone.jpg"><img src="shots/s2026-n18-phone.jpg" alt="Seed 2026, 18 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>18 · phone</figcaption></figure><figure><a href="shots/s2026-n30-phone.jpg"><img src="shots/s2026-n30-phone.jpg" alt="Seed 2026, 30 projects, phone" loading="lazy" width="824" height="1830"></a><figcaption>30 · phone</figcaption></figure></div>
+</section>
+<script>
+  const KEY = 'seed-sheet:marks';
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const paint = () => document.querySelectorAll('section[data-seed]').forEach((s) => s.querySelectorAll('[data-mark]').forEach((b) => b.setAttribute('aria-pressed', String(marks[s.dataset.seed] === b.dataset.mark))));
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mark]');
+    if (!b) return;
+    const seed = b.closest('section').dataset.seed;
+    if (b.dataset.mark === '★') for (const k of Object.keys(marks)) if (marks[k] === '★') delete marks[k];
+    marks[seed] = marks[seed] === b.dataset.mark ? undefined : b.dataset.mark;
+    if (!marks[seed]) delete marks[seed];
+    localStorage.setItem(KEY, JSON.stringify(marks));
+    paint();
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const order = ['★', '✓', '✗'];
+    const lines = Object.entries(marks).sort((a, b) => order.indexOf(a[1]) - order.indexOf(b[1])).map(([s, m]) => m + ' seed ' + s);
+    const text = 'Seed contact sheet picks:\n' + (lines.join('\n') || '(none marked)');
+    try { await navigator.clipboard.writeText(text); document.getElementById('said').textContent = 'Copied'; }
+    catch (e) { prompt('Copy this:', text); }
+  });
+  document.getElementById('desk').addEventListener('change', (e) => document.body.classList.toggle('hide-desktop', !e.target.checked));
+  document.getElementById('phone').addEventListener('change', (e) => document.body.classList.toggle('hide-phone', !e.target.checked));
+  paint();
+</script>
+</body>
+</html>

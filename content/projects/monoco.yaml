@@ -1,0 +1,15 @@
+# A project on the Projects mainland, and its folder (/projects/monoco/).
+# Facts and labels only; every sentence is a copy slot Ben writes.
+
+name: Monoco
+landmark: monoco   # the model on its plot (site/world/geometry.js PROPS)
+label: Monoco   # its label on the island
+added: 2026-02-03      # only the order counts: it decides which plots are free when the project arrives. Never shown.
+private: monoco.benratkey.com · private, single user
+stack: [FastAPI, SQLite, React, Vite, MCP server]
+summary: ""   # required · One line for the island's list and link previews: what Monoco is
+story: ""     # required · A few lines: what Monoco is and why you built it
+audience: ""  # optional · One line: who it's for
+shots: ""     # optional · One line: what these screenshots show
+built: ""     # optional · A few lines: how it's built
+notes: ""     # optional · Anything else for the Notes tab

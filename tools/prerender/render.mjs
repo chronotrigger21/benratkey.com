@@ -2,17 +2,19 @@
 // dev server (vite-plugin.mjs), so both produce the same pages.
 
 import { layout } from '../../site/pages/layout.mjs';
-import { render } from './html.mjs';
+import { html, render } from './html.mjs';
 import { outputFile, routes } from './routes.mjs';
 
 export const ENVS = ['development', 'staging', 'production'];
 
-// ctx: { content, env, build: { sha, builtAt } }
-// assetsFor(entry) returns the asset tags for a route's Vite entry.
+// ctx: { content, env, build: { sha, builtAt }, bootSrc }
+// assetsFor(entry) returns the asset tags for a route's Vite entry. `bootSrc` is
+// the URL of site/boot.js, which world routes load first, as a classic script.
 export function renderRoute(route, ctx, assetsFor) {
   const routeCtx = { ...ctx, route };
   const page = route.page(routeCtx);
-  return render(layout({ page, ctx: routeCtx, assets: assetsFor(route.entry) }));
+  const boot = route.boot ? html`<script src="${ctx.bootSrc}"></script>\n` : '';
+  return render(layout({ page, ctx: routeCtx, assets: html`${boot}${assetsFor(route.entry)}` }));
 }
 
 export function renderSite(ctx, assetsFor) {

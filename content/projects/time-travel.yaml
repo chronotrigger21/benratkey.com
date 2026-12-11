@@ -1,0 +1,14 @@
+# A project on the Projects mainland, and its folder (/projects/time-travel/).
+# Facts and labels only; every sentence is a copy slot Ben writes.
+
+name: Time Travel
+landmark: clockTower   # the model on its plot (site/world/geometry.js PROPS)
+label: Time Travel   # its label on the island
+added: 2026-11-01      # a guess (it has no repo): only the order counts, and it is never shown.
+stack: [Claude skill]
+summary: ""   # required · One line for the island's list and link previews: what Time Travel is
+story: ""     # required · A few lines: what Time Travel is and why you built it
+audience: ""  # optional · One line: who it's for
+shots: ""     # optional · One line: what these screenshots show
+built: ""     # optional · A few lines: how it's built
+notes: ""     # optional · Anything else for the Notes tab

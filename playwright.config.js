@@ -12,7 +12,8 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: `http://localhost:${port}`,
-    launchOptions: { executablePath },
+    // WebGL 2 through SwiftShader, so the world can start headless.
+    launchOptions: { executablePath, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },

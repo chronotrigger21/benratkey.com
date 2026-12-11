@@ -6,12 +6,15 @@
 //
 //   node tools/serve-dist.mjs [port]      (default 4173, all interfaces)
 
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 
 const dist = join(import.meta.dirname, '..', 'dist');
 const port = Number(process.argv[2] ?? process.env.PORT ?? 4173);
+const headersConf = readFileSync(join(import.meta.dirname, '..', 'deploy', 'benratkey-security-headers.conf'), 'utf8');
+const csp = /add_header Content-Security-Policy "([^"]+)"/.exec(headersConf)?.[1];
+if (!csp) throw new Error('No Content-Security-Policy in deploy/benratkey-security-headers.conf');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -36,7 +39,7 @@ function stat(p) {
 }
 
 function send(res, status, file) {
-  res.writeHead(status, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
+  res.writeHead(status, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Content-Security-Policy': csp });
   createReadStream(file).pipe(res);
 }
 

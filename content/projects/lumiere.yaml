@@ -1,0 +1,14 @@
+# A project on the Projects mainland, and its folder (/projects/lumiere/).
+# Facts and labels only; every sentence is a copy slot Ben writes.
+
+name: Lumiere
+landmark: lamppost   # the model on its plot (site/world/geometry.js PROPS)
+label: Lumiere   # its label on the island
+added: 2026-03-04      # only the order counts: it decides which plots are free when the project arrives. Never shown.
+stack: [Express, Prisma, PostgreSQL, React, Vite, PWA]
+summary: ""   # required · One line for the island's list and link previews: what Lumiere is
+story: ""     # required · A few lines: what Lumiere is and why you built it
+audience: ""  # optional · One line: who it's for
+shots: ""     # optional · One line: what these screenshots show
+built: ""     # optional · A few lines: how it's built
+notes: ""     # optional · Anything else for the Notes tab

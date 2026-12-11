@@ -1,16 +1,54 @@
-// Dev server: renders the same pages as the build, on request, through
-// Vite's module runner so edits to templates and content show on reload.
+// Two plugins:
+//   prerenderDev   dev server: renders the same pages as the build, on request,
+//                  through Vite's module runner so edits to templates and content
+//                  show on reload.
+//   worldData      `virtual:world-data`, the world's data from content/ (with the
+//                  mainland grown from the project list), in dev and in the build.
 
 import { join } from 'node:path';
 
 const here = import.meta.dirname;
+const contentDir = join(here, '..', '..', 'content');
+const VIRTUAL = 'virtual:world-data';
+const RESOLVED = `\0${VIRTUAL}`;
+
+export function worldData() {
+  let env = 'staging';
+  let server = null;
+  return {
+    name: 'benratkey-world-data',
+    configResolved(config) {
+      env = config.command === 'serve' ? 'development' : (process.env.SITE_ENV ?? 'staging');
+    },
+    configureServer(s) {
+      server = s;
+      // content/ changed: the data is stale (prerenderDev reloads the page)
+      s.watcher.on('change', (file) => {
+        if (!file.startsWith(contentDir)) return;
+        const graph = s.environments.client.moduleGraph;
+        const mod = graph.getModuleById(RESOLVED);
+        if (mod) graph.invalidateModule(mod);
+      });
+    },
+    resolveId(id) {
+      if (id === VIRTUAL) return RESOLVED;
+    },
+    async load(id) {
+      if (id !== RESOLVED) return;
+      // In dev, load through the module runner so edits to grow.js take effect.
+      const load = (f) => (server ? server.environments.ssr.runner.import(join(here, f)) : import(join(here, f)));
+      const { loadContent } = await load('content.mjs');
+      const { worldData: data } = await load('world.mjs');
+      return `export default ${JSON.stringify(data(loadContent(contentDir), env))};`;
+    },
+  };
+}
 
 export function prerenderDev() {
   return {
     name: 'benratkey-prerender-dev',
     apply: 'serve',
     configureServer(server) {
-      const contentDir = join(here, '..', '..', 'content');
       server.watcher.add(contentDir);
       server.watcher.on('change', (file) => {
         if (file.startsWith(contentDir)) server.ws.send({ type: 'full-reload' });
@@ -41,7 +79,7 @@ export function prerenderDev() {
               route = list.find((r) => r.path === '/404.html');
               status = 404;
             }
-            const ctx = { content, env: 'development', build: { sha: 'dev', builtAt: new Date().toISOString() } };
+            const ctx = { content, env: 'development', build: { sha: 'dev', builtAt: new Date().toISOString() }, bootSrc: '/boot.js' };
             const page = await server.transformIndexHtml(req.url, renderRoute(route, ctx, devAssets));
             res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8' }).end(page);
           } catch (e) {

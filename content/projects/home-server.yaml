@@ -1,0 +1,14 @@
+# A project on the Projects mainland, and its folder (/projects/home-server/).
+# Facts and labels only; every sentence is a copy slot Ben writes.
+
+name: Home server
+landmark: serverHut   # the model on its plot (site/world/geometry.js PROPS)
+label: Home server   # its label on the island
+added: 2026-10-05T17:53      # the boxdash repo; only the order counts, and it is never shown.
+stack: [Debian, AdGuard Home, Plex, Tailscale, restic, boxdash (Python)]
+summary: ""   # required · One line for the island's list and link previews: what Home server is
+story: ""     # required · A few lines: what Home server is and why you built it
+audience: ""  # optional · One line: who it's for
+shots: ""     # optional · One line: what these screenshots show
+built: ""     # optional · A few lines: how it's built
+notes: ""     # optional · Anything else for the Notes tab

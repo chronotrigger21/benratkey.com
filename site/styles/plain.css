@@ -1,0 +1,91 @@
+/* The plain pages: each world path as readable HTML, for anyone without JavaScript or WebGL 2
+   (and for search engines and link previews). Papercraft in spirit: parchment, kraft cards,
+   a little card-stock shadow. No motion. */
+
+.slot-text { white-space: pre-line; }
+
+.plain {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 1.1rem 2rem;
+  line-height: 1.5;
+}
+
+.plain-head { margin-bottom: 1.25rem; }
+.plain-name {
+  display: inline-block;
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+  text-decoration: none;
+}
+.plain-intro { margin: 0.4rem 0 0; font-size: 1.05rem; }
+.plain-head .copy-slot { margin-top: 0.6rem; color: var(--olive); }
+
+/* the chart: a strip of paper tags */
+.plain-chart { margin-bottom: 1.5rem; }
+.plain-chart__title { margin: 0 0 0.45rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.plain-chart__title a { color: var(--olive); text-decoration: none; }
+.plain-chart ul { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.plain-chart li a {
+  display: block;
+  padding: 0.3rem 0.7rem;
+  background: var(--parchment-deep);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 var(--kraft-dark);
+  color: var(--forest);
+  font-weight: 500;
+  text-decoration: none;
+}
+.plain-chart li a[aria-current="page"] { background: var(--kraft); color: var(--ink); }
+
+/* the card: kraft stock on parchment */
+.plain-card {
+  padding: 1.4rem 1.3rem 1.6rem;
+  background: var(--kraft-light);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--kraft-dark), 0 12px 26px -14px var(--card-shadow);
+}
+.plain-card h1 { margin: 0 0 0.4rem; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.1; color: var(--forest); }
+.plain-kicker { margin: 0 0 0.5rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); }
+.plain-kicker a { color: inherit; }
+.plain-sub { margin: -0.1rem 0 0.8rem; font-style: italic; }
+.plain-card .copy-slot { margin: 0.8rem 0; color: var(--olive); }
+
+.plain-items, .plain-projects, .plain-islands { margin: 1rem 0 0; padding: 0; list-style: none; }
+.plain-items li, .plain-projects li, .plain-islands li { padding: 0.55rem 0; border-top: 1px dashed var(--kraft-dark); }
+.plain-items em, .plain-islands em { font-style: normal; font-size: 0.85rem; color: var(--olive); }
+.plain-projects a, .plain-islands a { font-weight: 600; font-size: 1.05rem; }
+.plain-summary { margin: 0.2rem 0 0; }
+.plain-card .plain-summary.copy-slot { margin: 0.4rem 0 0; }
+
+/* a project's folder: tabs across the top, like the kraft folder's dividers */
+.plain-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 1.1rem 0 0; }
+.plain-tabs a {
+  padding: 0.35rem 0.75rem 0.4rem;
+  background: var(--parchment-deep);
+  border-radius: 5px 5px 0 0;
+  color: var(--forest);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.plain-tabs a[aria-current="page"] { background: var(--parchment); color: var(--ink); font-weight: 600; }
+.plain-sheet { padding: 1rem 1.1rem 1.2rem; background: var(--parchment); border-radius: 0 4px 4px 4px; }
+.plain-sheet > :first-child { margin-top: 0; }
+.plain-sheet > :last-child { margin-bottom: 0; }
+.plain-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.8rem; padding: 0; list-style: none; }
+.plain-stack li { padding: 0.15rem 0.55rem; border: 1px solid var(--kraft-dark); border-radius: 99px; font-size: 0.85rem; }
+.plain-open small { color: var(--olive); }
+.plain-private { color: var(--olive); }
+
+.plain-foot { margin-top: 2rem; text-align: center; font-size: 0.8rem; color: var(--olive); }
+.plain-foot p { margin: 0 0 0.4rem; }
+
+.plain-visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

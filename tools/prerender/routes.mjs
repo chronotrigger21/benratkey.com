@@ -1,17 +1,26 @@
 // Every path on the site, each prerendered to its own HTML file.
-// A route is { path, entry, page }: `entry` is the Vite entry (relative to
-// site/) whose JS and CSS the page loads, and `page(ctx)` returns
-// { title, description, body }.
+// A route is { path, entry, page, boot? }: `entry` is the Vite entry (relative
+// to site/) whose JS and CSS the page loads, `page(ctx)` returns
+// { title, description, body }, and `boot` adds site/boot.js to <head> (the
+// world's paths need it before first paint).
 
-import { homePage } from '../../site/pages/home.mjs';
 import { notFoundPage } from '../../site/pages/not-found.mjs';
+import { islandPage, overviewPage, projectPage } from '../../site/pages/world.mjs';
+import { TABS, islandIds, projectList } from './world.mjs';
 
-export function routes(/* content */) {
-  return [
-    { path: '/', entry: 'entries/world.js', page: homePage },
-    // nginx serves this for any path that has no file (error_page 404).
-    { path: '/404.html', entry: 'entries/world.js', page: notFoundPage, status: 404 },
-  ];
+const WORLD = { entry: 'entries/world.js', boot: true, world: true };
+
+export function routes(content) {
+  const list = [{ path: '/', ...WORLD, page: overviewPage }];
+  for (const id of islandIds(content)) list.push({ path: `/${id}/`, ...WORLD, page: islandPage(id) });
+  for (const p of projectList(content)) {
+    for (const t of TABS) {
+      list.push({ path: `/projects/${p.slug}/${t.path ? `${t.path}/` : ''}`, ...WORLD, page: projectPage(p.slug, t) });
+    }
+  }
+  // nginx serves this for any path that has no file (error_page 404).
+  list.push({ path: '/404.html', entry: 'entries/plain.js', page: notFoundPage, status: 404 });
+  return list;
 }
 
 // "/" -> "index.html", "/writing/" -> "writing/index.html", "/404.html" -> "404.html".

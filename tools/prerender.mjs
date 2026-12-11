@@ -7,6 +7,7 @@
 //   SITE_ENV=production node tools/prerender.mjs
 
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { emptyRequiredSlots, loadContent } from './prerender/content.mjs';
@@ -38,7 +39,14 @@ const manifestPath = join(dist, '.vite', 'manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const build = { sha: gitSha(), builtAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z') };
 
-const pages = renderSite({ content, env, build }, (entry) => prodAssets(manifest, entry));
+// site/boot.js runs in <head> before first paint, so it's a classic script, not
+// part of Vite's module graph: copy it with a content hash, like Vite's assets.
+const boot = readFileSync(join(root, 'site', 'boot.js'));
+const bootSrc = `/assets/boot-${createHash('sha256').update(boot).digest('hex').slice(0, 10)}.js`;
+mkdirSync(join(dist, 'assets'), { recursive: true });
+writeFileSync(join(dist, bootSrc), boot);
+
+const pages = renderSite({ content, env, build, bootSrc }, (entry) => prodAssets(manifest, entry));
 for (const page of pages) {
   const out = join(dist, page.file);
   mkdirSync(dirname(out), { recursive: true });

@@ -1,0 +1,15 @@
+# A project on the Projects mainland, and its folder (/projects/bit-by-bit/).
+# Facts and labels only; every sentence is a copy slot Ben writes.
+
+name: Bit by Bit
+landmark: workshop   # the model on its plot (site/world/geometry.js PROPS)
+label: Bit by Bit   # its label on the island
+added: 2026-12-04      # only the order counts: it decides which plots are free when the project arrives. Never shown.
+url: https://bitbybit.benratkey.com
+stack: [Preact, Vite, static site]
+summary: ""   # required · One line for the island's list and link previews: what Bit by Bit is
+story: ""     # required · A few lines: what Bit by Bit is and why you built it
+audience: ""  # optional · One line: who it's for
+shots: ""     # optional · One line: what these screenshots show
+built: ""     # optional · A few lines: how it's built
+notes: ""     # optional · Anything else for the Notes tab
