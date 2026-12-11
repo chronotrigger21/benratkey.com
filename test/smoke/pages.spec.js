@@ -69,6 +69,7 @@ for (const [path, title] of WORLD) {
 }
 
 test('the world moves between real paths, and back', async ({ page }) => {
+  test.setTimeout(90000); // CI's software renderer: the phone fly-in can outlast the 30 s default (failed 2 of 3 runs)
   const problems = watch(page);
   await page.goto('/');
   await page.waitForFunction(() => window.__ml?.()?.count > 0, null, { timeout: 30000 });
