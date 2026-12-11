@@ -26,8 +26,8 @@ The new site must feel complete and alive even when he hasn't posted in months.
 | Colophon and version archive | In | How the site was built with Claude, with every past design browsable |
 | Guestbook | In | Visitors can "sign" it in some way |
 | Friends / neighbors page | In | Needs an upkeep plan |
-| Bookshelf / media log from Memex | Likely | Auto-fed or curated? Undecided |
-| /now, /uses | Maybe | /now needs monthly upkeep |
+| Bookshelf / media log from Memex | After launch | Auto-fed, showing only items tagged for the site (`build-plan.md`) |
+| /now, /uses | /now skipped; /uses after launch | The Wire does /now's job; /uses becomes a Colophon page |
 | Snail-mail newsletter, recipes, garden log, maps | Out | |
 
 ## Layers that work with any concept
@@ -83,16 +83,19 @@ Ben's own words after round 2: the papercraft diorama, especially combined with 
 
 ## Content inventory (use these real names)
 
-**Projects (to be finalized with Ben):**
+**Projects (final list, settled with Ben on 2026-12-11; see `build-plan.md`, decision 7):**
 - Memex: personal media tracker (public)
 - Hard 17: blackjack basic-strategy trainer with spaced repetition (public)
 - Mosswick: in-browser/PWA mobile game, at mosswick.benratkey.com (public)
-- Monoco: task manager
-- Lumiere: personal CRM / social graph
-- Flight award tracker: built for a friend
-- Personal AI agent: Claude Code on a home server
+- Lumiere: personal CRM / social graph (public: anyone can register)
+- Monoco: task manager (private, single user, but showcased)
 - Time Travel: an immersive history-simulation Claude skill
-- Unciv controller support: a console-style controller fork
+- Unciv controller support: a public fork of Unciv adding gamepad support
+- Bit by Bit: a guided course that builds an 8-bit calculator from logic gates, at bitbybit.benratkey.com (public)
+- Lyra's World: a shared baby log (public: anyone can register)
+- Home server: masamune and its services, including the boxdash dashboard
+
+Cut on 2026-12-11: the flight award tracker and the personal AI agent, which were only ideas, never real projects.
 
 **Blog posts (newest first):**
 - Weekly round up #03: AI and tech (Jun 24, 2026)
@@ -111,5 +114,5 @@ Ben's own words after round 2: the papercraft diorama, especially combined with 
 
 ## Hosting notes
 
-- Production target: Docker + Caddy on Ben's Oracle Cloud VPS (ARM).
-- Sketches can be served from masamune (the home server) for viewing on his phone. Ask Ben whether he wants them reachable away from home, for example on a hidden subdomain on the VPS.
+- Production: Ben's Oracle Cloud VPS (ARM), using its existing conventions: nginx, certbot and PM2, with no Docker or Caddy. (This said "Docker + Caddy" until 2026-12-11, but the VPS has neither.) Staging is `next.benratkey.com`. Details are in `build-plan.md`.
+- The sketch gallery is served tailnet-only from masamune (http://masamune:8472/).
