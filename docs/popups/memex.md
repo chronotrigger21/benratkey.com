@@ -17,3 +17,28 @@ Three concepts, `sketches/popups/memex/01-*` to `03-*`, each a different reading
 1. **The machine**: Vannevar Bush's memex desk itself, as a 1945 illustration might draw it.
 2. **The place**: a world's-fair pavilion for all four media, classical columns and a streamlined dome.
 3. **The system**: the card catalogue and its trails, the organizing and the analytics.
+
+## Round 1 results (2026-12-11)
+
+Ben's verdict, verbatim:
+
+> One of these three is the best, but I think there may be some ideas to pull together from each concept as we refine further.
+>
+> memex/01-the-desk The desk: ? - I like the look and feel of the room/setting for this display, but the contents are difficult to parse/understand unless one is already familiar with the Vannevar Bush story. I'd like the symbols for books, TV, film, and games to be more prominent.
+>
+> memex/02-the-pavilion The pavilion: ? - I like the colonnaded rotunda building in the background; I can imagine that it houses a grand library or sprawling archival record hall. The "world's fair" theming (monorail, kiosks, pennants, pool, fountain) strays too far into conceptual space from what the Memex app actually is.
+>
+> memex/03-the-catalogue The catalogue: ✓ - this is the best of the three, but not quite perfect. I like the catalogue cabinet. I really love the four classical plinths holding up the four symbols of media types, though I wish these were even more prominent and closer to the foreground. The double strand + lines symbol takes up too much space without communicating anything meaningful; it's just a logo. The green rug (?) under the scene looks sort of like a putting green.
+
+Summary:
+- **Base: 03, the catalogue.** Keep the catalogue cabinet and the four plinths.
+- **The four media are the heroes:** bigger, and on plinths moved to the front.
+- **Drop:** the icon sign (just a logo), the green floor (a putting green), the Bush desk (needs the story to read), the world's-fair trappings (monorail, kiosks, pennants, pool, fountain).
+- **Worth borrowing:** the desk's room (its look and feel) and the pavilion's colonnaded rotunda, read as a grand library or archive hall.
+
+## Round 2 (2026-12-11): refining the catalogue
+
+Two refinements of 03, which differ in where the catalogue stands. Both put the four plinths across the front at a larger size, each banded in its medium's drawer colour, and both drop the icon sign and the green floor.
+
+4. **The reading room** (`04-the-reading-room`): 03 moved into 01's study. Floorboards and an oxblood rug, the arched window with its sunrise, bookshelves where the reel cabinets were. The cabinet in the middle, the gauge and the easel to either side of it.
+5. **The archive hall** (`05-the-archive-hall`): 03 in front of 02's rotunda, now the library itself, on a stone floor. Shelves of records between its columns, no sunburst or world's fair.

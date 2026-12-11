@@ -1108,7 +1108,9 @@ window.GALLERY = [
   "tryIt": "Open at about 0.55 to watch the desk box rise with the screens and the strand. Look at the phone frame: the strand and the window are the tallest pieces. Turn on dev mode.",
   "shortcuts": "The kit has no green, so the app's neon green appears only as the blotter, in the closest stock (forest). A new stock could fix that later. The screens are flat cards, not slanted. There are no labels on anything.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "n": "I like the look and feel of the room/setting for this display, but the contents are difficult to parse/understand unless one is already familiar with the Vannevar Bush story. I'd like the symbols for books, TV, film, and games to be more prominent."
+  },
   "shots": {
    "desktop": "_shots/pop-memex--01-the-desk-desktop.jpg?v=1796998759",
    "phone": "_shots/pop-memex--01-the-desk-phone.jpg?v=1796998759"
@@ -1129,7 +1131,9 @@ window.GALLERY = [
   "tryIt": "Open at about 0.55: the sunburst and rotunda rise last. Compare with the phone frame, where the dome and banners have to read small. Turn on dev mode.",
   "shortcuts": "The dome is in meadow (the nearest to copper patina). The kiosk colours are borrowed from the stocks, not the app's own colours, and there's no green stock for the app's glow. The kiosk icons are simple shapes. No lettering on the banners.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "n": "I like the colonnaded rotunda building in the background; I can imagine that it houses a grand library or sprawling archival record hall. The \"world's fair\" theming (monorail, kiosks, pennants, pool, fountain) strays too far into conceptual space from what the Memex app actually is."
+  },
   "shots": {
    "desktop": "_shots/pop-memex--02-the-pavilion-desktop.jpg?v=1796998763",
    "phone": "_shots/pop-memex--02-the-pavilion-phone.jpg?v=1796998763"
@@ -1150,10 +1154,55 @@ window.GALLERY = [
   "tryIt": "Open at about 0.55 to see the riders on the cabinet rise. Look at the easel and the drawers up close on desktop, then on the phone frame. Turn on dev mode: the drawers and the strands draw well as line work.",
   "shortcuts": "The icon's glow is the lamp stock (amber), not the app's neon green, because the kit has no green stock yet. The heat grid is invented, not real data. The drawer labels are blank plates.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "yes",
+   "n": "this is the best of the three, but not quite perfect. I like the catalogue cabinet. I really love the four classical plinths holding up the four symbols of media types, though I wish these were even more prominent and closer to the foreground. The double strand + lines symbol takes up too much space without communicating anything meaningful; it's just a logo. The green rug (?) under the scene looks sort of like a putting green."
+  },
   "shots": {
    "desktop": "_shots/pop-memex--03-the-catalogue-desktop.jpg?v=1796998767",
    "phone": "_shots/pop-memex--03-the-catalogue-phone.jpg?v=1796998767"
+  }
+ },
+ {
+  "id": "memex/04-the-reading-room",
+  "folder": "popups/memex/04-the-reading-room",
+  "href": "popups/workbench/?c=memex/04-the-reading-room",
+  "title": "The reading room",
+  "group": "POP:memex",
+  "project": "memex",
+  "projectName": "Memex",
+  "built": true,
+  "starter": false,
+  "concept": "Round 2, refining 03 (the catalogue) with 01's room. The catalogue stands in a reading room at sunrise: floorboards, an oxblood rug in place of the green floor, the arched window with its sunrise, and bookshelves either side where the reel cabinets were. The four media are now the heroes: half again as big, on classical plinths across the front, each with a band in its medium's colour that matches its column of drawers. Film and TV, the tallest, stand at the ends, so the cabinet shows between the book and the controller. On the cabinet: the tray of index cards, the gauge (moved up from the floor) and the banker's lamp. A floor globe and the easel (streak grid, one bar per medium) stand at the back. The icon sign is gone.",
+  "judge": "Do the four media now read first, before anything else? Does the room give the \"library, archival, organization\" feel you liked in 01? Do the colour bands tie each plinth to its drawers, or go unnoticed? Is the back (shelves, globe, easel, window) too busy behind the cabinet?",
+  "tryIt": "Open at about 0.55 to watch the plinths rise first and the window last. Compare the phone frame: the four media should still read at that size. Turn on dev mode.",
+  "shortcuts": "The drawers follow the plinths left to right (film, books, games, TV), not the app's order. The rug has a plain border, with no pattern, so the plinths don't cut a pattern up. The kit still has no green for the app's glow. The streak grid is invented. No labels.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-memex--04-the-reading-room-desktop.jpg?v=1797000957",
+   "phone": "_shots/pop-memex--04-the-reading-room-phone.jpg?v=1797000957"
+  }
+ },
+ {
+  "id": "memex/05-the-archive-hall",
+  "folder": "popups/memex/05-the-archive-hall",
+  "href": "popups/workbench/?c=memex/05-the-archive-hall",
+  "title": "The archive hall",
+  "group": "POP:memex",
+  "project": "memex",
+  "projectName": "Memex",
+  "built": true,
+  "starter": false,
+  "concept": "Round 2, refining 03 (the catalogue) with 02's rotunda, now read as the library itself, as in your note: \"a grand library or sprawling archival record hall\". The rotunda stands on a podium with a grand stair, its door lit and its bays between the columns full of records; two long archive wings with tall windows of shelves run out to either side. Nothing from the world's fair is left (sunburst, pylons, monorail, kiosks, pool). The floor is stone (a sand island with paving joints and a runner up to the door) in place of the green. The front matches 04: the four media big, on plinths across the front, banded in their drawer colours; the cabinet in the middle with the card tray, gauge and lamp; the floor globe and the easel either side.",
+  "judge": "Does the hall read as a grand library behind the catalogue? Does the cabinet hide too much of it (the podium lifts the colonnade, but the door is still behind the card tray)? Stone hall or wood-panelled room (04): which feels more like Memex to you?",
+  "tryIt": "Open at about 0.55: the hall rises last, behind everything. Check the phone frame, where the dome and wings have to read small. Turn on dev mode: the shelves of records draw well as line work.",
+  "shortcuts": "The dome is still meadow, the nearest stock to a copper patina. The record spines are random colours. The runner disappears under the cabinet. The kit still has no green. No labels.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-memex--05-the-archive-hall-desktop.jpg?v=1797000961",
+   "phone": "_shots/pop-memex--05-the-archive-hall-phone.jpg?v=1797000961"
   }
  },
  {

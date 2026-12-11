@@ -4,7 +4,7 @@
 // Reads each listed sketch's notes.md (rounds 1 to 3), screenshots each built sketch (desktop 1440x900, phone 412x915) from the
 // tailnet gallery server (100.121.146.27:8472) into sketches/_shots/, and writes sketches/gallery-data.js.
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -118,6 +118,14 @@ for (const n of [1, 2, 3]) {
   }
 }
 
+// Pop-up verdicts, from docs/popups/<project>.md ("memex/03-the-catalogue Title: ✓ - note", quoted or not).
+const popDir = join(root, "..", "docs", "popups");
+if (existsSync(popDir)) for (const f of readdirSync(popDir).filter((n) => n.endsWith(".md"))) {
+  for (const m of readFileSync(join(popDir, f), "utf8").matchAll(/^(?:> )?([a-z0-9-]+\/\d\d-[a-z0-9-]+) [^\n]+?: (★|✓|✗|\?)(?: - (.*))?$/gm)) {
+    VERDICT[m[1]] = { r: MARKS[m[2]], n: (m[3] || "").trim() };
+  }
+}
+
 const shotsDir = join(root, "_shots");
 mkdirSync(shotsDir, { recursive: true });
 
@@ -185,7 +193,7 @@ for (const c of existsSync(conceptsFile) ? JSON.parse(readFileSync(conceptsFile,
     id: c.id, folder: `popups/${c.id}`, href: `popups/workbench/?c=${c.id}`, title: c.title || c.name,
     group: `POP:${c.project}`, project: c.project, projectName: (readFileSync(join(root, "..", "content", "projects", `${c.project}.yaml`), "utf8").match(/^name: (.+?)\s*(#.*)?$/m) || [])[1] || c.project, built: true, starter: c.name.startsWith("00-"),
     concept: section(notes, "Concept"), judge: section(notes, "Judge"), tryIt: section(notes, "Try"), shortcuts: section(notes, "Shortcuts"), pages: "",
-    verdict: null, shots: null,
+    verdict: VERDICT[c.id] || null, shots: null,
   };
   const out = (n) => join(shotsDir, `pop-${slug}-${n}.jpg`);
   if (browser && (!only || only.includes(c.id))) {

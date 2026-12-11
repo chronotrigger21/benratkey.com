@@ -28,6 +28,20 @@
   "pieces": 8
  },
  {
+  "id": "memex/04-the-reading-room",
+  "project": "memex",
+  "name": "04-the-reading-room",
+  "title": "The reading room",
+  "pieces": 8
+ },
+ {
+  "id": "memex/05-the-archive-hall",
+  "project": "memex",
+  "name": "05-the-archive-hall",
+  "title": "The archive hall",
+  "pieces": 7
+ },
+ {
   "id": "monoco/00-r3-06-flag-house",
   "project": "monoco",
   "name": "00-r3-06-flag-house",
