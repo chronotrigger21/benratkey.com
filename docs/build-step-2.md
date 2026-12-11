@@ -31,11 +31,23 @@ Claude's build notes for step 2 of `docs/build-plan.md`, written 2026-12-11. Wha
 ## Still open in step 2
 
 - **Ben picks the seed** from the contact sheet. It goes into `content/world.yaml` (`mainland.seed`; 7 until then).
-- **The bench check on Ben's Pixel against staging:** open https://next.benratkey.com/?bench, keep the screen on, and let it play its 6 runs (it reloads between them), then Copy the table. The target is p95 ≤ 16.7 ms with the lite tier intact (`docs/perf-spike.md`). There's no bench server on staging, so the results only come back through Copy.
+
+## The bench on Ben's Pixel (2026-12-11): passed
+
+Ben ran https://next.benratkey.com/?bench on his Pixel 10a (Chrome 158, 411×785 at DPR 2.625, 60 Hz) against staging at c76fb9f: 3 runs per tier, about 700 frames each. The raw runs are the last six lines of `bench-results/results.jsonl` (no bench server on staging, so they came back through Copy).
+
+| Tier | p50 | p95 | p99 | mean | max | Frames > 16.7 / > 33.3 |
+|---|---|---|---|---|---|---|
+| full (median of 3) | 16.7 | 16.8 | 16.8 | 16.7 | 33.3 | 1 / 0 |
+| lite (median of 3) | 16.7 | 16.8 | 16.8 | 16.7 | 33.4 | 1 / 0 |
+
+- **A flat 60 fps in both tiers, in every phase** (idle, glide, land, the switch to dev mode, the dev glide, the switch back to paper). 16.8 is the frame timer's jitter around 16.7, as in the round 2 bench, so this meets the p95 ≤ 16.7 ms target. The lite tier works, but the Pixel doesn't need it.
+- **One frame in each run drops, always at the switch to dev mode** (`toDev`; one lite run had none): a single 33 ms frame, probably the first use of the dev materials or the console being built. Nobody will see it. If it ever matters, warm those up beforehand (`renderer.compile` on the dev scene).
+- The display ran at 60 Hz, as every device did in round 2. Smooth Display wasn't tested here; in round 2 the Pixel still measured 60 Hz with it on, with the same numbers.
 
 ## Shortcuts
 
 - **three.js is the bulk of the world's main chunk** (about 190 kB gzipped, as in the sketch). `import * as THREE` keeps the whole library; trimming it is a later optimization.
 - **The world's JavaScript arrives in two hops:** the tiny entry checks WebGL 2, then imports the world. A `modulepreload` for the world chunk would save a round trip.
-- **Tested only headless** (SwiftShader, which always drops to the lite tier). The Pixel bench is the real test.
+- **Tested headless** (SwiftShader, which always drops to the lite tier) **and on Ben's Pixel** (the bench above). No other phones yet.
 - Everything the sketches listed as shortcuts still applies (`sketches/r3-01-world/notes.md`, `sketches/r3-03-mainland-lobes/notes.md`), except the per-device lobes, which are gone.
