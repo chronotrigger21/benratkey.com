@@ -11,3 +11,13 @@
 - Growth no longer follows the screen's long axis (r3-03 grew wider on desktop and taller on a phone). Some seeds still come out wide (8) or tall (314, not shown), and a wide island sits small on a phone.
 - The light and weather are pinned to noon for the comparison; the live site follows the clock.
 - Headless SwiftShader rendering, lite tier (no MSAA, no glow).
+
+## Ben's pick (2026-12-11)
+
+Pasted from the sheet's Copy picks, verbatim:
+
+```
+Seed contact sheet picks: ★ seed 64 ✗ seed 3 ✗ seed 7 ✗ seed 8 ✗ seed 11 ✗ seed 19 ✗ seed 42 ✗ seed 101 ✗ seed 256 ✗ seed 777 ✗ seed 1234 ✗ seed 2026
+```
+
+Seed 64 went into `content/world.yaml`. The shots weren't retaken after Time Travel's date moved to 2026-08-11 (Ben: no need), so they show the old placement of the buildings; the land is the same.

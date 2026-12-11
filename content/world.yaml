@@ -12,8 +12,8 @@ console:
 
 mainland:
   # The Projects mainland grows from content/projects/ at build time. The seed
-  # picks its shape; Ben chooses it from the contact sheet (sketches/seeds/).
-  seed: 7
+  # picks its shape; Ben chose 64 from the contact sheet (sketches/seeds/) on 2026-12-11.
+  seed: 64
 
 # Each island's card (its panel). Kickers, titles and item names are labels;
 # items without an `href` aren't built yet. Island order is the chart's order.

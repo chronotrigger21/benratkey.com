@@ -28,9 +28,9 @@ Claude's build notes for step 2 of `docs/build-plan.md`, written 2026-12-11. Wha
 - **Dev hooks are off in production** (`?debug`, `?bench`, `?seed`, `?n`). `?mode=dev`, `?tier`, `?amb`, `?nogl` and the console eggs work everywhere.
 - **Storage keys** are `brc:*` (mode, tier, flip, console history, hits).
 
-## Still open in step 2
+## The seed (2026-12-11): 64
 
-- **Ben picks the seed** from the contact sheet. It goes into `content/world.yaml` (`mainland.seed`; 7 until then).
+Ben marked seed 64 ★ and the other eleven ✗ on the contact sheet (`sketches/seeds/notes.md` has his picks verbatim); it's `mainland.seed` in `content/world.yaml`. With the ten real projects it's the starting island plus one arm: 2 pieces of land, 17 plots. At 18 projects a bulge arrives, and at 30 two more arms (3 and 5 pieces of land; 23 and 36 plots).
 
 ## The bench on Ben's Pixel (2026-12-11): passed
 
