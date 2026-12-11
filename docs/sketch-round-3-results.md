@@ -36,6 +36,7 @@ He's thrilled by the idea of **designing a pop-up for each of his projects toget
 - **Space Grotesk for the masthead.** Keeping the whole paper in one type family is the right call.
 - **The pinned Wire slips stay where they are** for now.
 - **The oxblood length bar under post titles is up for discussion.** He likes the oxblood there and throughout, but the bar's length doesn't read intuitively as post length. He's not opposed to keeping it, and open to other ways of keeping decorative oxblood accents on the page.
+  - **Decided 2026-12-11: a Morse rule replaces the bar.** Under each title, a short oxblood dot-dash rule spells the post's form label in Morse (a letter's rule reads LETTER), echoing the masthead's Morse rule. Length is no longer shown there: the column widths already carry it. It's built into the real Gazette at the build phase; r3-02 stays as it is.
 
 ## Ben's review (verbatim)
 
