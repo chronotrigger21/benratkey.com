@@ -72,9 +72,13 @@ Each step changes the VPS or DNS, so each one needs Ben's OK.
 3. **The password** (Ben runs this himself on the VPS; `openssl` prompts for the password twice, so
    it never passes through Claude or the shell history). Any username works:
    ```
-   printf 'ben:%s\n' "$(openssl passwd -6)" | sudo tee /etc/nginx/benratkey-next.htpasswd >/dev/null
+   hash=$(openssl passwd -6) && printf 'ben:%s\n' "$hash" | sudo tee /etc/nginx/benratkey-next.htpasswd >/dev/null
    sudo chown root:www-data /etc/nginx/benratkey-next.htpasswd && sudo chmod 640 /etc/nginx/benratkey-next.htpasswd
+   unset hash
    ```
+   The `&&` matters: if the two passwords don't match, nothing is written (a bare `ben:` line would be
+   a user with an empty hash). Check with `sudo cat` that the line reads `ben:$6$…`. nginx rereads the
+   file on every request, so changing the password needs no reload.
 
 4. **nginx**:
    ```
