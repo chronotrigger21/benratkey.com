@@ -4,7 +4,7 @@
 name: Time Travel
 landmark: clockTower   # the model on its plot (site/world/geometry.js PROPS)
 label: Time Travel   # its label on the island
-added: 2026-11-01      # a guess (it has no repo): only the order counts, and it is never shown.
+added: 2026-08-11      # the day the skill was made (it has no repo); only the order counts, and it is never shown.
 stack: [Claude skill]
 summary: ""   # required · One line for the island's list and link previews: what Time Travel is
 story: ""     # required · A few lines: what Time Travel is and why you built it

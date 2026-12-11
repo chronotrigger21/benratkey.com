@@ -19,7 +19,7 @@ Claude's build notes for step 2 of `docs/build-plan.md`, written 2026-12-11. Wha
 
 ## Choices made on the way (Ben may want to change these)
 
-- **The 10 projects' `added` dates** decide growth order (never shown). Most are the GitHub repo's creation date. Home server uses boxdash's repo; **Time Travel's (2026-11-01) is a guess**, since it has no repo.
+- **The 10 projects' `added` dates** decide growth order (never shown). Most are the GitHub repo's creation date. Home server uses boxdash's repo; Time Travel has no repo, so its date (2026-08-11) is the day Ben made the skill.
 - **Landmarks for the new projects:** Home server got the server hut (the cut AI agent's). Bit by Bit and Lyra's World got the generic workshop. The pop-up loop is the natural place to give them their own.
 - **The folder has a fourth tab, Notes**, as the build plan's paths list it. Its copy slot is optional; "connected to" links will appear there later.
 - **Each project file has six copy slots:** `summary` and `story` (required), and `audience`, `shots`, `built`, `notes` (optional). The summary feeds the Projects list on the plain page and link previews.
