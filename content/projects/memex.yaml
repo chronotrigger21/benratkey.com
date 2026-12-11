@@ -5,6 +5,7 @@ name: Memex
 landmark: books   # the model on its plot (site/world/geometry.js PROPS)
 label: Memex   # its label on the island
 added: 2026-03-17      # only the order counts: it decides which plots are free when the project arrives. Never shown.
+popup: memex   # its pop-up model: site/world/popup/models/memex.js (Ben approved it on 2026-12-11)
 url: https://memex.benratkey.com
 stack: [Express 5, Prisma, PostgreSQL, React, Vite, Tailwind CSS v4, TanStack Query, PWA, MCP server]
 summary: ""   # required · One line for the island's list and link previews: what Memex is

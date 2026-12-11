@@ -61,3 +61,11 @@ Summary:
 ## Round 3 (2026-12-11): the final refinements
 
 6. **The reading room, refined** (`06-the-reading-room-2`): 04 with the refinements above. The film and the TV were already as far forward as they can go (a piece's full height has to fit in front of its hinge when the folder closes), so the gap comes from moving the cabinet back and making it shallower, with the book and the controller coming forward.
+
+## Approved (2026-12-11)
+
+> I'm happy with this as the final version of the Memex pop-up display! Excellent work. Let's lock it in and proceed.
+
+06, the reading room refined, is Memex's pop-up: `site/world/popup/models/memex.js` (copied from `sketches/popups/memex/06-the-reading-room-2/model.js`), named by `popup: memex` in `content/projects/memex.yaml`. It reached staging with this commit. The concept folders stay as they are.
+
+Still open: the rotunda as Memex's building on the mainland (Round 2 results above), Ben's call later.
