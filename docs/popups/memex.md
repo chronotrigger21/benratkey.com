@@ -42,3 +42,22 @@ Two refinements of 03, which differ in where the catalogue stands. Both put the 
 
 4. **The reading room** (`04-the-reading-room`): 03 moved into 01's study. Floorboards and an oxblood rug, the arched window with its sunrise, bookshelves where the reel cabinets were. The cabinet in the middle, the gauge and the easel to either side of it.
 5. **The archive hall** (`05-the-archive-hall`): 03 in front of 02's rotunda, now the library itself, on a stone floor. Shelves of records between its columns, no sunburst or world's fair.
+
+## Round 2 results (2026-12-11)
+
+Ben's verdict, verbatim (his round 1 lines repeated above them are left out):
+
+> Good progress. We're close to the final version of the Memex pop-up display.
+>
+> memex/04-the-reading-room The reading room: ★ - This is the winner, with a few final refinements: keep rectangular rug with white stripe, but try making it green/moss instead of oxblood. Bring the four media forward/down so they stand apart from the catalogue cabinet, and make the plinths just slightly taller. Cut the globe and the gauge, and move the lamp to the left side where the gauge is now.
+>
+> memex/05-the-archive-hall The archive hall: ? - I prefer the reading room. But I do wonder if maybe the classical domed rotunda archival library could make an app on the Projects island as the building/structure that represents Memex? not 100% certain, but something to consider
+
+Summary:
+- **Winner: 04, the reading room.**
+- **Final refinements:** a moss rug (keep the rectangle and the stripe); the media forward, apart from the cabinet, on slightly taller plinths; no globe or gauge; the lamp on the left.
+- **An idea to consider later (Ben isn't sure):** 05's domed rotunda as Memex's building on the Projects island (the mainland), in place of its current landmark.
+
+## Round 3 (2026-12-11): the final refinements
+
+6. **The reading room, refined** (`06-the-reading-room-2`): 04 with the refinements above. The film and the TV were already as far forward as they can go (a piece's full height has to fit in front of its hinge when the folder closes), so the gap comes from moving the cabinet back and making it shallower, with the book and the controller coming forward.

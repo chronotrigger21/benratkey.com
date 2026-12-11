@@ -1178,7 +1178,10 @@ window.GALLERY = [
   "tryIt": "Open at about 0.55 to watch the plinths rise first and the window last. Compare the phone frame: the four media should still read at that size. Turn on dev mode.",
   "shortcuts": "The drawers follow the plinths left to right (film, books, games, TV), not the app's order. The rug has a plain border, with no pattern, so the plinths don't cut a pattern up. The kit still has no green for the app's glow. The streak grid is invented. No labels.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "This is the winner, with a few final refinements: keep rectangular rug with white stripe, but try making it green/moss instead of oxblood. Bring the four media forward/down so they stand apart from the catalogue cabinet, and make the plinths just slightly taller. Cut the globe and the gauge, and move the lamp to the left side where the gauge is now."
+  },
   "shots": {
    "desktop": "_shots/pop-memex--04-the-reading-room-desktop.jpg?v=1797000957",
    "phone": "_shots/pop-memex--04-the-reading-room-phone.jpg?v=1797000957"
@@ -1199,10 +1202,33 @@ window.GALLERY = [
   "tryIt": "Open at about 0.55: the hall rises last, behind everything. Check the phone frame, where the dome and wings have to read small. Turn on dev mode: the shelves of records draw well as line work.",
   "shortcuts": "The dome is still meadow, the nearest stock to a copper patina. The record spines are random colours. The runner disappears under the cabinet. The kit still has no green. No labels.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "n": "I prefer the reading room. But I do wonder if maybe the classical domed rotunda archival library could make an app on the Projects island as the building/structure that represents Memex? not 100% certain, but something to consider"
+  },
   "shots": {
    "desktop": "_shots/pop-memex--05-the-archive-hall-desktop.jpg?v=1797000961",
    "phone": "_shots/pop-memex--05-the-archive-hall-phone.jpg?v=1797000961"
+  }
+ },
+ {
+  "id": "memex/06-the-reading-room-2",
+  "folder": "popups/memex/06-the-reading-room-2",
+  "href": "popups/workbench/?c=memex/06-the-reading-room-2",
+  "title": "The reading room, refined",
+  "group": "POP:memex",
+  "project": "memex",
+  "projectName": "Memex",
+  "built": true,
+  "starter": false,
+  "concept": "Round 3: 04 (★) with your final refinements. The rug keeps its rectangle and cream stripe, now in moss. The four media stand apart from the cabinet: the cabinet moved back (and got shallower) and the book and the controller came forward, so a strip of rug shows between the plinths and the drawers. Every plinth is 8 units taller. The globe and the gauge are cut; the banker's lamp moved to the gauge's place on the left of the cabinet top. Everything else is as 04.",
+  "judge": "Do the media now stand apart from the cabinet? Is the moss rug right, or does it need a different green or a darker stripe? Does the cabinet top look bare on the right with the lamp on the left? Is this the final version, ready for staging?",
+  "tryIt": "Compare it side by side with 04 in the workbench. Check the phone frame, and open at about 0.55.",
+  "shortcuts": "Film and TV couldn't come forward: every card lies forward when the folder closes, so a piece's full height has to fit in front of its hinge, and those two already used all of it. The gap comes from moving the cabinet back instead. The TV is a little smaller (1.35×, was 1.4×) to fit the taller plinth.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-memex--06-the-reading-room-2-desktop.jpg?v=1797025641",
+   "phone": "_shots/pop-memex--06-the-reading-room-2-phone.jpg?v=1797025641"
   }
  },
  {
