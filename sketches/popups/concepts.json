@@ -7,6 +7,27 @@
   "pieces": 8
  },
  {
+  "id": "memex/01-the-desk",
+  "project": "memex",
+  "name": "01-the-desk",
+  "title": "The desk",
+  "pieces": 9
+ },
+ {
+  "id": "memex/02-the-pavilion",
+  "project": "memex",
+  "name": "02-the-pavilion",
+  "title": "The pavilion",
+  "pieces": 11
+ },
+ {
+  "id": "memex/03-the-catalogue",
+  "project": "memex",
+  "name": "03-the-catalogue",
+  "title": "The catalogue",
+  "pieces": 8
+ },
+ {
   "id": "monoco/00-r3-06-flag-house",
   "project": "monoco",
   "name": "00-r3-06-flag-house",

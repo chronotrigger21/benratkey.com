@@ -1094,6 +1094,69 @@ window.GALLERY = [
   }
  },
  {
+  "id": "memex/01-the-desk",
+  "folder": "popups/memex/01-the-desk",
+  "href": "popups/workbench/?c=memex/01-the-desk",
+  "title": "The desk",
+  "group": "POP:memex",
+  "project": "memex",
+  "projectName": "Memex",
+  "built": true,
+  "starter": false,
+  "concept": "The machine. Vannevar Bush's memex was a desk: a person sat at it and called up any record on its two slanted screens, with levers to move through them and the microfilm stored inside. Here it stands in a study at sunrise (the techno-optimism). The screens show a book page and a film frame; keys, levers and a green blotter sit on top; reel cabinets line the back wall. Arching over the desk is the app icon's double strand, standing for Bush's \"trail\" of linked records. On the floor in front are the four things Memex keeps: a stack of books, a TV set, a film reel and a game controller. It answers \"the conceptual analog hyperlinked information machine\", \"analog computing\" and \"classical futurism\", and it puts all four media in one room.",
+  "judge": "Does a desk read as Memex at a glance, or only once you know the Bush story? Do the strand over the desk and the window sunrise feel optimistic, or busy? Do the four objects on the floor read as books, TV, film and games?",
+  "tryIt": "Open at about 0.55 to watch the desk box rise with the screens and the strand. Look at the phone frame: the strand and the window are the tallest pieces. Turn on dev mode.",
+  "shortcuts": "The kit has no green, so the app's neon green appears only as the blotter, in the closest stock (forest). A new stock could fix that later. The screens are flat cards, not slanted. There are no labels on anything.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-memex--01-the-desk-desktop.jpg?v=1796998759",
+   "phone": "_shots/pop-memex--01-the-desk-phone.jpg?v=1796998759"
+  }
+ },
+ {
+  "id": "memex/02-the-pavilion",
+  "folder": "popups/memex/02-the-pavilion",
+  "href": "popups/workbench/?c=memex/02-the-pavilion",
+  "title": "The pavilion",
+  "group": "POP:memex",
+  "project": "memex",
+  "projectName": "Memex",
+  "built": true,
+  "starter": false,
+  "concept": "The place. Memex as a 1939-style world's-fair pavilion: the future, imagined in classical stone. A colonnaded rotunda with a patina dome and a beacon on its spire stands before a sunburst. Stepped pylons fly banners, and a monorail runs past. In front, four streamlined kiosks, one per medium (books, film, TV, games), each with its own colour and pennant, face a reflecting pool and a fountain: four separate apps brought together in one fair. It answers \"techno-optimism\" and \"classical futurism\", and \"all in one place\".",
+  "judge": "Does the fair read as Memex, or as any futurist building? Do the four kiosks get across \"books, TV, movies and games in one place\"? Is the monorail fun, or one thing too many? Is the sunburst too loud next to the other projects' pop-ups?",
+  "tryIt": "Open at about 0.55: the sunburst and rotunda rise last. Compare with the phone frame, where the dome and banners have to read small. Turn on dev mode.",
+  "shortcuts": "The dome is in meadow (the nearest to copper patina). The kiosk colours are borrowed from the stocks, not the app's own colours, and there's no green stock for the app's glow. The kiosk icons are simple shapes. No lettering on the banners.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-memex--02-the-pavilion-desktop.jpg?v=1796998763",
+   "phone": "_shots/pop-memex--02-the-pavilion-phone.jpg?v=1796998763"
+  }
+ },
+ {
+  "id": "memex/03-the-catalogue",
+  "folder": "popups/memex/03-the-catalogue",
+  "href": "popups/workbench/?c=memex/03-the-catalogue",
+  "title": "The catalogue",
+  "group": "POP:memex",
+  "project": "memex",
+  "projectName": "Memex",
+  "built": true,
+  "starter": false,
+  "concept": "The system. Memex as the library's card catalogue: the organising, not the machine. A wooden catalogue cabinet, its drawers colour-coded by medium (oxblood books, forest film, slate TV, ginger games), holds a tray of index cards with coloured tabs, a rotary card file and a banker's lamp. Behind it, the app icon becomes a lit sign: a double strand twisting across ruled lines. The four media stand on classical plinths like pieces in a museum. In front, the history and the stats: a gauge, an easel with a streak grid and a bar chart (one bar per medium), and an open ledger on the floor, with index cards dropped along the way to the cabinet. It answers \"information, archival, library, organization\", the filtering and the \"history, analytics and insights\", and borrows the app's own icon.",
+  "judge": "Does the cabinet read as a card catalogue? Is the icon sign the right size, or should the catalogue be the hero? Do the gauge and the easel say \"stats\" without feeling like an office? Do the plinths make the four media feel valued, or stiff?",
+  "tryIt": "Open at about 0.55 to see the riders on the cabinet rise. Look at the easel and the drawers up close on desktop, then on the phone frame. Turn on dev mode: the drawers and the strands draw well as line work.",
+  "shortcuts": "The icon's glow is the lamp stock (amber), not the app's neon green, because the kit has no green stock yet. The heat grid is invented, not real data. The drawer labels are blank plates.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-memex--03-the-catalogue-desktop.jpg?v=1796998767",
+   "phone": "_shots/pop-memex--03-the-catalogue-phone.jpg?v=1796998767"
+  }
+ },
+ {
   "id": "monoco/00-r3-06-flag-house",
   "folder": "popups/monoco/00-r3-06-flag-house",
   "href": "popups/workbench/?c=monoco/00-r3-06-flag-house",
