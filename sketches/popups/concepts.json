@@ -1,0 +1,23 @@
+[
+ {
+  "id": "memex/00-r3-06-library",
+  "project": "memex",
+  "name": "00-r3-06-library",
+  "title": "Library (r3-06's stand-in)",
+  "pieces": 8
+ },
+ {
+  "id": "monoco/00-r3-06-flag-house",
+  "project": "monoco",
+  "name": "00-r3-06-flag-house",
+  "title": "Flag house (r3-06's stand-in)",
+  "pieces": 8
+ },
+ {
+  "id": "mosswick/00-r3-06-mushroom-house",
+  "project": "mosswick",
+  "name": "00-r3-06-mushroom-house",
+  "title": "Mushroom house (r3-06's stand-in)",
+  "pieces": 11
+ }
+]

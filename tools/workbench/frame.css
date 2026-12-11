@@ -1,0 +1,3 @@
+/* The frame's backdrop: the world's sea, where the folder would sit. */
+html.world body { background: #9cb1ad; }
+html.world body.dev { background: #0a110c; }

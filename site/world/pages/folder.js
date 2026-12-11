@@ -9,7 +9,7 @@
 // their prompt as a dashed box, except in production). The rest is labels and facts: the name, the
 // live URL or `private` line, and the `stack` labels. Screenshots are neutral placeholder cards
 // (index.js shot()), never captures of real data.
-import { fly, fade, esc, shot, slot } from './index.js';
+import { fly, fade, esc, shot, slot } from './util.js';
 import { DATA } from '../projects.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

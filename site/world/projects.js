@@ -6,16 +6,21 @@
 //   - ?debug (not in production): Add / Remove last / Fill to / New seed
 //   - ?seed=N and ?n=N (not in production): start the page on another seed or project count
 //     (the seed contact sheet, tools/seed-sheet.mjs, uses these)
+//   - ?popups=stand-ins (not in production): Monoco, Memex and Mosswick open as pop-up folders with
+//     r3-06's stand-in models (site/world/popup/models/stand-ins/), to try the pop-up framework
 //
 // Order never shows on the map: each project takes an EMPTY plot picked by a hash of its name and
 // the seed (grow.js), so the oldest isn't in the middle and the newest isn't on the coast. The list
 // order only decides which plots are still free when a project arrives.
 import data from 'virtual:world-data';
 
-/** Dev hooks (?debug, ?bench, ?seed, ?n) work everywhere except production. */
+/** Dev hooks (?debug, ?bench, ?seed, ?n, ?popups) work everywhere except production. */
 export const HOOKS = data.env !== 'production';
 export const DATA = data;
 export const PROJECTS = data.projects;
+if (HOOKS && new URLSearchParams(location.search).get('popups') === 'stand-ins') {
+  for (const p of PROJECTS) if (['monoco', 'memex', 'mosswick'].includes(p.slug) && !p.popup) Object.assign(p, { page: 'popup', popup: `stand-ins/${p.slug}` });
+}
 export const BUILT_SEED = data.seed;
 
 const params = new URLSearchParams(location.search);

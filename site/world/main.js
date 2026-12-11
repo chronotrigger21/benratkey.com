@@ -34,7 +34,7 @@ import { PRESETS as AMB_PRESETS } from './ambience.js';
 import { CONTENT, ORDER } from './content.js';
 import { projectList, findProject, isReal, isPreview, mainland, regrow, fillTo, addProject, resetProjects, resetSeed, BUILT_SEED, currentSeed, DATA } from './projects.js';
 import { hash, MEADOW_TOP } from './land.js';
-import { slot as slotHtml, esc } from './pages/index.js';
+import { slot as slotHtml, esc } from './pages/util.js';
 import * as sound from './sound.js';
 import { GL, U, MAX_ISL } from './gl.js';
 import { P3 } from './build.js';
@@ -359,7 +359,7 @@ function stepAnim(now) {
 // ---------- panel: a paper card on the surface, an inspector underneath (r1-03) ----------
 const $ = (s) => panel.querySelector(s);
 const $$ = (s) => panel.querySelectorAll(s);
-const PAGE_TAG = { folder: 'kraft folder' }; // every project opens the folder until it has a pop-up (step 3)
+const PAGE_TAG = { folder: 'kraft folder', popup: 'pop-up folder' };
 function panelItems(group) {
   if (group !== 'projects') return CONTENT[group].items;
   // r3-03: A–Z, not newest first (the map shows no chronology, so the list doesn't either)
@@ -690,7 +690,7 @@ async function applyRoute(route, { instant = false, invalid = false } = {}) {
   if (p && con?.isOpen) con.close({ keepForPage: true }); // r2-08: it comes back when the page closes
   con?.routed(!!p);
   if (p) {
-    if (pages.current?.slug === p.slug) { pages.current.page.setTab?.(route.tab); return; }
+    if (pages.current?.slug === p.slug) { pages.setTab(route.tab); return; }
     await openProject(p, { instant, tab: route.tab });
     return;
   }

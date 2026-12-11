@@ -85,7 +85,7 @@
 </head>
 <body>
 <header>
-  <h1>benratkey.com <small>· sketch round 3</small></h1>
+  <h1>benratkey.com <small>· pop-ups</small></h1>
   <span class="tally" id="tally"></span>
   <span class="spacer"></span>
   <div class="filters" role="group" aria-label="Filter">
@@ -104,13 +104,16 @@
 </div>
 <script src="gallery-data.js"></script>
 <script>
-  // Round 3 first (rated). Rounds 2 and 1 sit in collapsed sections below, with their ratings kept.
-  // BENCH pages are measuring tools: no ratings.
+  // Pop-up concepts first (build step 3 on: one group per project, rated). Rounds 3, 2 and 1 sit in
+  // collapsed sections below, with their ratings kept. BENCH pages are measuring tools, and each
+  // project's 00 pop-up (r3-06's stand-in) is its starting point: no ratings.
+  const POP_ORDER = ["memex", "monoco", "mosswick", "hard-17"]; // docs/build-plan.md; then the rest A-Z
+  const isPop = (g) => g.startsWith("POP:");
+  const rated = (d) => isPop(d.group) && d.built && !d.starter;
   const ROUND3 = {
     R3W: "Round 3 · World",
     R3B: "Round 3 · Blog: What Hath God Wrought",
   };
-  const RATED3 = ["R3W", "R3B"];
   const ROUND2 = {
     R2B: "Round 2 · Blog: What Hath God Wrought",
     R2W: "Round 2 · World",
@@ -140,12 +143,17 @@
     tally();
     const section = (target, g, label) => {
       const items = data.filter((d) => d.group === g).filter((d) => {
-        if (g === "BENCH") return filter === "all";
+        if (g === "BENCH" || d.starter) return filter === "all";
         const r = state[d.id]?.r;
         return filter === "all" || (filter === "todo" ? !r && d.built : r === filter);
       });
       if (!items.length) return;
       const h = document.createElement("h2"); h.textContent = label; target.append(h);
+      if (isPop(g) && items.every((d) => d.starter)) {
+        const p = document.createElement("p"); p.className = "lead-note";
+        p.textContent = "No concepts yet: the 00 card is r3-06's stand-in, the starting point. Open it in the pop-up workbench.";
+        target.append(p);
+      }
       if (g === "BENCH") {
         const p = document.createElement("p"); p.className = "lead-note";
         p.textContent = "These pages measure frame rates to pick the world's renderer. Open “Run every bench” on a phone, tap once and wait.";
@@ -154,7 +162,9 @@
       const grid = document.createElement("div"); grid.className = "grid"; target.append(grid);
       for (const d of items) grid.append(card(d));
     };
-    for (const [g, label] of Object.entries(ROUND3)) section(main, g, label);
+    const pops = [...new Set(data.filter((d) => isPop(d.group)).map((d) => d.project))]
+      .sort((a, b) => ((POP_ORDER.indexOf(a) + 1 || 99) - (POP_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+    for (const p of pops) section(main, `POP:${p}`, `Pop-ups · ${data.find((d) => d.project === p).projectName}`);
     const past = (key, summary, groups) => {
       const el = document.createElement("details"); el.className = "round1";
       el.open = sessionStorage.getItem(key) === "1";
@@ -163,14 +173,15 @@
       for (const [g, label] of Object.entries(groups)) section(el, g, label);
       if (el.querySelector(".card")) main.append(el);
     };
+    past("r3-open", "Round 3 · 7 prototypes (rated 2026-12-11)", ROUND3);
     past("r2-open", "Round 2 · 15 prototypes and the bench (rated 2026-12-10)", ROUND2);
     past("r1-open", "Round 1 · 28 home-page sketches (rated 2026-12-08)", GROUPS);
   }
 
   function tally() {
-    const data = (window.GALLERY || []).filter((d) => RATED3.includes(d.group));
+    const data = (window.GALLERY || []).filter(rated);
     document.getElementById("tally").textContent =
-      `Round 3: ${data.filter((d) => d.built).length} built · ${data.filter((d) => state[d.id]?.r).length} rated`;
+      `Pop-ups: ${data.length} concepts · ${data.filter((d) => state[d.id]?.r).length} rated`;
   }
 
   // "Pages" in notes.md: link every `backticked` relative URL (page.html, ?x, #x) to the sketch's folder.
@@ -191,7 +202,7 @@
     const el = document.createElement("article");
     el.className = "card";
     if (s.r) el.dataset.rating = s.r;
-    const href = `${d.folder}/`;
+    const href = d.href || `${d.folder}/`;
     const shots = d.shots
       ? `<a class="desk" href="${href}" aria-label="Open ${esc(d.title)}"><img loading="lazy" src="${d.shots.desktop}" alt="${esc(d.title)}, desktop"></a>
          <a class="phone" href="${href}" aria-label="Open ${esc(d.title)}"><img loading="lazy" src="${d.shots.phone}" alt="${esc(d.title)}, phone"></a>`
@@ -204,7 +215,7 @@
       ${pagesHtml(d)}
       ${d.concept ? `<p class="concept">${esc(d.concept)}</p>` : ""}
       ${more ? `<details><summary>What to judge, how to try it</summary>${more}</details>` : ""}
-      ${d.group === "BENCH" ? `<p class="tool">Measuring tool · not rated</p>` : d.built ? `<div class="rate">
+      ${d.group === "BENCH" ? `<p class="tool">Measuring tool · not rated</p>` : d.starter ? `<p class="tool">Starting point · not rated</p>` : d.built ? `<div class="rate">
         ${Object.entries(MARK).map(([k, m]) => `<button data-r="${k}" aria-pressed="${s.r === k}" aria-label="${k}">${m}</button>`).join("")}
       </div>
       <textarea placeholder="Note" aria-label="Note for ${esc(d.title)}">${esc(s.n || "")}</textarea>` : ""}`;
@@ -229,7 +240,7 @@
   }));
 
   function results() {
-    return (window.GALLERY || []).filter((d) => d.built && RATED3.includes(d.group)).map((d) => {
+    return (window.GALLERY || []).filter(rated).map((d) => {
       const s = state[d.id] || {};
       const note = (s.n || "").trim().replace(/\s*\n\s*/g, " / ");
       return `${d.id} ${d.title}: ${s.r ? MARK[s.r] : "?"}${note ? ` - ${note}` : ""}`;

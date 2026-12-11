@@ -7,7 +7,13 @@
 // plugin, which hands worldData() to the browser as `virtual:world-data`.
 
 import { growMainland } from '../../site/world/grow.js';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { isEmpty } from './content.mjs';
+
+// Pop-up models: content/projects/<slug>.yaml `popup: <id>` -> site/world/popup/models/<id>.js
+const MODELS_DIR = join(import.meta.dirname, '..', '..', 'site', 'world', 'popup', 'models');
+const MODEL_ID = /^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/;
 
 // A project folder's tabs. The first is the folder's own path; the others add a
 // segment: /projects/<slug>/, /projects/<slug>/screenshots/, ...
@@ -38,13 +44,21 @@ export function projectList(content) {
       label: String(p.label ?? p.name),
       landmark: p.landmark,
       added: String(p.added),
-      page: 'folder',
+      page: p.popup ? 'popup' : 'folder',
+      ...(p.popup && { popup: modelId(slug, p.popup) }),
       ...(p.url && { url: String(p.url) }),
       ...(p.private && { private: String(p.private) }),
       ...(Array.isArray(p.stack) && p.stack.length && { stack: p.stack.map(String) }),
     };
   });
   return list.sort((a, b) => a.added.localeCompare(b.added) || a.slug.localeCompare(b.slug));
+}
+
+function modelId(slug, id) {
+  id = String(id);
+  if (!MODEL_ID.test(id)) throw new Error(`content/projects/${slug}.yaml: popup "${id}" isn't a model id (a-z, 0-9, dashes; folders with /)`);
+  if (!existsSync(join(MODELS_DIR, `${id}.js`))) throw new Error(`content/projects/${slug}.yaml: no pop-up model site/world/popup/models/${id}.js`);
+  return id;
 }
 
 export function islandIds(content) {

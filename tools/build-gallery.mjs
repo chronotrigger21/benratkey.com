@@ -1,5 +1,6 @@
 // Builds the sketch gallery data and screenshots.
-// Usage: . ~/.local/share/ms-playwright/env.sh && node tools/build-gallery.mjs [--only r1-01,r1-02] [--no-shots]
+// Usage: . ~/.local/share/ms-playwright/env.sh && node tools/build-gallery.mjs [--only r1-01,r1-02,memex/01-library] [--no-shots]
+// Pop-up concepts (sketches/popups/concepts.json, from `npm run workbench`) are shot from the workbench's frame page.
 // Reads each listed sketch's notes.md (rounds 1 to 3), screenshots each built sketch (desktop 1440x900, phone 412x915) from the
 // tailnet gallery server (100.121.146.27:8472) into sketches/_shots/, and writes sketches/gallery-data.js.
 import { createRequire } from "node:module";
@@ -170,6 +171,39 @@ for (const [folder, title, group] of SKETCHES) {
   if (existsSync(desk) && existsSync(phone)) {
     const v = Math.round(statSync(desk).mtimeMs / 1000);
     entry.shots = { desktop: `_shots/${id}-desktop.jpg?v=${v}`, phone: `_shots/${id}-phone.jpg?v=${v}` };
+  }
+  data.push(entry);
+}
+// Pop-up concepts (build step 3): one group per project, shot in the workbench's frame (the site's real
+// pop-up folder page), open. `00-*` concepts are each project's starting point (r3-06's stand-ins): not rated.
+const conceptsFile = join(root, "popups", "concepts.json");
+const POP_SIZE = { desktop: [{ width: 1280, height: 800 }, false], phone: [{ width: 412, height: 915 }, true] };
+for (const c of existsSync(conceptsFile) ? JSON.parse(readFileSync(conceptsFile, "utf8")) : []) {
+  const notes = readFileSync(join(root, "popups", c.id, "notes.md"), "utf8");
+  const slug = c.id.replace("/", "--");
+  const entry = {
+    id: c.id, folder: `popups/${c.id}`, href: `popups/workbench/?c=${c.id}`, title: c.title || c.name,
+    group: `POP:${c.project}`, project: c.project, projectName: (readFileSync(join(root, "..", "content", "projects", `${c.project}.yaml`), "utf8").match(/^name: (.+?)\s*(#.*)?$/m) || [])[1] || c.project, built: true, starter: c.name.startsWith("00-"),
+    concept: section(notes, "Concept"), judge: section(notes, "Judge"), tryIt: section(notes, "Try"), shortcuts: section(notes, "Shortcuts"), pages: "",
+    verdict: null, shots: null,
+  };
+  const out = (n) => join(shotsDir, `pop-${slug}-${n}.jpg`);
+  if (browser && (!only || only.includes(c.id))) {
+    for (const [name, [viewport, mobile]] of Object.entries(POP_SIZE)) {
+      const ctx = await browser.newContext({ viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile });
+      const page = await ctx.newPage();
+      page.on("pageerror", (e) => console.log(`  ERROR ${c.id} ${name}: ${e.message}`));
+      await page.goto(`http://100.121.146.27:8472/popups/workbench/frame.html?model=${encodeURIComponent(`../${c.id}/model.js`)}&project=${c.project}`, { waitUntil: "load" });
+      await page.waitForFunction(() => window.wb?.state?.().pieces > 0, null, { timeout: 60000 }).catch(() => console.log(`  ERROR ${c.id} ${name}: no pop-up`));
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: out(name), type: "jpeg", quality: 78 });
+      await ctx.close();
+      console.log(`shot ${c.id} ${name}`);
+    }
+  }
+  if (existsSync(out("desktop")) && existsSync(out("phone"))) {
+    const v = Math.round(statSync(out("desktop")).mtimeMs / 1000);
+    entry.shots = { desktop: `_shots/pop-${slug}-desktop.jpg?v=${v}`, phone: `_shots/pop-${slug}-phone.jpg?v=${v}` };
   }
   data.push(entry);
 }

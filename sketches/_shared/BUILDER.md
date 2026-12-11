@@ -118,3 +118,18 @@ Keep all scratch files inside your own `scratchpad/r3-NN/` subfolder. Screenshot
 **notes.md:** same template, titled `# r3-NN Title`, with `**Pages:**` listing each view and its URL (backticked relative URLs, as in round 2, so the gallery can link them).
 
 **Report back** in under 150 words.
+
+# Build phase: pop-up concepts
+
+From build step 3 on, `sketches/r*` folders are frozen. Pop-up concepts are the one kind of sketch still being made (decision 8 of `docs/build-plan.md`): three per project per round, rated ★/✓/✗ by Ben, every one kept.
+
+- **Folder:** `sketches/popups/<project>/<nn-name>/`, where `<project>` is the project's slug (its file in `content/projects/`) and `nn` continues that project's numbering (`00-r3-06-*` is the r3-06 stand-in, the starting point, not a concept). Two files:
+  - `model.js`: `export default function model(k) { ... }` returning `{ ...k.ground(stock, seed, glued), pieces: [...] }`. **No imports:** everything comes in through `k`, the kit in `site/world/popup/parts.js` (outlines, cards, `flat`, `boxParts`, `ground`, the card stocks). Read `parts.js`, `rig.js` (how flats and parallel-fold boxes move) and the three `00-*` models first.
+  - `notes.md`, titled `# <project>/<nn-name> · Title`, with **Concept**, **Judge**, **Try** and **Shortcuts** as in round 3. Say what the picture is meant to capture and which of Ben's notes it answers.
+- **Touch nothing outside your folder.** Never edit another concept, and never edit the kit (`site/world/popup/`) from a concept brief: if the kit can't do something you need, say so in your report. The kit only ever grows, so old concepts keep rendering.
+- **The kit's limits** (from r3-06): cards hinge on folds parallel to the spine; box pieces are parallel folds (front and back walls turn together and carry the top panel); the design size is 480 × 470 (x = 0 is the cover's middle, y = 0 its bottom edge, z is height off the card); colours are the world's card stocks, so dev mode's Night moss wireframe comes free. Back pieces rise first; give each flat a `y` so the rows read front to back.
+- **It must work on a phone:** the phone's cover is cropped to 480 × 420, and the cards fold flat as you scroll. Check the tallest card lying flat still fits.
+- **Content:** a pop-up is a picture, not a screenshot. No real app data, no text beyond short labels (a sign, a book's spine), and never prose in Ben's voice.
+- **See it:** `npm run workbench` checks every concept, lists it in `sketches/popups/concepts.json` and rebuilds the workbench. Then open `http://100.121.146.27:8472/popups/workbench/?c=<project>/<nn-name>` (add `&t=0.5` for half open, `&dev=1` for dev mode). The frames are the site's real pop-up folder page at 1280 × 800 and 412 × 915.
+- **Check your work:** screenshot the workbench open (`t=1`), half open (`t=0.5`) and in dev mode, and look at both frames. Keep scratch files in the scratchpad path your brief gives you, under `popups/<project>-<nn>/`; delete scratch PNGs when done; leave no process running.
+- **Report back** in under 150 words.

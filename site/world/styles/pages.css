@@ -296,3 +296,192 @@ body:not(.covered) #pages::after { display: none; }
 .dbg-presets { flex-wrap: wrap; }
 .dbg-presets .dbg-btn { padding: 4px 7px; }
 .dbg-presets .dbg-btn.on, .dbg-btn.on { background: #ffcf7a; color: #111; box-shadow: none; }
+
+/* =====================================================================
+   The pop-up folder (.pf, r3-06; pages/popup.js). The folder's back, tabs and sheets are HTML; the
+   cover and the pop-up are WebGL on .pf-gl (fixed over the page, pointer-events off) in a view that
+   keeps the page plane true, so the two line up. Layout sizes come from popup.js (--pw, --ph, --sw, --sh).
+   ===================================================================== */
+.pf { position: fixed; inset: 0; --kr: #b8925d; --kr-l: #cfae7c; --kr-d: #8e6a3a; --inkb: #1f2a44; --paper: #f7f2e4; }
+.pf-desk { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(54, 42, 26, 0.45), rgba(30, 24, 14, 0.66)); }
+.pf-scroll { position: absolute; inset: 0; z-index: 1; overflow: hidden; display: grid; place-items: center; }
+.pf-gl { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; }
+.pf.flying .pf-gl, .pf.nogl .pf-gl { visibility: hidden; }
+.pf-spread { position: relative; width: var(--sw); }
+.pf.wide .pf-spread { height: var(--sh); display: grid; grid-template-columns: var(--pw) var(--pw); margin-top: 26px; }
+
+/* the inside cover's slot (WebGL draws the cover there; HTML only if WebGL is missing) */
+.pf-left { position: relative; }
+.pf.tall .pf-left { height: var(--ph); }
+.pf-nogl { display: none; }
+.pf.nogl .pf-left { background: repeating-linear-gradient(90deg, rgba(90, 60, 25, 0.05) 0 2px, transparent 2px 7px), var(--kr); border-radius: 6px 3px 3px 6px; display: grid; place-items: center; }
+.pf.nogl .pf-nogl { display: block; font-size: 0.8rem; color: var(--inkb); opacity: 0.7; }
+
+/* the closed cover: HTML while it flies in and out, then WebGL takes over (same canvas art) */
+.pf-cover { position: absolute; z-index: 6; display: none; transform: translateY(var(--lift, 0)); box-shadow: 0 2px 0 var(--kr-d), 0 18px 36px rgba(20, 14, 6, 0.4); border-radius: 3px; overflow: hidden; }
+.pf.wide .pf-cover { left: var(--pw); top: 0; width: var(--pw); height: var(--sh); }
+.pf.tall .pf-cover { left: 0; top: var(--ph); width: var(--pw); height: var(--ph); }
+.pf:not(.opened) .pf-cover { display: block; }
+.pf.nogl .pf-cover { display: none; }
+.pf-cover canvas { display: block; width: 100%; height: 100%; }
+
+/* the folder's back, with its tabs and sheets */
+.pf-right {
+  position: relative; z-index: 1; border-radius: 3px 8px 6px 3px; /* its own stack, so the closed cover (z 6) sits over the sheets */
+  background: radial-gradient(ellipse at 30% 20%, rgba(255, 240, 210, 0.2), transparent 60%), repeating-linear-gradient(90deg, rgba(90, 60, 25, 0.05) 0 2px, transparent 2px 7px), var(--kr);
+  box-shadow: inset 10px 0 14px -10px rgba(60, 40, 15, 0.45), 0 2px 0 var(--kr-d), 0 24px 50px rgba(20, 14, 6, 0.45);
+}
+.pf-own-tab {
+  position: absolute; left: 22px; top: -22px; height: 24px; padding: 4px 18px 0; border-radius: 6px 10px 0 0;
+  background: var(--kr); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--inkb);
+}
+.pf-tabs { position: absolute; left: 14px; right: 14px; top: 14px; height: 34px; z-index: 12; }
+.pf-tab {
+  position: absolute; top: 0; left: calc(var(--i) * 25%); width: calc(25% - 6px); height: 34px; padding: 0 6px;
+  border: 0; border-radius: 7px 7px 0 0; cursor: pointer;
+  background: #e2d9c3; color: var(--inkb); font: 700 0.8rem/1 var(--font); letter-spacing: 0.04em;
+  box-shadow: inset 0 1px 0 #fff8e8, 0 -1px 0 rgba(90, 60, 25, 0.25); transform: translateY(4px);
+  transition: transform 260ms var(--ease-glide), background 200ms;
+}
+.pf-tab[aria-selected="true"] { background: var(--paper); transform: none; }
+.pf-tab::before { content: ""; position: absolute; left: 12px; right: 12px; top: 7px; height: 4px; border-radius: 2px; background: var(--inkb); opacity: 0.2; }
+.pf-tab[data-tab="shots"]::before { background: #9b3d2e; opacity: 0.5; }
+.pf-tab[data-tab="built"]::before { background: #3d6b4a; opacity: 0.5; }
+.pf-tab[data-tab="notes"]::before { background: #b8862e; opacity: 0.55; }
+.pf-sheet { position: absolute; left: 14px; right: 14px; top: 48px; bottom: 14px; transform: translate(calc(var(--i) * 1.5px), calc(var(--i) * 2px)); transition: transform 320ms var(--ease-glide); }
+.pf-sheet.on { transform: none; }
+.pf-paper {
+  position: absolute; inset: 0; padding: 26px 30px 26px; overflow-y: auto; overscroll-behavior: contain;
+  background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(31, 42, 68, 0.1) 27px 28px), #e9e2cf;
+  color: var(--inkb); border-radius: 2px 4px 3px 3px; box-shadow: 0 1px 0 #cdbf9f, 0 4px 10px rgba(40, 28, 12, 0.18);
+}
+.pf-sheet.on .pf-paper { background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(31, 42, 68, 0.1) 27px 28px), var(--paper); }
+.pf-sheet:not(.on) .pf-paper { overflow: hidden; }
+.pf-sheet:not(.on) .pf-paper > * { visibility: hidden; }
+.pf-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 18px; }
+.pf-stamp { padding: 6px 14px 4px; border: 3px double var(--inkb); border-radius: 3px; transform: rotate(-3deg); font-size: 1.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.pf-typed { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; }
+.pf .copy-slot { color: var(--inkb); margin: 0 0 12px; background: rgba(255, 255, 255, 0.35); }
+.pf .slot-text { margin: 0 0 12px; }
+.pf-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.pf-link { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; margin-top: 6px; padding: 9px 16px; border-radius: 3px; background: var(--inkb); color: var(--paper); text-decoration: none; font-weight: 700; box-shadow: 0 3px 0 #0e1424; }
+.pf-link small { white-space: nowrap; font-weight: 500; opacity: 0.75; font-size: 0.72rem; }
+.pf-link:active { transform: translateY(3px); box-shadow: none; }
+.pf-private { margin: 8px 0 0; font-size: 0.78rem; font-weight: 600; color: var(--oxblood); }
+.pf-hint { margin: 14px 0 0; font-size: 0.72rem; font-style: italic; opacity: 0.65; }
+
+/* screenshots: paper-clipped prints; tap one to enlarge it */
+.pf-shot { position: relative; margin: 14px 0 0; }
+.pf-shot > button { position: relative; display: block; width: 100%; padding: 8px 8px 6px; border: 0; background: #fffdf6; box-shadow: 0 2px 6px rgba(40, 28, 12, 0.22); cursor: zoom-in; transition: transform 220ms var(--ease-glide), box-shadow 220ms; }
+.pf-shot[data-fig="1"] > button { transform: rotate(-1.6deg); } .pf-shot[data-fig="2"] > button { transform: rotate(1.4deg); }
+.pf-shot[data-fig="3"] > button { transform: rotate(-0.8deg); } .pf-shot[data-fig="4"] > button { transform: rotate(1.8deg); }
+.pf-shot > button:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 8px 16px rgba(40, 28, 12, 0.25); }
+.pf-shot figcaption { margin-top: 6px; font-size: 0.68rem; font-style: italic; letter-spacing: 0.04em; text-align: center; }
+.pf-clip { position: absolute; top: -18px; left: 18px; width: 14px; height: 38px; z-index: 2; filter: drop-shadow(1px 2px 0 rgba(40, 28, 12, 0.3)); pointer-events: none; }
+.pf-zoom { position: absolute; right: 12px; bottom: 10px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--inkb); color: var(--paper); font-size: 0.8rem; opacity: 0.85; }
+.pf-shots { display: flex; flex-wrap: wrap; gap: 22px 22px; align-items: flex-start; padding-top: 8px; }
+.pf-shots .pf-shot.desk { flex: 0 0 calc(50% - 11px); }
+.pf-shots .pf-shot.phone { flex: 0 0 calc(25% - 17px); }
+.pf-shot.hero { margin-top: 18px; }
+
+/* placeholder drawings (never real app data) */
+.ph-wrap { position: relative; }
+.ph { display: block; width: 100%; height: auto; }
+.ph-bg { fill: #f6f0e1; stroke: rgba(42, 42, 34, 0.45); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.ph-bar, .ph-side { fill: rgba(42, 42, 34, 0.12); }
+.ph-card { fill: #fffaf0; stroke: rgba(42, 42, 34, 0.25); }
+.ph-l { fill: rgba(42, 42, 34, 0.22); }
+.ph-dot { fill: rgba(122, 46, 40, 0.35); }
+.ph-tag { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); padding: 2px 7px; white-space: nowrap; background: #fbf7ee; border: 1px dashed rgba(42, 42, 34, 0.45); font-size: 0.55rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(42, 42, 34, 0.7); }
+
+/* How it's built: the notecard; Notes: a log */
+.pf-card {
+  padding: 12px 16px 10px; transform: rotate(-1deg);
+  background: linear-gradient(#fffdf6 0 30px, transparent 30px), repeating-linear-gradient(0deg, transparent 0 21px, rgba(60, 110, 170, 0.25) 21px 22px), #fffdf6;
+  box-shadow: inset 0 30px 0 -28px #c25b4d, 0 3px 8px rgba(40, 28, 12, 0.2);
+}
+.pf-card-h { margin: 0 0 8px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.pf-stack { margin: 0; padding: 0 0 0 18px; font-size: 0.86rem; line-height: 22px; }
+.pf-entry { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.pf-date { margin-top: 8px; font: 600 0.72rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.06em; opacity: 0.45; }
+
+/* the lightbox */
+.pf-lb { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; }
+.pf-lb[hidden] { display: none; }
+.pf-lb-back { position: absolute; inset: 0; background: rgba(24, 18, 10, 0.78); }
+.pf-lb-card { position: relative; margin: 0; padding: 14px 14px 10px; background: #fffdf6; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; }
+.pf-lb-card.desk { width: min(1000px, calc(100vw - 140px)); }
+.pf-lb-card.phone { width: min(380px, calc(100vw - 140px), calc((100dvh - 180px) * 0.5)); }
+.pf-lb-card .ph-tag { font-size: 0.7rem; }
+.pf-lb-card figcaption { display: grid; gap: 8px; padding-top: 10px; color: var(--inkb); }
+.pf-lb-card .copy-slot { margin: 0; }
+.pf-lb-fig { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.pf-lb-x, .pf-lb-nav { position: absolute; z-index: 2; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer; background: var(--paper); color: var(--inkb); font-size: 1.3rem; box-shadow: 0 3px 0 var(--kr-d); }
+.pf-lb-x { top: 14px; right: 14px; font-size: 1.6rem; }
+.pf-lb-nav.prev { left: 16px; top: 50%; } .pf-lb-nav.next { right: 16px; top: 50%; }
+.pf-lb-x:active, .pf-lb-nav:active { transform: translateY(3px); box-shadow: none; }
+
+.pf-x {
+  position: fixed; z-index: 7; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px 5px; border: 2px solid #9b3d2e; border-radius: 3px; cursor: pointer; transform: rotate(3deg);
+  background: var(--paper); color: #9b3d2e; font: 700 0.72rem/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase;
+  box-shadow: 0 3px 0 rgba(155, 61, 46, 0.35);
+}
+.pf-x span { font-size: 1.1rem; line-height: 0.8; }
+.pf-x:active { transform: rotate(3deg) translateY(3px); box-shadow: none; }
+
+/* phone: the folder opens top to bottom and the page scrolls; the tabs stick under the top edge */
+.pf.tall .pf-scroll { top: 50px; display: block; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 8px 8px 28px; }
+.pf.tall .pf-spread { margin: 0 auto; }
+.pf.tall .pf-right { min-height: calc(100dvh - 90px); padding: 12px 6px 8px; border-radius: 3px 3px 6px 6px; box-shadow: inset 0 10px 14px -10px rgba(60, 40, 15, 0.45), 0 2px 0 var(--kr-d), 0 24px 50px rgba(20, 14, 6, 0.45); }
+.pf.tall .pf-own-tab { display: none; }
+.pf.tall .pf-tabs { position: sticky; top: 0; left: auto; right: auto; height: 40px; margin: 0 0 -1px; padding-top: 6px; background: var(--kr); border-radius: 4px 4px 0 0; }
+.pf.tall .pf-tab { width: calc(25% - 3px); left: calc(var(--i) * 25%); top: 6px; font-size: 0.7rem; letter-spacing: 0; padding: 0 2px; }
+.pf.tall .pf-sheet { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; }
+.pf.tall .pf-sheet[hidden] { display: none; }
+.pf.tall .pf-paper { position: relative; inset: auto; min-height: calc(100dvh - 150px); padding: 20px 16px 22px; overflow: visible; }
+.pf.tall .pf-cols { grid-template-columns: 1fr; }
+.pf.tall .pf-stamp { font-size: 1.45rem; }
+.pf.tall .pf-shots .pf-shot.desk { flex: 0 0 100%; }
+.pf.tall .pf-shots .pf-shot.phone { flex: 0 0 calc(50% - 11px); }
+.pf.tall .pf-shot.hero { max-width: 100%; }
+.pf.tall .pf-x { top: 10px; right: 10px; transform: rotate(2deg); }
+.pf.tall.opened .pf-gl { clip-path: inset(50px 0 0 0); } /* scrolled under the top band with the sheets */
+@media (max-width: 759px) {
+  .pf-lb-card.desk { width: calc(100vw - 20px); }
+  .pf-lb-card.phone { width: min(calc(100vw - 40px), calc((100dvh - 200px) * 0.5)); }
+  .pf-lb-nav { top: auto !important; bottom: 18px; }
+  .pf-lb-x { top: 10px; right: 10px; }
+}
+
+/* dev mode: Night moss (the pop-up itself goes wireframe in WebGL) */
+.dv .pf { --kr: var(--void-4); --kr-l: var(--void-5); --kr-d: #000; --inkb: var(--w-cream); --paper: var(--void-2); }
+.dv .pf-desk { background: rgba(var(--w-deep-rgb), 0.97); }
+.dv .pf-right { background: var(--kr); box-shadow: inset 0 0 0 1px var(--w-line); border-radius: 0; }
+.dv .pf-own-tab { background: var(--kr); box-shadow: inset 0 0 0 1px var(--w-line); border-radius: 0; color: var(--w-sage); }
+.dv .pf-tab { background: var(--void-2); color: var(--w-sage); border-radius: 0; box-shadow: inset 0 0 0 1px var(--w-line); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.66rem; font-weight: 600; }
+.dv .pf-tab::before { display: none; }
+.dv .pf-tab[aria-selected="true"] { color: var(--w-lamp); box-shadow: inset 0 0 0 1px var(--w-lamp); }
+.dv .pf-paper, .dv .pf-sheet.on .pf-paper { background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(var(--w-sage-rgb), 0.06) 27px 28px), var(--void-2); color: var(--w-cream); box-shadow: inset 0 0 0 1px var(--w-line); border-radius: 0; }
+.dv .pf-stamp { border: 1px solid var(--w-lamp); color: var(--w-lamp); transform: none; letter-spacing: 0.16em; }
+.dv .pf .copy-slot { color: var(--w-sage); background: none; }
+.dv .pf-link { background: none; color: var(--w-lamp); box-shadow: inset 0 0 0 1px var(--w-lamp); border-radius: 0; }
+.dv .pf-private { color: var(--w-lamp); font-weight: 500; }
+.dv .pf-shot > button, .dv .pf-card, .dv .pf-lb-card { background: var(--void-3); box-shadow: inset 0 0 0 1px var(--w-line); transform: none; }
+.dv .pf-card-h, .dv .pf-stack { color: var(--w-cream); }
+.dv .pf-clip { opacity: 0.35; }
+.dv .pf-zoom { background: none; color: var(--w-lamp); box-shadow: inset 0 0 0 1px var(--w-lamp); border-radius: 0; }
+.dv .ph-bg { fill: var(--void-2); stroke: var(--w-line); }
+.dv .ph-bar, .dv .ph-side { fill: rgba(var(--w-sage-rgb), 0.12); }
+.dv .ph-card { fill: none; stroke: rgba(var(--w-sage-rgb), 0.5); }
+.dv .ph-l { fill: rgba(var(--w-sage-rgb), 0.35); }
+.dv .ph-dot { fill: rgba(var(--w-lamp-rgb), 0.55); }
+.dv .ph-tag { background: var(--void-2); border-color: var(--w-line); color: var(--w-sage); }
+.dv .pf-lb-back { background: rgba(var(--w-deep-rgb), 0.88); }
+.dv .pf-lb-x, .dv .pf-lb-nav, .dv .pf-x { background: var(--void-2); color: var(--w-lamp); box-shadow: inset 0 0 0 1px var(--w-lamp); border-color: var(--w-lamp); border-radius: 0; transform: none; }
+.dv .pf-date { color: var(--w-sage); opacity: 0.7; }
+.dv .pf-cover { box-shadow: inset 0 0 0 1px var(--w-line); border-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-tab, .pf-sheet, .pf-shot > button { transition: none !important; }
+}

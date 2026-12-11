@@ -561,7 +561,10 @@ window.GALLERY = [
   "tryIt": "- Throw the switch (or press `` ` ``) to peel under. In dev mode press `~` or `/`, or tap **>_ console**, then try:\n  - `help` and `ls -a`\n  - `ambience golden`, then `ambience live`\n  - `flip`, `flip scan`, `flip peel`\n  - `pet pepper`, `cat .garter-snake`, `stats`\n- Konami (↑↑↓↓←→←→BA) works in either mode. On a phone, tap the compass rose.",
   "shortcuts": "- **Inherited and still open:**\n  - the guessed growth order and labels to check (r2-06)\n  - the hourly shadow buckets, the lack of a sky, and the 40° N sun (r2-07)\n  - Pepper's and the cats' colours, and my console one-liners (r2-08)\n  - the peel's screen-space flap (r2-10)\n  - Night moss's weakest contrast is small red text (r2-11)\n- **Interactions found while merging:**\n  - The console closes when you surface and reopens after a page it opened.\n  - Rain and snow fall over a mid-flip scan on both sides of the line: paper rain on the paper side, moss glyphs on the dev side.\n  - Eggs (Pepper, the cats) take the ambience tint but aren't relit by the sun direction.\n- **Lite tier and reduced motion:**\n  - Weather freezes in place, there is no glow, and the frame loop stops once still. Everything in the scene is static.\n  - Under reduced motion every flip style is the 320 ms crossfade.\n- **The panel still tags every project \"kraft folder\"**, so the forks can show their own formats.\n- **The `?debug` panel is tall on a phone:** it scrolls inside itself and covers part of the bottom sheet. That's debug only.\n- **Swatches in `ambience` are fixed chips**, one colour per preset, not sampled from the live look.\n- **Tested only headless** (SwiftShader, which always drops to lite).\n  - Screenshots at both sizes of: the overview, Projects, a folder, dev, the console, a held scan flip, `?debug`, lite and reduced motion.\n  - A Playwright click-through of: back and forward, reload on `#/projects/memex`, `?mode=dev`, `?debug` with Add and Reset, and `?tier=lite`.\n  - No console errors.",
   "pages": "- `#/` overview\n- `#/projects` the Projects island and its panel\n- Project folders: `#/projects/memex`, `#/projects/monoco`, `#/projects/mosswick`, `#/projects/hard-17`, `#/projects/lumiere`, `#/projects/flight-awards`, `#/projects/ai-agent`, `#/projects/time-travel`, `#/projects/unciv`\n- Other islands: `#/writing`, `#/guestbook`, `#/about`, `#/contact`, `#/friends`, `#/colophon`\n- Variants:\n  - `?mode=dev#/projects`\n  - `?mode=dev&console`\n  - `?debug#/projects`\n  - `?tier=lite`\n  - `?amb=golden`, `?amb=rain`, `?amb=night`, `?amb=fog`, `?amb=snow`",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "This is absolutely fantastic. I'm so pleased with the way the pieces are all coming together. The only thing I noticed that I want to change is the the peel flip animation feels slightly rushed. Testing in debug mode, 0.75x feels about right to me."
+  },
   "shots": {
    "desktop": "_shots/r3-01-desktop.jpg?v=1796899277",
    "phone": "_shots/r3-01-phone.jpg?v=1796899277"
@@ -578,7 +581,10 @@ window.GALLERY = [
   "tryIt": "- Land on Projects. Tap a building or its label to open its folder. Tap an empty plot for a small note about it. On a phone, tap a pin.\n- `?debug`: **Fill to 12 / 18 / 24 / 30**, **New seed** (a fresh island for the same projects; the seed shows next to it), Add, Remove last, Reset.\n- Zoom in and labels unfold out of their pins. Drag or zoom and they re-place once you stop.",
   "shortcuts": "- **Phone and desktop grow different lobes** after the first island, because growth follows the screen's long axis. Same seed, different shape per device.\n- **On a phone, most labels are pins at the landed zoom.** The island is small above the bottom sheet. Zoom in or use the list.\n- **Growing cold to 30 projects takes about 1 to 2 s** of main-thread work in headless Chrome, once per seed and tab (it's cached). It's slower again at 40 or more. New seed at 30 pauses briefly.\n- **During the rise:**\n  - Foam rings and the shoal outline show before the land has fully risen.\n  - Dev-mode tufts and dots don't animate; they just appear.\n  - Props on new land (a crane, a sapling) can poke out of the sea at the very start.\n- **Labels are stale mid-glide** for a moment (they re-place when the camera stops).\n- **Inherited from r3-01:** the debug panel covers part of the island on desktop, and the console card covers the top of the world.\n- **Tested headless** (SwiftShader, lite tier):\n  - Screenshots of every view at both sizes, plus reduced motion and `?bench`.\n  - A Playwright click-through of: the chart, a panel row and back, an empty plot tap, a built plot tap, a pin tap on a phone, Fill 18 and 30, Add (the rise and build animations run), New seed (the URL keeps it through a reload), Reset, the dev flip and back, and reload on `#/projects/unciv`.\n  - Mid-rise frames checked. No console errors.",
   "pages": "- `#/` overview\n- `#/projects` the Projects island and its panel\n- Project folders: `#/projects/memex`, `#/projects/monoco`, `#/projects/mosswick`, `#/projects/hard-17`, `#/projects/lumiere`, `#/projects/flight-awards`, `#/projects/ai-agent`, `#/projects/time-travel`, `#/projects/unciv`\n- Other islands: `#/writing`, `#/guestbook`, `#/about`, `#/contact`, `#/friends`, `#/colophon`\n- Growth:\n  - `?n=18#/projects`, `?n=30#/projects` (start the tab with that many projects)\n  - `?seed=42&n=30#/projects`, `?seed=1234#/projects`\n  - `?debug#/projects`\n- Variants:\n  - `?mode=dev#/projects`\n  - `?mode=dev&console`\n  - `?tier=lite`\n  - `?amb=night#/projects`",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "Love this prototype. You nailed exactly what I was imagining and looking for. The way that the shape of the island grows and changes unpredictably is great. It was fun hitting the New Seed debug button and seeing the variety of island shapes that could possible emerge. The way that the other islands in the archipelago reposition around the central mainland as it grows is great. The project labels folding into pins to save space and reduce on-screen clutter is excellent. I'm very happy with this design."
+  },
   "shots": {
    "desktop": "_shots/r3-03-desktop.jpg?v=1796938026",
    "phone": "_shots/r3-03-phone.jpg?v=1796938026"
@@ -595,7 +601,9 @@ window.GALLERY = [
   "tryIt": "- Open `?debug#/projects`:\n  - **Fill to** 12, 18, 24 or 30.\n  - **Add** with the name blank adds \"Project N\" and sets off a swell once fewer than 3 plots are free (after the first add at 9 projects).\n  - **Remove last**, **Reset**, and **New seed**. The seed shows in the panel, sits in the URL as `?seed=N` and survives a reload.\n- On the island:\n  - Tap a building, a sign or a pin to open that project.\n  - Tap an empty plot: a toast says what it's for.\n  - Pinch or scroll in, and pins unfold into signs as room appears.\n- Everything from r3-01 still works: the switch or `` ` `` to peel under, the console, ambience, eggs.",
   "shortcuts": "- **The land is a pure function of the seed and the project list.** \"Remove last\" and \"Reset\" shrink the island back, which real growth never would. That's a debug convenience.\n- **Pins dominate on a phone at 18+:** the island is small under the bottom sheet, so most signs fold to pins (13 signs and 17 pins on desktop at 30, but 1 sign and 29 pins on the phone). Every project is still tappable, and the panel lists them all.\n- **Fill to 30 takes about 1 s** of main-thread work to simulate the swells (50–180 ms at 9 projects). That's fine for debug, but a real site would cache the land.\n- **The swell only animates the last batch.** Fill jumps straight to the result.\n- **Placeholder data and invented decoration:** \"Project N\" names for the generic projects; the empty-plot states and kinds, toasts' wording (labels, not Ben's voice), the trig point and the furrows are mine.\n- **Seed 7 is the default** and was picked for no reason. Try a few seeds, because some coasts are better than others.\n- **`FORKING.md` is r3-01's,** inherited unchanged. The mainland map for forkers is in this file and in `js/grow.js`'s header.\n- **Tested only headless** (SwiftShader, lite tier on dev shots):\n  - Screenshots at both sizes of: overview, `#/projects`, a folder, dev, dev Projects, the console, `?debug`, lite and a reduced-motion Add.\n  - A Playwright click-through on both sizes:\n    - chart to Projects, a tap on an empty plot, a tap on a built plot, back\n    - a panel item, Escape, and a reload on `#/projects/mosswick`\n    - Fill 18 and 30, checking that signs don't overlap and no sign covers a pin\n    - a pin tap, Reset, New seed (which survives a reload), and the `` ` `` flip both ways\n  - No console errors.",
   "pages": "- `#/` overview\n- `#/projects` the mainland and its panel\n- Project folders: `#/projects/memex`, `#/projects/monoco`, `#/projects/mosswick`, `#/projects/hard-17`, `#/projects/lumiere`, `#/projects/flight-awards`, `#/projects/ai-agent`, `#/projects/time-travel`, `#/projects/unciv`\n- Other islands: `#/writing`, `#/guestbook`, `#/about`, `#/contact`, `#/friends`, `#/colophon`\n- Growth testing:\n  - `?debug#/projects`\n  - `?debug&seed=4242#/projects`\n  - `?debug&seed=31#/projects`\n- Variants:\n  - `?mode=dev#/projects`\n  - `?mode=dev&console`\n  - `?tier=lite#/projects`\n  - `?amb=noon#/projects`",
-  "verdict": null,
+  "verdict": {
+   "n": "This is good, but r3-03 Mainland Lobes is better. Good prototype; seeing this helped me understand what I was looking for and clarify the vision."
+  },
   "shots": {
    "desktop": "_shots/r3-04-desktop.jpg?v=1796937391",
    "phone": "_shots/r3-04-phone.jpg?v=1796937391"
@@ -612,7 +620,10 @@ window.GALLERY = [
   "tryIt": "- On the Projects island, tap one of the three projects.\n- Switch tabs by clicking them, or with ← → on a focused tab. The URL keeps the tab, so a reload lands on it.\n- Tap a screenshot to enlarge it. Then use ← →, a swipe, or the arrows to move between them. Close it with ×, Escape, Back or a tap on the dark area: each closes only the screenshot.\n- On desktop, hover the model and it tilts slightly toward the pointer.\n- Leave the page with ×, Escape, Back, or (on desktop) a click on the bare desk.\n- In dev mode the model is Night moss wireframe in a gridded viewport. Its tag reads `~/projects/<slug>/model` with real face and edge counts.",
   "shortcuts": "- **Invented labels to check:**\n  - Model names: \"the flag house\", \"the library\", \"the mushroom house\"\n  - Part names: Flag, Task board, Projects, Inbox, Today, Reading room, Books, Catalogue, Games, TV, Films, Heatmap, Cottage, Fairy ring, Sorting table, Forage patch\n  - Field labels: \"At a glance\" (Status, Started, Lives at), \"Changelog\", \"file no. NN\" (the project's position in the list)\n- **The models are my reading of each repo's structure,** and none of their details are real data. The heatmap's shades are random.\n- **Screenshots are placeholder frames:** two phone frames and two desktop frames per project, each a neutral skeleton.\n- **Snow:** it's winter in the live ambience, so the meadow tops carry patchy snow, on the island and on the models alike.\n- **The page wash** tints the model in paper mode, in place of the world's colour grade, so the model isn't graded twice.\n- **The desktop cover** swings open and then fades out, because the diorama sits where it would land.\n- **The world under the page** is the landmark zoomed in, so behind the scrim it reads as flat ground.\n- **Tested headless only** (SwiftShader):\n  - A Playwright click-through on desktop and phone of: open, tabs and their URLs, enlarging a screenshot (with Escape and Back), Escape, Back and Forward, ×, a reload on a tab URL, a deep-link ×, Parts, the phone's fly-off at several scroll depths, and a \"page coming\" card.\n  - Dev mode, reduced motion and the lightbox.\n  - No console errors.",
   "pages": "- Project pages:\n  - `#/projects/monoco`, `#/projects/memex`, `#/projects/mosswick`\n  - Tab URLs: `#/projects/memex/screenshots`, `#/projects/monoco/built`, `#/projects/mosswick/notes`\n- \"Page coming\" cards: `#/projects/hard-17`, `#/projects/lumiere`, `#/projects/flight-awards`, `#/projects/ai-agent`, `#/projects/time-travel`, `#/projects/unciv`\n- World:\n  - `#/` overview\n  - `#/projects`\n  - `#/writing`, `#/guestbook`, `#/about`, `#/contact`, `#/friends`, `#/colophon`\n- Variants:\n  - `?mode=dev#/projects/memex`\n  - `?debug#/projects`\n  - `?tier=lite#/projects/mosswick`",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": "You did a terrific job implementing this, following my half-baked description. But the pop-up folders in r3-06 are vastly better."
+  },
   "shots": {
    "desktop": "_shots/r3-05-desktop.jpg?v=1796934657",
    "phone": "_shots/r3-05-phone.jpg?v=1796934657"
@@ -629,7 +640,10 @@ window.GALLERY = [
   "tryIt": "- Open Monoco, Memex or Mosswick from the Projects island (or a link below). Switch tabs: the URL follows.\n- In Screenshots, tap a paper-clipped figure to enlarge it. ← → step through the figures, and Escape, ×, a tap on the backdrop or Back closes it.\n- On a phone, scroll the sheet up: the pop-up folds flat. Scroll back and it stands again.\n- Throw the paper/dev switch with the folder open: the model becomes a Night moss wireframe, still hinged.",
   "shortcuts": "- **The models are my stand-ins**, invented from each project's name and nature (a flag house and task board, a library, a mushroom house), not from anything Ben specified.\n- **No pull-tabs or straps:** the cover angle (or, on a phone, the scroll) drives the pop-up directly. Box side walls are left open. In this view they're edge-on, so nothing shows, but a real pop-up would have them.\n- **Cards fold through the desk while the cover closes.** A clip plane at the page surface hides anything below it, the way real paper would be squashed flat.\n- **Labels I invented:** \"POP-UP MODEL\", \"PROJECTS · FILE\", \"Fig. N\", the `____-__-__` date stamps, the \"OPEN\" stamp, and the dev captions (`// monoco/popup.mesh · 8 cards · hinged`). They're labels, not copy, but check them.\n- **On a phone, Monoco's flag stands in front of the printed caption.** It's physically right, but it hides part of the caption.\n- **The closed cover on a phone covers only the top of the sheet,** briefly, while it flies in.\n- **Tested only headless** (SwiftShader, which always drops to lite), so I couldn't watch the real-time motion. Mid-swing and mid-rise were checked by holding the timeline (`window.__popHold(t)`, `__popRelease()`).\n  - Screenshots, all at both sizes: the three pages in paper and dev, mid-swing, mid-rise, mid-scroll on a phone, the closed HTML and WebGL covers (identical), the lightbox in paper and dev, lite, and reduced motion.\n  - A Playwright click-through at both sizes:\n    - tabs, a figure, ← →, Escape, and Back to the island, then forward\n    - × and Escape closing the page\n    - reload on `memex/notes` and on `mosswick/screenshots/4`\n    - the lightbox × with no history behind it\n    - the hero figure followed by Back\n    - the paper/dev flip with the folder open\n    - a placeholder project, and a bad tab (redirects to `#/`)\n  - No console errors.",
   "pages": "- Pop-up folders: `#/projects/monoco`, `#/projects/memex`, `#/projects/mosswick`\n- Tabs: `#/projects/monoco/screenshots`, `#/projects/monoco/built`, `#/projects/memex/notes`, `#/projects/mosswick/built`\n- Enlarged screenshot: `#/projects/mosswick/screenshots/2`\n- \"Page coming\" cards: `#/projects/hard-17`, `#/projects/lumiere`, `#/projects/flight-awards`, `#/projects/ai-agent`, `#/projects/time-travel`, `#/projects/unciv`\n- The world: `#/`, `#/projects`, `#/writing`, `#/guestbook`, `#/about`, `#/contact`, `#/friends`, `#/colophon`\n- Variants:\n  - `?mode=dev#/projects/monoco`\n  - `?mode=dev#/projects/memex/screenshots/1`\n  - `?debug#/projects`\n  - `?tier=lite#/projects/mosswick`",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "This is extraordinarily good. I didn't realize before, but this is exactly what I wanted. This is so perfect and so cute I can't stop looking at it and opening and closing the projects and watching the pop-ups appear and fold back down. It looks and works excellently on both desktop and mobile. I love that the pop-up components fold back down on mobile as you scroll down into the folder; this feels incredibly physical and responsive. The way everything unfolds naturally from the Kraft folder is a beautiful, fluid transition. The pop-up artwork itself is adorable and I'm thrilled by the idea of collaborating with Claude to design and build pop-up displays for each of my projects."
+  },
   "shots": {
    "desktop": "_shots/r3-06-desktop.jpg?v=1796934695",
    "phone": "_shots/r3-06-phone.jpg?v=1796934695"
@@ -646,7 +660,9 @@ window.GALLERY = [
   "tryIt": "- Tap Monoco on the Projects island (or in the panel), then try each tab. Tap a paper-clipped screenshot to enlarge it, use ← → or swipe, and press Escape.\n- On a phone, drag the sheet by its grip, or tap the peeked sheet to raise it. Dragging it well below the peek closes the page.\n- Throw the switch while a page is open: the diorama and the folder both go under.",
   "shortcuts": "- **The diorama props are my invention:** the board, inbox tray, calendar and mailbox (Monoco), the bookcases, ladder, card catalogue and reading table (Memex), and the garden bed, fence, watering can and signpost (Mosswick). Swap freely.\n- **Every screenshot is a neutral placeholder frame**, never a capture of the real apps.\n- **The \"At a glance\" labels** (Started, Status, For) and the tab names are my guesses at structure, not copy.\n- **Lite tier and reduced motion:**\n  - Lite adds nothing per frame at rest: the loop still sleeps once the unfold and the glide finish.\n  - Under reduced motion the camera jumps, the diorama fades in already standing, and the folder fades rather than slides.\n- **On desktop the folder's cover swings open and then fades away** instead of staying hinged beside the folder: there's no room for it.\n- **On a phone at full height the masthead slip hides,** so it doesn't poke out beside the folder tab. It returns at peek.\n- **Tested only headless** (SwiftShader):\n  - Screenshots of all three pages at both sizes, paper and dev, the phone sheet at peek and at full height, the lightbox, unfold frames held at 25%, 45% and 70%, reduced motion and `?debug`.\n  - Playwright click-throughs on both sizes: tabs, the lightbox (open, arrows, Escape), the sheet (tap, grip, drag), Monoco to Memex and back, a reload on `#/projects/mosswick/shots/3`, Escape twice, the dev flip, and the \"page coming\" fallback. No console errors.\n  - Dev mode at the full tier runs at 1–3 s a frame in SwiftShader (r3-01 does too), so the dev screenshots used `?tier=lite`. On a real GPU it should be fine, but that's untested.\n- **Test hook:** `window.__dioHold(p)` pins every open diorama at unfold progress `p` (pass `null` to let it run on).",
   "pages": "- Project pages (diorama + folder):\n  - `#/projects/monoco` (flag house, task board, inbox tray)\n  - `#/projects/memex` (a library around its book stack)\n  - `#/projects/mosswick` (the mushroom house and its garden)\n- Folder tabs: `#/projects/memex/shots`, `#/projects/mosswick/built`, `#/projects/memex/notes`\n- An enlarged screenshot: `#/projects/monoco/shots/2`, `#/projects/mosswick/shots/3`\n- \"Page coming\" cards: `#/projects/hard-17`, `#/projects/lumiere`, `#/projects/flight-awards`, `#/projects/ai-agent`, `#/projects/time-travel`, `#/projects/unciv`\n- `#/` overview, `#/projects` the Projects island\n- Other islands: `#/writing`, `#/guestbook`, `#/about`, `#/contact`, `#/friends`, `#/colophon`\n- Variants:\n  - `?mode=dev#/projects/monoco`\n  - `?tier=lite#/projects/memex`\n  - `?debug#/projects`",
-  "verdict": null,
+  "verdict": {
+   "n": "These dioramas are very nice, but it comes down to a decision between this direction and the pop-up folders from r3-06, and I have to say that the pop-up folders spark greater joy and delight. So although I do love these detailed 3d dioramas, I think the r3-06 pop-up displays will be the chosen design."
+  },
   "shots": {
    "desktop": "_shots/r3-07-desktop.jpg?v=1796934739",
    "phone": "_shots/r3-07-phone.jpg?v=1796934739"
@@ -663,7 +679,10 @@ window.GALLERY = [
   "tryIt": "Tap the pill, a pinned slip (it opens the Wire), any headline, the \"Also on the Wire\" ear, or a year in the footer strip (2025 has no issue). On the Wire, the three newest print on a first visit. \"Receive all\" finishes them, and the slips on the front page then lose their \"New\" tags. Add `?debug` for the masthead toggle and a Wire replay. Your choice is kept for the tab (sessionStorage `r3-02:mast`). `?mast=r2-01` or `?mast=r2-05` sets it from a link. Back and reload work on every route. \"← benratkey.com\" and RSS show a toast.",
   "shortcuts": "- Placeholders: word counts #03 1,240 · #02 1,080 · #01 960 · books I read in 2023 2,310 · advice to my past self 870 · Philadelphia and Vibecamp 2,050 · open letter 1,150 · deepfates 3,420 · BEAST 2,980. These drive the layout. The 10 telegram dates and times (Aug 21 to Dec 6, 2026) and their charges (12–192 words) are invented. Photos are halftone placeholders.\n- Every standfirst, excerpt, pull quote, post body and telegram is a copy slot.\n- \"New\" on a first visit means the newest three (localStorage `r3-02:wire-seen`). A back issue is the front page as it stood after that year's last post.\n- r2-05's other display faces (Krona One, Dela Gothic One), its back-issue stack, its form-label tags and its automatic Wire bulletins were left out, as briefed.\n- Reduced motion: the tape prints instantly, and there are no fades or slip hover moves.",
   "pages": "- Front page: `index.html#/`\n- Front page, r2-05 masthead face: `index.html?mast=r2-05#/`\n- The Wire: `index.html#/wire`\n- The Morgue: `index.html#/morgue`\n- Post page: `index.html#/post/advice-to-my-past-self` (every post title opens the same template)\n- Back issue: `index.html#/issue/2023` (also `#/issue/2021`, `#/issue/2022`, `#/issue/2024`)\n- Debug (masthead face toggle): `index.html?debug#/`",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "Great work Claude. You nailed it. I feel this prototype combines all the right pieces in a way that I really like. Keeping the whole paper in one type family with Space Grotesk is the right call. Let's keep the pinned slips where they are for now. Re: the oxblood bar under post titles indicating length: I like the use of the oxblood color there (and throughout the design), but I worry it's not immediately intuitive that the length of the oxblood bar is meant to indicate the length of the post. I'm not opposed to keeping it, but also open to considering suggestions and ideas for alternative ways to keep decorative oxblood elements throughout the page for a splash of color. Up for discussion."
+  },
   "shots": {
    "desktop": "_shots/r3-02-desktop.jpg?v=1796899307",
    "phone": "_shots/r3-02-phone.jpg?v=1796899307"
@@ -1051,6 +1070,69 @@ window.GALLERY = [
   "shots": {
    "desktop": "_shots/r2-bench-webgl-desktop.jpg?v=1796803742",
    "phone": "_shots/r2-bench-webgl-phone.jpg?v=1796803742"
+  }
+ },
+ {
+  "id": "memex/00-r3-06-library",
+  "folder": "popups/memex/00-r3-06-library",
+  "href": "popups/workbench/?c=memex/00-r3-06-library",
+  "title": "Library (r3-06's stand-in)",
+  "group": "POP:memex",
+  "project": "memex",
+  "projectName": "Memex",
+  "built": true,
+  "starter": true,
+  "concept": "The pop-up from round 3's r3-06, moved unchanged into the model format (`site/world/popup/parts.js`). Claude invented it from the project's name and its landmark on the island, not from anything Ben specified. It's here as the starting point and the workbench's test piece: not one of this project's concepts, and not rated.",
+  "judge": "Nothing to judge: Ben's ★ on r3-06 was for the pop-up folder, not this model.",
+  "tryIt": "The Open slider (0 is the closed folder, 1 the open one), Play, Dev mode, and scroll the phone frame to fold it flat.",
+  "shortcuts": "As in `sketches/r3-06-page-popup/notes.md`: no pull-tabs or straps, open box sides, cards clipped at the desk while the cover closes.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-memex--00-r3-06-library-desktop.jpg?v=1796996346",
+   "phone": "_shots/pop-memex--00-r3-06-library-phone.jpg?v=1796996346"
+  }
+ },
+ {
+  "id": "monoco/00-r3-06-flag-house",
+  "folder": "popups/monoco/00-r3-06-flag-house",
+  "href": "popups/workbench/?c=monoco/00-r3-06-flag-house",
+  "title": "Flag house (r3-06's stand-in)",
+  "group": "POP:monoco",
+  "project": "monoco",
+  "projectName": "Monoco",
+  "built": true,
+  "starter": true,
+  "concept": "The pop-up from round 3's r3-06, moved unchanged into the model format (`site/world/popup/parts.js`). Claude invented it from the project's name and its landmark on the island, not from anything Ben specified. It's here as the starting point and the workbench's test piece: not one of this project's concepts, and not rated.",
+  "judge": "Nothing to judge: Ben's ★ on r3-06 was for the pop-up folder, not this model.",
+  "tryIt": "The Open slider (0 is the closed folder, 1 the open one), Play, Dev mode, and scroll the phone frame to fold it flat.",
+  "shortcuts": "As in `sketches/r3-06-page-popup/notes.md`: no pull-tabs or straps, open box sides, cards clipped at the desk while the cover closes.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-monoco--00-r3-06-flag-house-desktop.jpg?v=1796996350",
+   "phone": "_shots/pop-monoco--00-r3-06-flag-house-phone.jpg?v=1796996350"
+  }
+ },
+ {
+  "id": "mosswick/00-r3-06-mushroom-house",
+  "folder": "popups/mosswick/00-r3-06-mushroom-house",
+  "href": "popups/workbench/?c=mosswick/00-r3-06-mushroom-house",
+  "title": "Mushroom house (r3-06's stand-in)",
+  "group": "POP:mosswick",
+  "project": "mosswick",
+  "projectName": "Mosswick",
+  "built": true,
+  "starter": true,
+  "concept": "The pop-up from round 3's r3-06, moved unchanged into the model format (`site/world/popup/parts.js`). Claude invented it from the project's name and its landmark on the island, not from anything Ben specified. It's here as the starting point and the workbench's test piece: not one of this project's concepts, and not rated.",
+  "judge": "Nothing to judge: Ben's ★ on r3-06 was for the pop-up folder, not this model.",
+  "tryIt": "The Open slider (0 is the closed folder, 1 the open one), Play, Dev mode, and scroll the phone frame to fold it flat.",
+  "shortcuts": "As in `sketches/r3-06-page-popup/notes.md`: no pull-tabs or straps, open box sides, cards clipped at the desk while the cover closes.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-mosswick--00-r3-06-mushroom-house-desktop.jpg?v=1796996354",
+   "phone": "_shots/pop-mosswick--00-r3-06-mushroom-house-phone.jpg?v=1796996354"
   }
  }
 ];

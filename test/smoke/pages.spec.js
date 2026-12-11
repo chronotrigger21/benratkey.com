@@ -91,3 +91,27 @@ test('an unknown path gets the 404 page with status 404', async ({ page }) => {
   await expect(page.getByRole('link', { name: /back to benratkey\.com/i })).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+// The pop-up folder (step 3): ?popups=stand-ins gives Monoco, Memex and Mosswick r3-06's stand-in
+// models (not in production builds, where the hook is off).
+test('a project with a pop-up opens the pop-up folder: tabs, a screenshot, back', async ({ page }) => {
+  test.skip(build.env === 'production', 'the ?popups hook is off in production');
+  const problems = watch(page);
+  await page.goto('/projects/memex/?popups=stand-ins');
+  await page.waitForFunction(() => window.__popup && document.querySelector('.pf.opened'), null, { timeout: 30000 });
+  expect(await page.evaluate(() => window.__popup.state().pieces)).toBeGreaterThan(0);
+  await page.locator('.pf-tab[data-tab="shots"]').click();
+  await expect(page).toHaveURL(/\/projects\/memex\/screenshots\/\?popups=stand-ins$/);
+  await page.locator('.pf-sheet.on .pf-shot[data-fig="2"] button').click();
+  await expect(page.locator('.pf-lb')).toBeVisible();
+  await page.goBack(); // closes the screenshot, not the folder
+  await expect(page.locator('.pf-lb')).toBeHidden();
+  await expect(page).toHaveURL(/\/projects\/memex\/screenshots\//);
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/projects\/\?popups=stand-ins$/);
+  await expect(page.locator('.pf')).toBeHidden({ timeout: 20000 }); // the fold-down is slow under SwiftShader
+  // a project without a model still opens the plain kraft folder
+  await page.locator('#panel .items .item', { hasText: 'Hard 17' }).first().click();
+  await expect(page.locator('.mx')).toBeVisible();
+  expect(problems).toEqual([]);
+});
