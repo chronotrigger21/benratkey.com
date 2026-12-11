@@ -98,10 +98,9 @@ Every path is a prerendered HTML file. World paths boot the WebGL app, which gli
 - **`main`** keeps the 2023 site until launch. At launch, `reboot` merges into `main`, which needs Ben's OK. After that, pushes to `main` deploy production.
 - **The production nginx site** is set up and tested ahead of launch, on the VPS's address, before DNS points at it.
 - **Before the DNS switch:**
-  - the Ghost JSON export;
-  - every post image downloaded;
-  - full-page screenshots of the Ghost site for the archive;
-  - check the Ghost member list (Ben expects only his own addresses and maybe his brother).
+  - the Ghost JSON export (needs Ben's Ghost admin login);
+  - check the Ghost member list (Ben expects only his own addresses and maybe his brother);
+  - **done 2026-12-11:** every post image, each page's HTML, the RSS feed and full-page screenshots, saved in `archive/2026-ghost/` (see its README).
 - **The DNS switch:**
   - lower the TTLs a day ahead;
   - point `benratkey.com` and `www` at the VPS;
@@ -308,7 +307,7 @@ Saved to revisit. Also filed in Monoco, Dev Projects › benratkey.com: #5379 (t
 
 - **The remaining pop-ups,** one at a time through the design loop: after Memex, Monoco, Mosswick and Hard 17 come Lumiere, Time Travel, Unciv controller support, Bit by Bit, Lyra's World and Home server, in Ben's order. Each could arrive with a telegram on the Wire.
 - **Friends**, if it didn't make launch.
-- **Cancel Ghost(Pro)** 2–4 weeks after the DNS switch, and only after the export, images and screenshots are saved (Admin › Finances #5322).
+- **Cancel Ghost(Pro)** 2–4 weeks after the DNS switch, and only after the JSON export is saved; the images and screenshots are already in `archive/2026-ghost/` (Admin › Finances #5322).
 - **Following from Mastodon or Bluesky** through Bridgy Fed (the microformats are already in place).
 - **The Memex bookshelf:**
   - fed automatically from Memex at each build, showing only items Ben tags for the site;
