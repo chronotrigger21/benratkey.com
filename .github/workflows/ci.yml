@@ -1,0 +1,117 @@
+name: Test and deploy
+
+# Every push and PR: unit tests, a staging build, and the Playwright smoke test
+# of that build. A push to `reboot` then deploys to https://next.benratkey.com
+# (staging). Production deploys from `main` arrive at launch (build plan, step 7).
+
+on:
+  push:
+    branches: [reboot, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/reboot' && 'deploy-staging' || github.run_id }}
+      cancel-in-progress: false
+    env:
+      SITE_ENV: staging
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Install Chromium for the smoke test
+        run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:smoke
+
+      - name: Deploy to staging
+        id: deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/reboot'
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "::warning::No STAGING_SSH_KEY secret yet (see deploy/DEPLOY.md), so nothing was deployed."
+            exit 0
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The key's forced command on the server unpacks this and switches releases.
+          tar -C dist -czf - . | ssh -i ~/.ssh/deploy -o BatchMode=yes "ubuntu@$HOST"
+          echo "deployed=yes" >> "$GITHUB_OUTPUT"
+
+      - name: Check staging serves this commit
+        if: steps.deploy.outputs.deployed == 'yes'
+        run: |
+          # build.json is the one path outside staging's password.
+          for i in 1 2 3 4 5; do
+            live=$(curl -fsS https://next.benratkey.com/build.json | jq -r .sha) || live=
+            [ "$live" = "$GITHUB_SHA" ] && { echo "staging is on $GITHUB_SHA"; exit 0; }
+            sleep 3
+          done
+          echo "::error::staging serves '${live}', expected $GITHUB_SHA"
+          exit 1
+
+  # Auto-merge Dependabot PRs that only touch dev tooling (policy agreed 2026-12-08):
+  # patch/minor npm bumps where every updated package is dev-only in the lockfile
+  # ("dev": true), after the tests above pass. Everything else (runtime deps, majors,
+  # GitHub Actions) waits for a human. A merge made with GITHUB_TOKEN does not
+  # trigger the push workflow, so it doesn't deploy; the change ships with the next push.
+  dependabot-automerge:
+    needs: build
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - name: Merge if dev-only patch/minor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          DEPS_JSON: ${{ steps.meta.outputs.updated-dependencies-json }}
+        run: |
+          set -euo pipefail
+          case "$UPDATE_TYPE" in
+            version-update:semver-patch|version-update:semver-minor) ;;
+            *) echo "Update type '$UPDATE_TYPE': leaving for review."; exit 0 ;;
+          esac
+          case "$ECOSYSTEM" in
+            npm|npm_and_yarn) ;;
+            *) echo "Ecosystem '$ECOSYSTEM': leaving for review."; exit 0 ;;
+          esac
+          ok=yes
+          while IFS=$'\t' read -r dir name; do
+            lock="./${dir#/}/package-lock.json"
+            verdict=$(jq -r --arg n "$name" '
+              [.packages | to_entries[]
+                | select(.key == "node_modules/" + $n or (.key | endswith("/node_modules/" + $n)))]
+              | if length == 0 then "missing"
+                elif all(.value.dev == true) then "dev"
+                else "runtime" end' "$lock")
+            echo "$name in $lock: $verdict"
+            [ "$verdict" = dev ] || ok=no
+          done < <(jq -r '.[] | "\(.directory)\t\(.dependencyName)"' <<<"$DEPS_JSON")
+          if [ "$ok" = yes ]; then
+            gh pr merge --squash --delete-branch "$PR_URL"
+          else
+            echo "Touches runtime (or unknown) packages: leaving for review."
+          fi

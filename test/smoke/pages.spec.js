@@ -1,0 +1,53 @@
+// Every prerendered path loads on phone and desktop with no console errors,
+// no failed requests and no sideways scrolling. The path list comes from the
+// build itself (dist/build.json), so new routes are covered automatically.
+
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, test } from '@playwright/test';
+
+const build = JSON.parse(readFileSync(join(import.meta.dirname, '../../dist/build.json'), 'utf8'));
+
+// `documentStatus404`: Chrome logs the 404 page's own status as a console
+// error; ignore that one line (and only it) when a 404 is the point.
+function watch(page, { documentStatus404 = false } = {}) {
+  const problems = [];
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    if (documentStatus404 && m.location().url === page.url() && /status of 404/.test(m.text())) return;
+    problems.push(`console: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+  page.on('requestfailed', (r) => problems.push(`request failed: ${r.url()} ${r.failure()?.errorText}`));
+  page.on('response', (r) => {
+    // The 404 page's own document is meant to be a 404; nothing else is.
+    if (r.status() >= 400 && r.request().resourceType() !== 'document') problems.push(`${r.status()}: ${r.url()}`);
+  });
+  return problems;
+}
+
+for (const path of build.paths) {
+  test(`${path} loads cleanly`, async ({ page }) => {
+    const problems = watch(page);
+    const res = await page.goto(path, { waitUntil: 'networkidle' });
+    expect(res.status()).toBe(200);
+    await expect(page).toHaveTitle(/\S/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    const robots = page.locator('meta[name="robots"]');
+    if (build.env === 'production') await expect(robots).toHaveCount(0);
+    else await expect(robots).toHaveAttribute('content', /noindex/);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, 'page scrolls sideways').toBeLessThanOrEqual(0);
+    expect(problems).toEqual([]);
+  });
+}
+
+test('an unknown path gets the 404 page with status 404', async ({ page }) => {
+  const problems = watch(page, { documentStatus404: true });
+  const res = await page.goto('/no-such-page/', { waitUntil: 'networkidle' });
+  expect(res.status()).toBe(404);
+  await expect(page.getByRole('link', { name: /back to benratkey\.com/i })).toBeVisible();
+  expect(problems).toEqual([]);
+});

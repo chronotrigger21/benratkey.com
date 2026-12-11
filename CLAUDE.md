@@ -15,9 +15,17 @@ Read these before doing anything:
 
 ## Where we are
 
-Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done, tagged `sketch-round-1`) → **round 2: a performance spike plus 15 fuller prototypes (all built, including four mainland shapes r2-12 to r2-15 added 2026-12-09; renderer chosen: WebGL; rated 2026-12-10, see `docs/sketch-round-2-results.md`)** → **round 3: combine the winners (approved 2026-12-10, see `docs/sketch-round-3.md`; all 7 built; rated 2026-12-11, see `docs/sketch-round-3-results.md`: winners r3-01 world, r3-03 lobes mainland, r3-06 pop-up folder pages, r3-02 Gazette)** → **build for real: planned 2026-12-11, see `docs/build-plan.md`. Next: step 1, the scaffold (Vite, the prerender script, CI, and staging at `next.benratkey.com`).**
+Phases: brainstorm (done) → taste sampler (done) → sketch round 1 (done, tagged `sketch-round-1`) → **round 2: a performance spike plus 15 fuller prototypes (all built, including four mainland shapes r2-12 to r2-15 added 2026-12-09; renderer chosen: WebGL; rated 2026-12-10, see `docs/sketch-round-2-results.md`)** → **round 3: combine the winners (approved 2026-12-10, see `docs/sketch-round-3.md`; all 7 built; rated 2026-12-11, see `docs/sketch-round-3-results.md`: winners r3-01 world, r3-03 lobes mainland, r3-06 pop-up folder pages, r3-02 Gazette)** → **build for real: planned 2026-12-11, see `docs/build-plan.md`. Step 1, the scaffold: code, tests and CI done 2026-12-11; the staging setup on the VPS (`deploy/DEPLOY.md`, "First-time setup") goes step by step with Ben. Next: step 2, the world.**
 
 Infrastructure: work is on the branch `reboot`, pushed to the public GitHub repo `chronotrigger21/benratkey.com` (Ben approved this on 2026-12-09; round 1 is tagged `sketch-round-1`). Pushes to `reboot` are fine; `main` and any deploy still need Ben's OK. Once step 1 has set up staging, pushes to `reboot` deploy to `next.benratkey.com` (password-protected), which Ben approved in the build plan. Setting it up (the DNS record, nginx, certbot, the deploy key) and anything touching production still needs his OK. The gallery (`sketches/index.html`) is served tailnet-only at http://masamune:8472/ by the user unit `benratkey-sketches` (`tools/benratkey-sketches.service`). `tools/build-gallery.mjs` screenshots sketches into the gallery; `sketches/_shared/BUILDER.md` holds the conventions every builder subagent follows.
+
+## Working on the site
+
+- `npm run dev`: Vite on http://masamune:5173 (tailnet). A plugin renders the same pages as the build, on request.
+- `npm run build`: `vite build` bundles `site/entries/*.js`, then `tools/prerender.mjs` writes one HTML file per route (`tools/prerender/routes.mjs`) into `dist/`, plus `robots.txt` and `build.json`. `SITE_ENV` is `staging` (default) or `production` (refuses empty required slots).
+- Templates are plain JS in `site/pages/` using the escaping `html` tag from `tools/prerender/html.mjs`. Copy lives in `content/*.yaml`; a field whose comment starts `required ·` or `optional ·` is a copy slot, and the rest of the comment is its prompt. Render it with `slot(ctx, 'file.key')`. `npm run slots` lists them.
+- `npm test`: Vitest (`test/unit/`). Smoke test of the built site: `tools/smoke-masamune.sh` here (uses the persistent headless Chromium), `npm run test:smoke` in CI. `npm run preview` serves `dist/` the way nginx does (no SPA fallback).
+- Deploys and the VPS: `deploy/DEPLOY.md`.
 
 Ben isn't in a hurry and has plenty of usage, so wide exploration is deliberate. In the build phase, the design loops (the pop-ups, and the section round) still explore widely: three concepts per pop-up, two or three per section, every one kept.
 

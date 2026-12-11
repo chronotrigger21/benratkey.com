@@ -1,0 +1,11 @@
+# Site-wide settings and copy.
+#
+# Copy slots: a field whose comment starts with "required ·" or "optional ·" is
+# a copy slot, and the rest of the comment is its prompt. Ben writes every word.
+# Empty slots show as dashed boxes on staging; an empty required slot stops a
+# production deploy. `npm run slots` lists them.
+
+title: Ben Ratkey
+url: https://benratkey.com
+
+description: ""   # required · One sentence for link previews and search results: what this site is

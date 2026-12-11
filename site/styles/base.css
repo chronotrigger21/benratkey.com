@@ -1,0 +1,54 @@
+/* Base styles shared by every page. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--parchment);
+  -webkit-text-size-adjust: 100%;
+}
+
+body { margin: 0; min-height: 100dvh; }
+
+a { color: var(--oxblood); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 3px; border-radius: 2px; }
+
+/* The holding page (step 1) and the stand-in 404. */
+.holding {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+.holding__card {
+  width: min(32rem, 100%);
+  padding: 2rem 1.75rem 2.25rem;
+  background: var(--kraft-light);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--kraft-dark), 0 10px 24px -12px var(--card-shadow);
+}
+.holding__kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.holding__name {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.holding__line { margin: 0; font-size: 1.1rem; line-height: 1.45; }
+.build-stamp {
+  margin: 0;
+  text-align: center;
+  font: 0.75rem ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: var(--olive);
+}
