@@ -32,3 +32,12 @@ The lighthouse, refined. Both concepts take every clean-up (the moon, the arch s
 
 1. **Warm accents** (`04-the-lighthouse-2`): the black sky and land stay; a blue-green sea with cream foam, an oxblood roof, a green door, flower boxes, an olive lawn, moss, an oxblood hull.
 2. **Night blue** (`05-the-lighthouse-3`): a night-blue sky, olive land, a whitewashed cottage with a charcoal roof and an oxblood door, grey smoke.
+
+## Ben's verdict on round 2 (2026-12-12, verbatim)
+
+> monoco/04-the-lighthouse-2 The lighthouse, warm accents: ✗
+> monoco/05-the-lighthouse-3 The lighthouse, night blue: ★ - Let's take this variant to the finish line, with a few last refinements. Use the deep night blue color for the water as well as the sky. Check the position of the waves to ensure they are spaced appropriately and not cramped or overlapping. Slightly adjust the position of the windows on the lighthouse tower so they line up better with the lighthouse stripes. Check the position of stars to ensure all star types are distributed evenly and not clustered too closely.
+
+## Round 3 (2026-12-12)
+
+One concept, `06-the-lighthouse-5`: 05 with the night-blue sea, waves on an even staggered layout, the tower's windows inside its black bands, and the stars placed by best candidate per kind, kept off the parts of the sky the tower and the beam cover.

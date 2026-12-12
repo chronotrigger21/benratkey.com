@@ -1338,10 +1338,13 @@ window.GALLERY = [
   "tryIt": "Open 04 and 05 side by side in the workbench, and check the phone frame.",
   "shortcuts": "Every colour lives in a short list at the top of the model, so mixing 04 and 05 (say, 04's black sky with 05's whitewashed cottage) is a quick change. The sea and the night sky are two new stocks, `harbor` and `night`.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": ""
+  },
   "shots": {
-   "desktop": "_shots/pop-monoco--04-the-lighthouse-2-desktop.jpg?v=1797045546",
-   "phone": "_shots/pop-monoco--04-the-lighthouse-2-phone.jpg?v=1797045546"
+   "desktop": "_shots/pop-monoco--04-the-lighthouse-2-desktop.jpg?v=1797046249",
+   "phone": "_shots/pop-monoco--04-the-lighthouse-2-phone.jpg?v=1797046249"
   }
  },
  {
@@ -1359,10 +1362,34 @@ window.GALLERY = [
   "tryIt": "Open 04 and 05 side by side in the workbench, and check the phone frame.",
   "shortcuts": "As 04: every colour is in the list at the top of the model, so any mix of the two is quick.",
   "pages": "",
+  "verdict": {
+   "r": "star",
+   "n": "Let's take this variant to the finish line, with a few last refinements. Use the deep night blue color for the water as well as the sky. Check the position of the waves to ensure they are spaced appropriately and not cramped or overlapping. Slightly adjust the position of the windows on the lighthouse tower so they line up better with the lighthouse stripes. Check the position of stars to ensure all star types are distributed evenly and not clustered too closely."
+  },
+  "shots": {
+   "desktop": "_shots/pop-monoco--05-the-lighthouse-3-desktop.jpg?v=1797046253",
+   "phone": "_shots/pop-monoco--05-the-lighthouse-3-phone.jpg?v=1797046253"
+  }
+ },
+ {
+  "id": "monoco/06-the-lighthouse-5",
+  "folder": "popups/monoco/06-the-lighthouse-5",
+  "href": "popups/workbench/?c=monoco/06-the-lighthouse-5",
+  "title": "The lighthouse, final",
+  "group": "POP:monoco",
+  "project": "monoco",
+  "projectName": "Monoco",
+  "built": true,
+  "starter": false,
+  "concept": "Round 3: 05 (★, night blue) taken to the finish line with your last refinements. The sea is now the same deep night blue as the sky. The waves sit in five staggered rows on an even spacing, nudged a little so they don't look ruled, and none overlaps another or crowds the boat, the jetty or the beam's glitter. The tower's two windows now sit inside its black bands, and the door below the first gold band. The stars are spread evenly, each kind on its own: six big twinkles, nine glowing dots and twelve gold dots, each placed as far as it can be from the others (most of all from its own kind). They also keep clear of the arch, the moon, the chimney smoke, and the parts of the sky the tower and the beam cover, so none hides behind them or crowns the lantern. Everything else is as 05.",
+  "judge": "Is this the final version, ready for staging? Do the sea and sky read as one night, with the olive land between? Are the stars and waves even enough now?",
+  "tryIt": "Compare it with 05 in the workbench. Check the phone frame, and open it at about 0.55.",
+  "shortcuts": "The stars and waves are placed by a fixed random seed, so they're the same on every load. Any single one can still be moved by hand if one bothers you.",
+  "pages": "",
   "verdict": null,
   "shots": {
-   "desktop": "_shots/pop-monoco--05-the-lighthouse-3-desktop.jpg?v=1797045550",
-   "phone": "_shots/pop-monoco--05-the-lighthouse-3-phone.jpg?v=1797045550"
+   "desktop": "_shots/pop-monoco--06-the-lighthouse-5-desktop.jpg?v=1797046257",
+   "phone": "_shots/pop-monoco--06-the-lighthouse-5-phone.jpg?v=1797046257"
   }
  },
  {
