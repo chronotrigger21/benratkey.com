@@ -7,7 +7,7 @@ intro: ""   # required · One line under your name: who you are
 
 # The dev console (dev mode, ~ or /).
 console:
-  motd: ""     # optional · One line: the console's message of the day
+  motd: "Hello World"     # optional · One line: the console's message of the day
   whoami: ""   # optional · Two lines for the console's `whoami`: who you are
 
 mainland:
