@@ -1,4 +1,4 @@
-// monoco/06-the-lighthouse-5: round 3, the lighthouse taken to the finish: 05 (night blue, Ben's
+// monoco/06-the-lighthouse-4: round 3, the lighthouse taken to the finish: 05 (night blue, Ben's
 // ★) with his last refinements. The sea is the same night blue as the sky; the waves sit on an even,
 // staggered spacing, none cramped or overlapping; the tower's windows sit inside its black bands;
 // and the stars are spread evenly, each kind (big twinkles, glowing dots, gold dots) placed apart

@@ -1372,9 +1372,9 @@ window.GALLERY = [
   }
  },
  {
-  "id": "monoco/06-the-lighthouse-5",
-  "folder": "popups/monoco/06-the-lighthouse-5",
-  "href": "popups/workbench/?c=monoco/06-the-lighthouse-5",
+  "id": "monoco/06-the-lighthouse-4",
+  "folder": "popups/monoco/06-the-lighthouse-4",
+  "href": "popups/workbench/?c=monoco/06-the-lighthouse-4",
   "title": "The lighthouse, final",
   "group": "POP:monoco",
   "project": "monoco",
@@ -1388,8 +1388,8 @@ window.GALLERY = [
   "pages": "",
   "verdict": null,
   "shots": {
-   "desktop": "_shots/pop-monoco--06-the-lighthouse-5-desktop.jpg?v=1797046257",
-   "phone": "_shots/pop-monoco--06-the-lighthouse-5-phone.jpg?v=1797046257"
+   "desktop": "_shots/pop-monoco--06-the-lighthouse-4-desktop.jpg?v=1797046275",
+   "phone": "_shots/pop-monoco--06-the-lighthouse-4-phone.jpg?v=1797046275"
   }
  },
  {

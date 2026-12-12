@@ -40,4 +40,4 @@ The lighthouse, refined. Both concepts take every clean-up (the moon, the arch s
 
 ## Round 3 (2026-12-12)
 
-One concept, `06-the-lighthouse-5`: 05 with the night-blue sea, waves on an even staggered layout, the tower's windows inside its black bands, and the stars placed by best candidate per kind, kept off the parts of the sky the tower and the beam cover.
+One concept, `06-the-lighthouse-4`: 05 with the night-blue sea, waves on an even staggered layout, the tower's windows inside its black bands, and the stars placed by best candidate per kind, kept off the parts of the sky the tower and the beam cover.
