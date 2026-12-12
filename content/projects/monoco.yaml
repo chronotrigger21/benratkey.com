@@ -4,6 +4,7 @@
 name: Monoco
 landmark: monoco   # the model on its plot (site/world/geometry.js PROPS)
 label: Monoco   # its label on the island
+popup: monoco   # its pop-up model: site/world/popup/models/monoco.js (Ben approved it on 2026-12-12)
 added: 2026-02-03      # only the order counts: it decides which plots are free when the project arrives. Never shown.
 private: monoco.benratkey.com · private, single user
 stack: [FastAPI, SQLite, React, Vite, MCP server]

@@ -94,6 +94,16 @@ test('an unknown path gets the 404 page with status 404', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+// Monoco's pop-up (approved 2026-12-12) opens and builds without errors.
+test('Monoco opens its pop-up folder', async ({ page }) => {
+  test.setTimeout(90000);
+  const problems = watch(page);
+  await page.goto('/projects/monoco/');
+  await page.waitForFunction(() => window.__popup && document.querySelector('.pf.opened'), null, { timeout: 30000 });
+  expect(await page.evaluate(() => window.__popup.state().pieces)).toBe(5);
+  expect(problems).toEqual([]);
+});
+
 // The pop-up folder (step 3), on Memex's real pop-up (approved 2026-12-11).
 test('a project with a pop-up opens the pop-up folder: tabs, a screenshot, back', async ({ page }) => {
   test.setTimeout(120000); // the animated fold-down takes ~20 s on CI's software renderer

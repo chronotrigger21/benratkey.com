@@ -41,3 +41,9 @@ The lighthouse, refined. Both concepts take every clean-up (the moon, the arch s
 ## Round 3 (2026-12-12)
 
 One concept, `06-the-lighthouse-4`: 05 with the night-blue sea, waves on an even staggered layout, the tower's windows inside its black bands, and the stars placed by best candidate per kind, kept off the parts of the sky the tower and the beam cover.
+
+## Approved (2026-12-12)
+
+> You got it perfect. This is the final version of the Monoco project's pop-up display. Let's lock it in and proceed.
+
+06, the lighthouse in night blue, is Monoco's pop-up: `site/world/popup/models/monoco.js` (copied from `sketches/popups/monoco/06-the-lighthouse-4/model.js`), named by `popup: monoco` in `content/projects/monoco.yaml`. It reached staging with this commit. The concept folders stay as they are. The palette stocks it uses (`onyx`, `gold`, `goldLight`, `night`; `harbor` was 04's and 05's sea) stay in `site/world/palette.js`.
