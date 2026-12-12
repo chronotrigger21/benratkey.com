@@ -3,7 +3,7 @@
 //   GET  /api/health          is it up
 //   POST /api/admin/login     { password } -> a 90-day session cookie
 //   POST /api/admin/logout
-//   GET  /api/admin/me        200 when logged in, 401 when not
+//   GET  /api/admin/me        200 when logged in, 403 { login: true } when not
 //   GET  /api/admin/copy      every content file's copy slots, with each file's SHA
 //   PUT  /api/admin/copy      { file, key, value, sha } -> commits that one value (409 if the file changed)
 //
@@ -18,8 +18,12 @@ const COOKIE = 'br_admin';
 const MAX_BODY = 64 * 1024;
 
 class HttpError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
+  constructor(status, message, extra = {}) { super(message); this.status = status; this.extra = extra; }
 }
+// Never 401: on staging the whole site sits behind nginx's basic auth, and a 401 from the API makes
+// the browser drop the staging password it cached, so the next request brings back the browser's
+// own username-and-password prompt. "Log in first" is a 403 with `login: true` instead.
+const loginFirst = () => new HttpError(403, 'Log in first.', { login: true });
 
 function send(res, status, body, headers = {}) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
@@ -93,7 +97,7 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
       const ok = typeof password === 'string' && password.length <= 1024 && await verifyPassword(password, config.passwordHash);
       sessions.record(ipHash, ok);
       log(`login ${ok ? 'ok' : 'failed'}`);
-      if (!ok) throw new HttpError(401, 'That password isn’t right.');
+      if (!ok) throw new HttpError(403, 'That password isn’t right.', { login: true });
       const token = sessions.create();
       return send(res, 200, { ok: true }, { 'Set-Cookie': sessionCookie(token, 90 * 24 * 3600) });
     }
@@ -104,7 +108,7 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
     }
 
     if (!path.startsWith('/api/admin/')) throw new HttpError(404, 'Not found.');
-    if (!loggedIn(req)) throw new HttpError(401, 'Log in first.');
+    if (!loggedIn(req)) throw loginFirst();
 
     if (path === '/api/admin/me' && method === 'GET') return send(res, 200, { ok: true, env: config.env, source: source.name, maxValue: MAX_VALUE });
 
@@ -146,7 +150,7 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
     try {
       await route(req, res);
     } catch (e) {
-      if (e instanceof HttpError) return send(res, e.status, { error: e.message });
+      if (e instanceof HttpError) return send(res, e.status, { error: e.message, ...e.extra });
       if (e instanceof NotSetUp) return send(res, 503, { error: e.message });
       log(`error: ${e.stack || e}`);
       send(res, 500, { error: 'Something went wrong on the server.' });

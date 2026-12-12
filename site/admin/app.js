@@ -37,6 +37,7 @@ async function api(path, { method = 'GET', body } = {}) {
   if (!res.ok) {
     const err = new Error(data.error || (res.status === 502 || res.status === 504 ? 'The API isn’t answering.' : `Error ${res.status}.`));
     err.status = res.status;
+    err.login = data.login === true; // the API's "log in first" (a 403, never a 401: see api/app.js)
     throw err;
   }
   return data;
@@ -84,7 +85,7 @@ async function start() {
   try {
     me = await api('me');
   } catch (err) {
-    if (err.status === 401) return showLogin();
+    if (err.login) return showLogin();
     main.replaceChildren(h('p.adm-error', { text: err.message }));
     return;
   }
@@ -122,7 +123,7 @@ async function copyTab(panel) {
   try {
     data = await api('copy');
   } catch (err) {
-    if (err.status === 401) return showLogin('Your session ended. Log in again.');
+    if (err.login) return showLogin('Your session ended. Log in again.');
     panel.replaceChildren(h('p.adm-error', { text: err.message }));
     return;
   }
@@ -199,7 +200,7 @@ function slotRow(file, slot, reload) {
       refresh();
     } catch (err) {
       status.className = 'adm-status is-error';
-      if (err.status === 401) { status.textContent = 'Your session ended. Copy your words somewhere, then reload and log in.'; return; }
+      if (err.login) { status.textContent = 'Your session ended. Copy your words somewhere, then reload and log in.'; return; }
       status.textContent = err.message;
       if (err.status === 409) {
         status.append(' ', h('button.adm-link', {

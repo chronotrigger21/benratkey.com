@@ -123,9 +123,18 @@ describe('the API', () => {
   });
 
   it('keeps the admin routes behind the login', async () => {
-    expect((await call('/api/admin/me')).status).toBe(401);
-    expect((await call('/api/admin/copy')).status).toBe(401);
-    expect((await call('/api/admin/me', { cookie: 'br_admin=made-up' })).status).toBe(401);
+    expect((await call('/api/admin/me')).status).toBe(403);
+    expect((await call('/api/admin/copy')).status).toBe(403);
+    expect((await call('/api/admin/me', { cookie: 'br_admin=made-up' })).status).toBe(403);
+  });
+
+  it('never answers 401, which would make the browser drop the staging password', async () => {
+    const res = await call('/api/admin/me');
+    expect(res.status).not.toBe(401);
+    expect(await res.json()).toEqual({ error: 'Log in first.', login: true });
+    const bad = await call('/api/admin/login', { method: 'POST', body: { password: 'wrong wrong wrong wrong' }, ip: '10.7.7.7' });
+    expect(bad.status).not.toBe(401);
+    expect((await bad.json()).login).toBe(true);
   });
 
   it('refuses requests from other origins', async () => {
@@ -135,7 +144,7 @@ describe('the API', () => {
 
   it('rate-limits wrong passwords per address', async () => {
     for (let i = 0; i < LIMITS.perIp.count; i++) {
-      expect((await call('/api/admin/login', { method: 'POST', body: { password: 'nope nope nope nope' }, ip: '10.9.9.9' })).status).toBe(401);
+      expect((await call('/api/admin/login', { method: 'POST', body: { password: 'nope nope nope nope' }, ip: '10.9.9.9' })).status).toBe(403);
     }
     expect((await call('/api/admin/login', { method: 'POST', body: { password: 'the right password, long enough' }, ip: '10.9.9.9' })).status).toBe(429);
     await login('10.0.0.2'); // other addresses still get in
@@ -168,13 +177,13 @@ describe('the API', () => {
     const cookie = await login('10.0.0.4');
     expect((await call('/api/admin/me', { cookie })).status).toBe(200);
     await call('/api/admin/logout', { method: 'POST', cookie });
-    expect((await call('/api/admin/me', { cookie })).status).toBe(401);
+    expect((await call('/api/admin/me', { cookie })).status).toBe(403);
   });
 
   it('ends sessions after 90 days', async () => {
     const cookie = await login('10.0.0.5');
     t += 91 * 24 * 3600 * 1000;
-    expect((await call('/api/admin/me', { cookie })).status).toBe(401);
+    expect((await call('/api/admin/me', { cookie })).status).toBe(403);
   });
 });
 

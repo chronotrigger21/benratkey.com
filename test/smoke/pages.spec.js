@@ -126,8 +126,8 @@ test('/admin/: logs in, lists the copy slots, saves one', async ({ page }) => {
   await page.route('**/api/admin/**', async (route) => {
     const path = new URL(route.request().url()).pathname;
     const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
-    if (path === '/api/admin/login') { loggedIn = route.request().postDataJSON().password === 'a long test password'; return json(loggedIn ? 200 : 401, loggedIn ? { ok: true } : { error: 'That password isn’t right.' }); }
-    if (!loggedIn) return json(401, { error: 'Log in first.' });
+    if (path === '/api/admin/login') { loggedIn = route.request().postDataJSON().password === 'a long test password'; return json(loggedIn ? 200 : 403, loggedIn ? { ok: true } : { error: 'That password isn’t right.', login: true }); }
+    if (!loggedIn) return json(403, { error: 'Log in first.', login: true });
     if (path === '/api/admin/me') return json(200, { ok: true, env: 'staging', source: 'github:o/r@reboot', maxValue: 4000 });
     if (path === '/api/admin/copy' && route.request().method() === 'GET') {
       return json(200, { files: [{ file: 'content/site.yaml', title: 'Site-wide', sha: 'a1', slots: [{ id: 'site.description', key: ['description'], required: true, prompt: 'One sentence for link previews', value: '' }] }] });
@@ -149,6 +149,6 @@ test('/admin/: logs in, lists the copy slots, saves one', async ({ page }) => {
   expect(saves).toEqual([{ file: 'content/site.yaml', key: ['description'], value: 'Words.', sha: 'a1' }]);
   const manifest = await page.request.get('/admin/manifest.webmanifest');
   expect(manifest.ok()).toBe(true);
-  // the 401 from the first /me check is expected
-  expect(problems.filter((p) => !/401/.test(p))).toEqual([]);
+  // the 403 from the first /me check is expected
+  expect(problems.filter((p) => !/403/.test(p))).toEqual([]);
 });
