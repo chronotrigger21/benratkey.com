@@ -14,7 +14,7 @@ export default defineConfig({
         world: 'entries/world.js',
         plain: 'entries/plain.js',
         admin: 'entries/admin.js',
-        wire: 'entries/wire.js',
+        gazette: 'entries/gazette.js',
       },
     },
     outDir: '../dist',

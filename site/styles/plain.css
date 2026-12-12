@@ -78,6 +78,10 @@
 .plain-stack li { padding: 0.15rem 0.55rem; border: 1px solid var(--kraft-dark); border-radius: 99px; font-size: 0.85rem; }
 .plain-open small { color: var(--olive); }
 .plain-private { color: var(--olive); }
+.plain-connected h3 { margin: 1rem 0 0; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.plain-connected ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.plain-connected li { padding: 0.45rem 0; border-top: 1px dashed var(--kraft-dark); }
+.plain-connected em { font-style: normal; font-size: 0.85rem; color: var(--olive); }
 
 .plain-foot { margin-top: 2rem; text-align: center; font-size: 0.8rem; color: var(--olive); }
 .plain-foot p { margin: 0 0 0.4rem; }

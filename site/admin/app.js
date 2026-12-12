@@ -249,7 +249,7 @@ function nowStamp() {
 
 const projectName = (slug) => PROJECTS.find((p) => p.slug === slug)?.name ?? slug;
 
-/** A telegram slip; the same markup as the Wire page (site/pages/wire.mjs, slipHtml). */
+/** A telegram slip, in the form of the Wire's (site/pages/gazette.mjs, telegramHTML). */
 function slip(t) {
   const field = (cls, label, value) => h(`div${cls}`, {}, h('dt', { text: label }), h('dd', {}, value));
   const msg = h('p.slip-msg', {}, linkParts(t.text).map((part) => (part.url ? h('a', { href: part.url, rel: 'nofollow', target: '_blank', text: part.url }) : part.text)));

@@ -32,13 +32,9 @@ islands:
     sub: What Hath God Wrought
     blurb: ""   # required · One line on the Writing card: what the blog is for
     cta: Read the Gazette
-    # Until the Gazette is built (step 5), these are titles only.
-    items:
-      - { name: "Weekly round up #03: AI and tech", meta: "Jun 24, 2026" }
-      - { name: "Weekly round up #02: Games and emulation", meta: "Jun 11, 2026" }
-      - { name: "Weekly round up #01: Personal updates from Oregon", meta: "May 27, 2026" }
-      - { name: "books I read in 2023", meta: "Jan 17, 2024" }
-      - { name: "advice to my past self", meta: "Jul 13, 2023" }
+    # The island's page is the Gazette, outside the world: tapping the island hands off to it
+    # (site/world/handoff.js). Its items are the newest posts, read from content/writing/.
+    page: /writing/
   guestbook:
     node: "0x03"
     kicker: Island · the inn

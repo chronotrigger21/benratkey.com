@@ -10,6 +10,17 @@ import { growMainland } from '../../site/world/grow.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { isEmpty } from './content.mjs';
+import { connectedTo, fmtDate, handoffHead, visiblePosts } from '../../site/pages/gazette.mjs';
+
+// An island whose page lives outside the world (content/world.yaml `page:`): the Writing island's
+// card lists the newest posts, read from content/writing/.
+const LATEST = 5;
+function islandItems(content, env, id, c) {
+  if (id === 'writing') {
+    return visiblePosts({ content, env }).slice(0, LATEST).map((p) => ({ name: p.title, meta: fmtDate(p.date.day), href: p.path }));
+  }
+  return (c.items ?? []).map((it) => ({ name: it.name, ...(it.meta && { meta: it.meta }), ...(it.href && { href: it.href }) }));
+}
 
 // Pop-up models: content/projects/<slug>.yaml `popup: <id>` -> site/world/popup/models/<id>.js
 const MODELS_DIR = join(import.meta.dirname, '..', '..', 'site', 'world', 'popup', 'models');
@@ -107,6 +118,7 @@ export function worldData(content, env) {
         id,
         {
           path: `/${id}/`,
+          ...(c.page && { page: String(c.page) }),
           node: c.node,
           kicker: c.kicker,
           title: c.title,
@@ -114,14 +126,18 @@ export function worldData(content, env) {
           ...(c.hint && { hint: c.hint }),
           cta: c.cta,
           blurb: clientSlot(content, env, `world.islands.${id}.blurb`),
-          items: (c.items ?? []).map((it) => ({ name: it.name, ...(it.meta && { meta: it.meta }), ...(it.href && { href: it.href }) })),
+          items: islandItems(content, env, id, c),
         },
       ]),
     ),
     tabs: TABS,
+    // the top of the Gazette's front page, for the hand-off sheet (site/world/handoff.js)
+    gazette: handoffHead({ content, env }),
     projects: list.map((p) => ({
       ...p,
       copy: Object.fromEntries(PROJECT_SLOTS.map((k) => [k, clientSlot(content, env, `projects.${p.slug}.${k}`)])),
+      // the Notes tab's "In the Gazette" ("Connected to"): posts and telegrams that name it
+      connected: connectedTo({ content, env }, p.slug),
     })),
     mainland: growFor(list, seed),
   };

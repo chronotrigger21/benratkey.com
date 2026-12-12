@@ -113,7 +113,7 @@ describe('renderSite', () => {
   });
   it('gives every world page its shell and its plain page', () => {
     for (const p of renderSite({ content: content(), env: 'staging', build, bootSrc }, assets)) {
-      if (['/404.html', '/admin/', '/writing/wire/'].includes(p.path)) continue;
+      if (['/404.html', '/admin/'].includes(p.path) || p.path.startsWith('/writing/')) continue; // the Gazette is its own site
       expect(p.html).toContain('<div class="world-shell">');
       expect(p.html).toContain('<div id="plain" class="plain">');
     }

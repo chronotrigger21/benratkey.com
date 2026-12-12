@@ -26,3 +26,12 @@ export function slot(s, cls = '') {
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /** Placeholder screenshot frames: never real app data. */
 export const shot = (cls, label = 'screenshot', extra = '') => `<figure class="${cls}"><div class="shot-frame"><span>${label}</span></div>${extra}</figure>`;
+/** The Notes tab's "In the Gazette" ("Connected to"): posts and telegrams that name the project, from
+ *  the build (worldData projects[].connected). Nothing when none do. `pre` is the format's class prefix. */
+export function connected(list, pre) {
+  if (!list?.length) return '';
+  return `<div class="${pre}-card ${pre}-connected">
+    <p class="${pre}-card-h">In the Gazette</p>
+    <ul>${list.map((c) => `<li><a href="${esc(c.href)}">${esc(c.title)}</a><em>${esc(c.kind)} · ${esc(c.date)}</em></li>`).join('')}</ul>
+  </div>`;
+}

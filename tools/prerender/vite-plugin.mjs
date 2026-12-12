@@ -74,7 +74,18 @@ export function prerenderDev() {
             const { devAssets } = await runner.import(join(here, 'assets.mjs'));
 
             const content = loadContent(contentDir);
-            const list = routes(content);
+            // The feeds and the posts' image copies, made on request (the build writes them to dist/).
+            if (urlPath.endsWith('.xml')) {
+              const { feeds } = await runner.import(join(here, 'feeds.mjs'));
+              const f = feeds({ content, env: 'development' }).find((x) => x.path === urlPath);
+              if (f) return void res.writeHead(200, { 'Content-Type': 'application/atom+xml; charset=utf-8' }).end(f.body);
+            }
+            if (urlPath.startsWith('/writing/') && urlPath.endsWith('.webp')) {
+              const { imageJobs, imageCopy } = await runner.import(join(here, 'images.mjs'));
+              const job = imageJobs(content.posts).find((j) => j.url === urlPath);
+              if (job) return void res.writeHead(200, { 'Content-Type': 'image/webp' }).end(await imageCopy(job.from, job.width));
+            }
+            const list = routes(content, 'development');
             let route = matchRoute(list, urlPath);
             let status = 200;
             if (route && urlPath !== route.path) {

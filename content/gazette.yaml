@@ -1,0 +1,27 @@
+# The Gazette: "What Hath God Wrought", the writing section at /writing/ (build step 5).
+# Posts are content/writing/<slug>.md; telegrams are content/wire/<year>/.
+#
+# Copy slots: a field whose comment starts with "required ·" or "optional ·" is
+# a copy slot, and the rest of the comment is its prompt. Ben writes every word.
+
+title: What Hath God Wrought
+
+description: ""   # required · One sentence for link previews and the feeds: what the Gazette is
+tagline: ""   # optional · One line under the masthead
+
+wire:
+  description: ""   # required · One sentence for link previews and the Wire's feed: what the Wire is
+
+# The email sign-up box (Buttondown), at the foot of every Gazette page.
+signup:
+  heading: ""   # required · A few words heading the email sign-up box
+  line: ""   # required · One line in the sign-up box: what subscribers get, and how often
+  # Ben's Buttondown username. The form posts to
+  # https://buttondown.com/api/emails/embed-subscribe/<username>. Empty: the
+  # form shows but can't send (staging marks it).
+  buttondown: ""
+
+# The series. Names and kinds are labels; the key is what a post's `series:` names.
+series:
+  roundup: { name: Weekly round up, kind: A recurring column, unit: issue, icon: key }
+  worldview: { name: Worldview interviews, kind: A series, unit: conversation, icon: mic }

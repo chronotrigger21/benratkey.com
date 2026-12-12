@@ -19,7 +19,7 @@
 //
 // Content: every sentence is Ben's, from content/projects/<slug>.yaml (copy slots, as in folder.js).
 // The rest is labels and facts. Screenshots are neutral placeholder drawings, never real app data.
-import { fly, fade, esc, slot } from './util.js';
+import { fly, fade, esc, slot, connected } from './util.js';
 import { DATA } from '../projects.js';
 import { createStage } from '../popup/stage.js';
 import { DESIGN_W, DESIGN_H_PHONE } from '../popup/parts.js';
@@ -296,7 +296,8 @@ export function create({ host, world, model: modelFor = null }) {
           ${p.stack ? `<div class="pf-card"><p class="pf-card-h">Stack</p><ul class="pf-stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
         </div>`,
       notes: `
-        ${slot(c.notes)}`,
+        ${slot(c.notes)}
+        ${connected(p.connected, 'pf')}`,
     };
     spread.innerHTML = `
       <div class="pf-left" aria-hidden="true"><p class="pf-nogl">The pop-up needs WebGL</p></div>

@@ -1,0 +1,37 @@
+/* The hand-off between the world and the Gazette (site/world/handoff.js). The sheet itself is drawn
+   by the Gazette's own stylesheet for its top (gazette-head.css), so it matches the page it hands
+   over to. */
+@import '../../styles/gazette-head.css';
+
+/* ---------- leaving: the sheet rises over the sea ---------- */
+.gz-handoff {
+  position: fixed; inset: 0; z-index: 2147481000;
+  overflow-y: auto; scrollbar-gutter: stable; /* the Gazette has a scrollbar: keep the same width */
+  transform: translateY(102%);
+  transition: transform .8s cubic-bezier(.22, .75, .18, 1);
+  box-shadow: 0 -14px 40px rgba(20, 24, 16, .28);
+}
+.gz-handoff.up { transform: none; }
+/* the bar's blur would re-blur the live sea under it every frame; over paper it shows nothing anyway */
+.gz-handoff .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.gz-handoff.fade { transform: none; opacity: 0; transition: opacity .3s ease; box-shadow: none; }
+.gz-handoff.fade.up { opacity: 1; }
+
+/* ---------- coming back: plain paper over the world until its first frame, then it slides away ---------- */
+html.world.from-gazette body::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147481000; pointer-events: none;
+  box-shadow: 0 -14px 40px rgba(20, 24, 16, .28);
+  /* if the script never gets there, the paper goes anyway */
+  animation: gz-cover-out .8s cubic-bezier(.55, 0, .7, .2) 4s forwards;
+}
+/* (a new animation name, so it starts now rather than picking up the delayed one's clock) */
+html.world.from-gazette.from-gazette-out body::after { animation-name: gz-cover-away; animation-delay: 0s; }
+@keyframes gz-cover-out { to { transform: translateY(102%); } }
+@keyframes gz-cover-away { to { transform: translateY(102%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.world.from-gazette body::after { animation-name: gz-cover-fade; animation-duration: .25s; }
+  html.world.from-gazette.from-gazette-out body::after { animation-name: gz-cover-fade-now; }
+  @keyframes gz-cover-fade { to { opacity: 0; } }
+  @keyframes gz-cover-fade-now { to { opacity: 0; } }
+}

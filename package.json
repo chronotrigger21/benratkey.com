@@ -12,7 +12,8 @@
     "test:smoke": "playwright test --trace off",
     "slots": "node tools/slots.mjs",
     "workbench": "node tools/popups.mjs",
-    "api": "npm --prefix api run dev"
+    "api": "npm --prefix api run dev",
+    "redirects": "node tools/redirects.mjs"
   },
   "engines": {
     "node": ">=24"
@@ -25,6 +26,10 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
+    "markdown-it": "^15.0.3",
+    "microformats-parser": "^2.0.6",
+    "sharp": "^0.35.6",
+    "turndown": "^7.2.5",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"

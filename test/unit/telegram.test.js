@@ -159,7 +159,7 @@ describe('the build’s loader', () => {
   });
 });
 
-describe('the Wire stand-in page and the admin page', () => {
+describe("the Wire's page and the admin page", () => {
   it('renders the slips, and gives the admin app the project list', () => {
     const content = loadContent(join(import.meta.dirname, '../../content'));
     content.wire = numberTelegrams([
@@ -167,7 +167,7 @@ describe('the Wire stand-in page and the admin page', () => {
     ]);
     const pages = renderSite({ content, env: 'staging', build: { sha: 'abc', builtAt: 'now' }, bootSrc: '/b.js' }, () => '');
     const wire = pages.find((p) => p.path === '/writing/wire/').html;
-    expect(wire).toContain('<dd>001</dd>');
+    expect(wire).toContain('<dd><a class="u-url" href="/writing/wire/#t-2026-12-11T1432">001</a></dd>');
     expect(wire).toContain('<dd>4 wds</dd>');
     expect(wire).toContain('Dec 11 2026 · 14:32');
     expect(wire).toContain('Portland, OR');
@@ -180,7 +180,7 @@ describe('the Wire stand-in page and the admin page', () => {
     content.wire = numberTelegrams([readTelegram('content/wire/2026/2026-12-11T1500.md', formatTelegram({ sent: '2026-12-11T15:00:00-08:00', text: 'Bare.' }))]);
     const bare = renderSite({ content, env: 'staging', build: { sha: 'abc', builtAt: 'now' }, bootSrc: '/b.js' }, () => '').find((p) => p.path === '/writing/wire/').html;
     expect(bare).not.toContain('slip-foot');
-    expect(bare).toMatch(/<p class="slip-msg">Bare\.<\/p>\s*<\/article>/);
+    expect(bare).toContain('<span class="tape-text">Bare.</span><span class="stop" aria-hidden="true">STOP</span>');
   });
 });
 

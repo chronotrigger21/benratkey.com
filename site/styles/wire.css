@@ -1,5 +1,5 @@
-/* Telegram slips, after r3-02's Wire: a cream form with oxblood rules and a word charge. Shared by
-   the Wire's stand-in page and the admin app's Telegram tab (its preview and its list). No motion. */
+/* Telegram slips, after r3-02's Wire: a cream form with oxblood rules and a word charge. The admin
+   app's Telegram tab (its preview and its list); the Gazette's Wire has its own (gazette.css). No motion. */
 
 .slips { display: grid; gap: 1.25rem; }
 

@@ -3,7 +3,8 @@
 // between them without a page load.
 //
 //   /                               the overview
-//   /<island>/                      landed on an island, its card open (projects, writing, about, ...)
+//   /<island>/                      landed on an island, its card open (projects, about, ...); an
+//                                   island with a page of its own (writing: the Gazette) hands off
 //   /projects/<slug>/               a project's folder, on its first tab (Story)
 //   /projects/<slug>/<tab>/         the folder on another tab (screenshots, how-its-built, notes)
 //
@@ -45,6 +46,14 @@ export const normalize = (path) => parse('/' + String(path).replace(/^\/+/, ''))
 let listener = null, applied = null, enabled = true;
 const url = (path) => path + location.search;
 
+// An island whose page lives outside the world (content/world.yaml `page:`, today Writing's
+// /writing/, the Gazette) has no world route: go() hands it to onExternal (handoff.js) instead.
+const EXTERNAL = new Map(Object.entries(DATA.islands ?? {}).filter(([, c]) => c.page).map(([id, c]) => [format(id), c.page]));
+let onExternal = (page) => location.assign(page);
+/** The page an island path leaves the world for, or null. */
+export const externalPage = (path) => EXTERNAL.get(normalize(path)) ?? null;
+export function setExternal(fn) { onExternal = fn; }
+
 /** Start listening. cb(route, { instant }) is called for the initial route and every change. */
 export function start(cb) {
   listener = cb;
@@ -63,6 +72,7 @@ export function start(cb) {
 /** Navigate to a path ('/projects/memex/'). No-op if we're already there. */
 export function go(path, { replace = false } = {}) {
   path = normalize(path);
+  if (enabled && EXTERNAL.has(path)) { onExternal(EXTERNAL.get(path), parse(path).island); return; }
   if (!enabled) { listener?.(parse(path), { instant: false }); return; }
   if (path === current()) return;
   const st = history.state || { d: 0 };

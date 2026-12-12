@@ -263,3 +263,75 @@ test('/admin/#telegram: writes within the charge, sends, edits, deletes', async 
   expect(overflow, 'page scrolls sideways').toBeLessThanOrEqual(0);
   expect(problems).toEqual([]);
 });
+
+// ---------- the Gazette (step 5) ----------
+
+// The Wire on a first visit: the newest telegrams "arrive", typed onto their slips; Receive all
+// finishes them at once.
+test('the Wire receives new telegrams', async ({ page }) => {
+  const problems = watch(page);
+  await page.goto('/writing/wire/');
+  await page.evaluate(() => localStorage.removeItem('br:wire-seen'));
+  await page.reload();
+  const slips = page.locator('.slip[data-telegram]');
+  const fresh = Math.min(3, await slips.count());
+  await expect(page.locator('.wire-status')).toBeVisible();
+  if (fresh) {
+    await page.locator('.receive-all').click();
+    await expect(page.locator('.wire-status-text')).toHaveText(`Line idle · ${fresh} received`, { timeout: 15000 });
+    await expect(page.locator('.slip.done')).toHaveCount(fresh);
+    await expect(page.locator('.slip .ch')).toHaveCount(0); // the letters are put back as plain text
+  }
+  // seen now: a second visit has nothing new
+  await page.reload();
+  await expect(page.locator('.wire-status-text')).toHaveText('Line idle · nothing new');
+  expect(problems).toEqual([]);
+});
+
+// The hand-off: the Writing island raises a sheet of newsprint and the Gazette loads under it;
+// "← benratkey.com" goes back to the world, which takes its paper away.
+test('the Writing island hands off to the Gazette, and back', async ({ page }) => {
+  test.setTimeout(120000); // SwiftShader draws the glide slowly
+  const problems = watch(page);
+  await page.goto('/');
+  await page.waitForFunction(() => window.__ml?.()?.count > 0, null, { timeout: 30000 });
+  await page.evaluate(() => document.querySelector('.chart button[data-go="writing"]').click());
+  await expect(page.locator('.gz-handoff')).toBeAttached();
+  await page.waitForURL('**/writing/', { timeout: 60000 });
+  await expect(page.locator('body.gz-front .masthead')).toBeVisible();
+  await expect(page).toHaveTitle('What Hath God Wrought · Ben Ratkey');
+  await page.locator('.topbar a.back').click();
+  await page.waitForURL((u) => u.pathname === '/', { timeout: 30000 });
+  await page.waitForFunction(() => window.__ml?.()?.count > 0, null, { timeout: 30000 });
+  await expect(page.locator('html')).not.toHaveClass(/from-gazette/, { timeout: 15000 });
+  expect(problems).toEqual([]);
+});
+
+test('the old sites’ URLs redirect to their new pages', async ({ request }) => {
+  for (const [from, to] of [
+    ['/advice-to-my-past-self/', '/writing/advice-to-my-past-self/'],
+    ['/weekly-round-up-01', '/writing/weekly-round-up-01/'],
+    ['/rss/', '/writing/feed.xml'],
+    ['/tag/books/', '/writing/'],
+    ['/philadelphia-01.html', '/writing/philadelphia-and-vibecamp/'],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(301);
+    expect(new URL(res.headers().location, 'http://x').pathname, from).toBe(to);
+    expect((await request.get(from)).ok(), `${from} lands`).toBe(true);
+  }
+});
+
+test('the feeds are valid Atom', async ({ page }) => {
+  await page.goto('/writing/?nogl');
+  for (const path of ['/feed.xml', '/writing/feed.xml', '/writing/wire/feed.xml']) {
+    const result = await page.evaluate(async (p) => {
+      const res = await fetch(p);
+      const doc = new DOMParser().parseFromString(await res.text(), 'application/xml');
+      return { type: res.headers.get('content-type'), error: doc.querySelector('parsererror')?.textContent ?? null, root: doc.documentElement.localName, entries: doc.querySelectorAll('entry').length };
+    }, path);
+    expect(result, path).toMatchObject({ error: null, root: 'feed' });
+    expect(result.type, path).toMatch(/atom\+xml/);
+    expect(result.entries, path).toBeGreaterThan(0);
+  }
+});

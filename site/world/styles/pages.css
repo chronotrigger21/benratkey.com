@@ -402,6 +402,12 @@ body:not(.covered) #pages::after { display: none; }
 }
 .pf-card-h { margin: 0 0 8px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
 .pf-stack { margin: 0; padding: 0 0 0 18px; font-size: 0.86rem; line-height: 22px; }
+/* Notes: "In the Gazette" (the posts and telegrams that name the project), on a notecard in both folders */
+.mx-connected, .pf-connected { max-width: 420px; margin: 18px 0 0; }
+.mx-connected ul, .pf-connected ul { margin: 0; padding: 0; list-style: none; font-size: 0.86rem; line-height: 22px; }
+.mx-connected li, .pf-connected li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
+.mx-connected em, .pf-connected em { font-style: normal; font-size: 0.72rem; letter-spacing: 0.06em; opacity: 0.6; }
+.dv .mx-connected a, .dv .pf-connected a, .dv .mx-connected em, .dv .pf-connected em { color: var(--w-cream); }
 .pf-entry { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
 .pf-date { margin-top: 8px; font: 600 0.72rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.06em; opacity: 0.45; }
 

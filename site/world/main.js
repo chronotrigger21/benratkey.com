@@ -47,6 +47,7 @@ import { createEggs } from './eggs.js';
 import { createPages } from './pages/index.js';
 import { FLIPS, initialStyle, initialSpeed, STYLE_KEY, SPEED_KEY, STYLE_NAMES } from './flip.js';
 import { registerScene, bench } from './benchmode.js';
+import { createHandoff } from './handoff.js';
 
 const stage = document.getElementById('stage');
 let canvas = document.getElementById('gl');
@@ -619,6 +620,8 @@ function tap(target, sx, sy) {
 function setHover(g) {
   if (g === hovered) return;
   hovered = g;
+  const page = g && router.externalPage(`/${g}/`);
+  if (page) handoff.prefetch(page); // a pointer on the Writing island: fetch the Gazette now
   stage.classList.toggle('over', !!g);
   paintIslandStates();
 }
@@ -643,6 +646,25 @@ const world = {
   reduced: () => reduced,
 };
 const pages = createPages(world);
+
+// ======================================================================
+//  THE HAND-OFF (handoff.js): an island whose page lives outside the world (Writing -> the Gazette)
+// ======================================================================
+const handoff = createHandoff({
+  head: DATA.gazette,
+  reduced: () => reduced,
+  onCovered: () => { if (!pages.current) world.setCovered(true); },
+  // back from the Gazette with the back button (the page came out of the back/forward cache)
+  onReturn: () => { if (pages.current) return; world.setCovered(false); back(overview(), reduced ? 0 : 1300); },
+});
+router.setExternal((page, island) => handoff.leave(page, () => {
+  if (pages.current || !CONTENT[island]) return 0; // a folder is open (the console's `go`): just the sheet
+  closePanel();
+  if (!selected) prevCam = { ...cam };
+  markSelected(island);
+  glideTo(focusOn(groupBox(island)), 1100);
+  return 560;
+}));
 
 /** Camera for a project page: on its landmark (a new page format with its own framing adds a branch here). */
 function pageCam(p) {
@@ -1067,7 +1089,7 @@ const eggs = createEggs({
 makeGL();
 if (!gl) {
   // WebGL 2 passed the entry's check but wouldn't start here: show the plain page instead
-  root.classList.remove('world', 'boot-dev');
+  root.classList.remove('world', 'boot-dev', 'from-gazette');
   throw new Error('WebGL 2 could not start: showing the plain page');
 }
 build();
@@ -1083,6 +1105,20 @@ requestAnimationFrame(() => root.classList.remove('boot-dev'));
 wake();
 if (BENCH) router.disable();
 else router.start((route, o) => applyRoute(route, o));
+{
+  // back from the Gazette's "← benratkey.com": start on the island under the paper, then pull out
+  const from = handoff.arriving();
+  if (from && CONTENT[from] && router.current() === '/' && !BENCH) {
+    Object.assign(cam, focusOn(groupBox(from)));
+    applyCam();
+  }
+  if (root.classList.contains('from-gazette')) {
+    firstDrawn.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => {
+      handoff.arrive();
+      if (from && router.current() === '/' && !selected && !pages.current) setTimeout(() => glideTo(overview(), 1700), reduced ? 0 : 280);
+    });
+  }
+}
 
 // ======================================================================
 //  tiers: the auto lighter tier (tier.js) and the scene API for the shared bench harness

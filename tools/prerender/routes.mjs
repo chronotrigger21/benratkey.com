@@ -6,22 +6,33 @@
 
 import { adminPage } from '../../site/pages/admin.mjs';
 import { notFoundPage } from '../../site/pages/not-found.mjs';
-import { wirePage } from '../../site/pages/wire.mjs';
+import { frontPage, issuePage, morguePage, postPage, visiblePosts, wirePage } from '../../site/pages/gazette.mjs';
+import { postYears } from './gazette.mjs';
 import { islandPage, overviewPage, projectPage } from '../../site/pages/world.mjs';
 import { TABS, islandIds, projectList } from './world.mjs';
 
 const WORLD = { entry: 'entries/world.js', boot: true, world: true };
 
-export function routes(content) {
+const GAZETTE = { entry: 'entries/gazette.js', gazette: true };
+
+// `env` decides which posts exist: drafts on staging and in dev, never in production.
+export function routes(content, env = 'staging') {
   const list = [{ path: '/', ...WORLD, page: overviewPage }];
-  for (const id of islandIds(content)) list.push({ path: `/${id}/`, ...WORLD, page: islandPage(id) });
+  // An island with a `page:` of its own (Writing: /writing/, the Gazette) has no world path; the world hands off to it.
+  for (const id of islandIds(content)) if (!content.world.islands[id].page) list.push({ path: `/${id}/`, ...WORLD, page: islandPage(id) });
   for (const p of projectList(content)) {
     for (const t of TABS) {
       list.push({ path: `/projects/${p.slug}/${t.path ? `${t.path}/` : ''}`, ...WORLD, page: projectPage(p.slug, t) });
     }
   }
-  // The Wire: a plain stand-in until the Gazette (step 5), so telegrams show on staging.
-  list.push({ path: '/writing/wire/', entry: 'entries/wire.js', page: wirePage });
+  // The Gazette (r3-02): the front page, back issues, the posts, the Morgue and the Wire.
+  const posts = visiblePosts({ content, env });
+  const years = postYears(posts);
+  list.push({ path: '/writing/', ...GAZETTE, page: frontPage });
+  for (const y of years.slice(0, -1)) list.push({ path: `/writing/issue/${y}/`, ...GAZETTE, page: issuePage(y) });
+  for (const p of posts) list.push({ path: p.path, ...GAZETTE, page: postPage(p.slug) });
+  list.push({ path: '/writing/morgue/', ...GAZETTE, page: morguePage });
+  list.push({ path: '/writing/wire/', ...GAZETTE, page: wirePage });
   // The admin app: logged in, never indexed (robots.txt disallows it too).
   list.push({ path: '/admin/', entry: 'entries/admin.js', page: adminPage });
   // nginx serves this for any path that has no file (error_page 404).

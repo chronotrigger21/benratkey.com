@@ -4,7 +4,7 @@ A snapshot of the Ghost(Pro) site at www.benratkey.com, taken before it's retire
 - the Colophon's version archive (screenshots);
 - a backup of the posts and their images, independent of the Ghost JSON export.
 
-The JSON export still needs Ben's Ghost admin login. It's the source for the import into `content/writing/`; this folder is the fallback.
+The posts were imported into `content/writing/` on 2026-12-12 from Ben's Ghost JSON export (kept outside the repo, because it holds drafts and settings) with `tools/import-ghost.mjs`, taking the images from `images/` here. `test/unit/writing.test.js` checks the imported words against `html/` word for word.
 
 ## What's here
 

@@ -18,7 +18,7 @@ export function renderRoute(route, ctx, assetsFor) {
 }
 
 export function renderSite(ctx, assetsFor) {
-  return routes(ctx.content).map((route) => ({
+  return routes(ctx.content, ctx.env).map((route) => ({
     path: route.path,
     file: outputFile(route.path),
     html: renderRoute(route, ctx, assetsFor),
@@ -28,5 +28,11 @@ export function renderSite(ctx, assetsFor) {
 export function robotsTxt(env) {
   // Staging is also behind a password and sends X-Robots-Tag: noindex.
   if (env !== 'production') return 'User-agent: *\nDisallow: /\n';
-  return 'User-agent: *\nDisallow: /admin/\nDisallow: /api/\n';
+  return 'User-agent: *\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: https://benratkey.com/sitemap.xml\n';
+}
+
+/** sitemap.xml (production only): every page but the admin app and the 404 page. */
+export function sitemap(content, pages) {
+  const urls = pages.filter((p) => p.path.endsWith('/') && p.path !== '/admin/').map((p) => `  <url><loc>${new URL(p.path, content.site.url).href}</loc></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }

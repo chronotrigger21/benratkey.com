@@ -7,11 +7,12 @@ import '../styles/plain.css';
 import '../world/styles/style.css';
 import '../world/styles/pages.css';
 import '../world/styles/console.css';
+import '../world/styles/handoff.css';
 
 const root = document.documentElement;
 
 function plain(why) {
-  root.classList.remove('world', 'boot-dev');
+  root.classList.remove('world', 'boot-dev', 'from-gazette');
   if (why) console.warn(`benratkey.com: ${why}; showing the plain page`);
 }
 

@@ -1,0 +1,126 @@
+/* The Gazette's paper, top bar and nameplate (r3-02). Shared by the Gazette (gazette.css) and the
+   world's hand-off from the Writing island (site/world/handoff.js), which draws the front page's top
+   exactly as the Gazette does, so the join doesn't show. Everything is scoped under .gz, and the
+   class names steer clear of the world's (the world has its own .toggle). */
+
+/* (The second selector is the plain paper that covers the world on the way back from the Gazette:
+   site/world/styles/handoff.css.) */
+.gz,
+html.world.from-gazette body::after {
+  --paper: #efe6d2;
+  --paper-2: #e6dbc2;
+  --rule: #2a2a22;
+  --rule-soft: rgba(42, 42, 34, .5);
+  --form: #efe1b9;
+  --tape: #faf5e6;
+  --desk: #2a3522;
+  --gut: clamp(18px, 2.2vw, 30px);
+  /* the grain and the fibers: bitmap tiles of r3-02's feTurbulence SVGs (tools/paper-tiles.mjs) */
+  --noise: url("./paper/noise.png");
+  --fibers: url("./paper/fibers.png");
+  /* the masthead face: Space Grotesk, drawn wide (r2-01, Ben's pick in round 3) */
+  --mtrack: -.045em; --mscale: 1.16; --mlead: .86;
+
+  font-family: var(--font); color: var(--ink);
+  background-color: var(--paper);
+  background-image: var(--noise), var(--fibers);
+  line-height: 1.55;
+}
+.gz *, .gz *::before, .gz *::after { box-sizing: border-box; }
+.gz a { color: inherit; }
+
+/* ---------- top bar ---------- */
+.gz .topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px clamp(14px, 3vw, 32px);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(42, 42, 34, .18);
+  font-size: 13px; line-height: 1.55;
+}
+.gz .back { text-decoration: none; font-weight: 500; padding: 6px 2px; border-bottom: 1px solid transparent; white-space: nowrap; }
+.gz .back:hover { border-color: currentColor; }
+.gz .crumb { opacity: .5; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.gz .crumb::before { content: "/ "; }
+
+.gz .pill {
+  margin-left: auto; position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--paper-2); border-radius: 999px; padding: 3px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.5);
+}
+.gz .pill a {
+  position: relative; z-index: 1; text-decoration: none; text-align: center; white-space: nowrap;
+  padding: 7px 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  border-radius: 999px; transition: color 300ms;
+}
+.gz .pill a[aria-current] { color: var(--paper); }
+.gz .pill .short { display: none; }
+.gz .pill-knob {
+  position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3);
+  border-radius: 999px; background: var(--oxblood);
+  box-shadow: 0 2px 0 #4c1b17, 0 3px 6px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.18);
+  transition: transform 520ms var(--ease-glide), opacity 300ms, top var(--t-press), bottom var(--t-press), box-shadow var(--t-press);
+}
+.gz .pill:active .pill-knob { box-shadow: 0 0 0 #4c1b17, 0 1px 2px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.1); top: 5px; bottom: 1px; }
+
+/* ---------- the sheet and the nameplate (r2-05's layout: two ears, the masthead beneath) ---------- */
+.gz .sheet { max-width: 1240px; margin: 0 auto; padding: clamp(14px, 2.6vw, 30px) clamp(16px, 4vw, 48px) 56px; }
+.gz .ears { display: grid; grid-template-columns: 160px minmax(0, 1fr) 160px; grid-template-areas: "l . r" "m m m"; align-items: end; gap: 14px 22px; }
+.gz .ears > .ear:first-child { grid-area: l; }
+.gz .ears > .ear:last-child { grid-area: r; }
+.gz .ears > .masthead { grid-area: m; }
+.gz .ear { border: 1px solid var(--rule); padding: 8px 10px; display: grid; gap: 1px; text-align: center; font-size: 11px; line-height: 1.3; text-decoration: none; }
+.gz .ear-k { text-transform: uppercase; letter-spacing: .14em; font-size: 9.5px; font-weight: 600; opacity: .65; }
+.gz .ear-v { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+.gz .ear-s { opacity: .7; }
+.gz .ear-btn { border-color: var(--oxblood); color: var(--oxblood); box-shadow: 2px 2px 0 var(--oxblood); transition: transform var(--t-press), box-shadow var(--t-press), background 200ms; }
+.gz .ear-btn .ear-k { opacity: .8; }
+.gz .ear-btn .ear-s { opacity: 1; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+.gz .ear-btn .ear-s b { background: var(--oxblood); color: var(--paper); padding: 0 5px; font-weight: 700; }
+.gz .ear-btn:hover { background: rgba(122,46,40,.05); }
+.gz .ear-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--oxblood); }
+.gz .spark { font-size: 13px; line-height: 1; }
+
+.gz .masthead {
+  display: flex; justify-content: center; min-width: 0; margin: 0; text-align: center; white-space: nowrap;
+  font-family: var(--font); font-weight: 700; letter-spacing: var(--mtrack); line-height: var(--mlead); font-synthesis: none;
+  /* fitted to the width by site/gazette/fit.js; this is the no-JS size */
+  font-size: clamp(34px, 8.6vw, 128px);
+  padding-bottom: .17em; /* room for the descenders above the Morse rule */
+}
+.gz .mh-line { display: inline-block; width: max-content; transform: scaleX(var(--mscale)); transform-origin: center; text-decoration: none; }
+.gz .masthead.stack .mh-a, .gz .masthead.stack .mh-b { display: block; }
+.gz .masthead.stack .mh-b { margin-top: .03em; }
+
+.gz .morse { display: flex; justify-content: center; margin: 4px 0 0; height: 13px; }
+.gz .morse svg { width: 100%; max-width: 640px; height: 13px; display: block; fill: var(--oxblood); }
+
+.gz .dateline {
+  margin-top: 12px; border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 7px 0 6px; display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap;
+  font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 500; position: relative;
+}
+.gz .dateline::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; border-bottom: 1px solid var(--rule); }
+.gz .tagline { display: flex; justify-content: center; margin: 18px 0 0; }
+.gz .tagline > * { max-width: 520px; margin: 0; text-align: center; }
+.gz .tagline .copy-slot { padding: .35em .8em; }
+
+@media (max-width: 1000px) {
+  .gz .ears { grid-template-columns: 140px minmax(0, 1fr) 140px; }
+}
+@media (max-width: 760px) {
+  .gz .ears { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "m m" "l r"; gap: 14px 10px; }
+  .gz .ear { padding: 5px 8px; }
+  .gz .ear-v { font-size: 13px; }
+  .gz .morse { margin-top: 10px; }
+}
+@media (max-width: 560px) {
+  .gz .crumb { display: none; }
+  .gz .topbar { font-size: 12px; gap: 8px; }
+  .gz .pill a { padding: 7px 10px; font-size: 10.5px; letter-spacing: .06em; }
+  .gz .pill .long { display: none; }
+  .gz .pill .short { display: inline; }
+  .gz .dateline { display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: 10px; gap: 3px 10px; letter-spacing: .1em; }
+  .gz .dateline > :nth-child(2) { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+}

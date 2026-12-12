@@ -11,6 +11,7 @@ import { html } from '../../tools/prerender/html.mjs';
 import { TABS, projectList } from '../../tools/prerender/world.mjs';
 import { slot, slotText } from './slot.mjs';
 import { buildStamp } from './build-stamp.mjs';
+import { connectedTo } from './gazette.mjs';
 
 const tabHref = (p, t) => `/projects/${p.slug}/${t.path ? `${t.path}/` : ''}`;
 
@@ -126,7 +127,7 @@ function chart(ctx, here) {
   return html`<nav class="plain-chart" aria-label="Islands">
   <p class="plain-chart__title"><a href="/">Chart of the islands</a></p>
   <ul>${Object.entries(islands).map(
-    ([id, c]) => html`<li><a href="/${id}/"${here === id ? html` aria-current="page"` : ''}>${c.title}</a></li>`,
+    ([id, c]) => html`<li><a href="${c.page ?? `/${id}/`}"${here === id ? html` aria-current="page"` : ''}>${c.title}</a></li>`,
   )}</ul>
 </nav>`;
 }
@@ -184,7 +185,7 @@ ${plainPage(
   html`<section class="plain-card plain-card--wide">
   <h1 class="plain-visually-hidden">${ctx.content.site.title}</h1>
   <ul class="plain-islands">${Object.entries(islands).map(
-    ([id, c]) => html`<li><a href="/${id}/">${c.title}</a> <em>${c.kicker}</em>${slot(ctx, `world.islands.${id}.blurb`, { className: 'plain-summary' })}</li>`,
+    ([id, c]) => html`<li><a href="${c.page ?? `/${id}/`}">${c.title}</a> <em>${c.kicker}</em>${slot(ctx, `world.islands.${id}.blurb`, { className: 'plain-summary' })}</li>`,
   )}</ul>
 </section>`,
 )}`,
@@ -202,6 +203,15 @@ ${plainPage(ctx, id, islandCard(ctx, id))}`,
   };
 }
 
+/** The Notes tab's "In the Gazette": posts and telegrams that name the project ("Connected to"). */
+function connectedList(list) {
+  if (!list.length) return '';
+  return html`<section class="plain-connected" aria-label="In the Gazette">
+  <h3>In the Gazette</h3>
+  <ul>${list.map((c) => html`<li><a href="${c.href}">${c.title}</a> <em>${c.kind} · ${c.date}</em></li>`)}</ul>
+</section>`;
+}
+
 export function projectPage(slug, tab) {
   return (ctx) => {
     const p = projectList(ctx.content).find((q) => q.slug === slug);
@@ -213,7 +223,7 @@ export function projectPage(slug, tab) {
       story: html`${slot(ctx, id('story'))}${slot(ctx, id('audience'))}${link}`,
       shots: html`${slot(ctx, id('shots'))}`,
       built: html`${p.stack && html`<ul class="plain-stack" aria-label="Stack">${p.stack.map((s) => html`<li>${s}</li>`)}</ul>`}${slot(ctx, id('built'))}`,
-      notes: html`${slot(ctx, id('notes'))}`,
+      notes: html`${slot(ctx, id('notes'))}${connectedList(connectedTo(ctx, slug))}`,
     };
     return {
       title: tab.path ? `${p.name}: ${tab.label}` : p.name,
