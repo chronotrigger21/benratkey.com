@@ -26,3 +26,12 @@ Two prototypes of 02, each with three more trees nearer the front. Everything el
 
 4. **The walk home, with firs** (`04-the-walk-home-firs`): a tall fir and a young one in the front-left corner, and a fir in front of the owl's fence. The palette stays as it is.
 5. **The walk home, with autumn trees** (`05-the-walk-home-autumn`): two of the game's round autumn trees (pumpkin, rust and mustard crowns) at the front left and front right, and a third birch rising behind the owl's fence. Warmer.
+
+## Ben's verdict on round 2 (2026-12-11, verbatim)
+
+> mosswick/04-the-walk-home-firs The walk home, with firs: ★ - We'll go with the firs. Let's lock this in; confirmed as the final design for the Mosswick pop-up display.
+> mosswick/05-the-walk-home-autumn The walk home, with autumn trees: ✗
+
+## Approved (2026-12-11)
+
+04, the walk home with firs, is Mosswick's pop-up: `site/world/popup/models/mosswick.js` (copied from `sketches/popups/mosswick/04-the-walk-home-firs/model.js`), named by `popup: mosswick` in `content/projects/mosswick.yaml`. It reached staging with this commit. The concept folders stay as they are. The palette stocks added in round 1 (`loam`, `pumpkin`, `mustard`, `rust`, `peach`, `apricot`, `sienna`) stay in `site/world/palette.js`; the final model uses `loam`, `pumpkin`, `mustard`, `rust`, `peach`, `apricot` and `sienna`.

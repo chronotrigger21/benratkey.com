@@ -4,6 +4,7 @@
 name: Mosswick
 landmark: mushroom   # the model on its plot (site/world/geometry.js PROPS)
 label: Mosswick   # its label on the island
+popup: mosswick   # its pop-up model: site/world/popup/models/mosswick.js (Ben approved it on 2026-12-11)
 added: 2026-10-05T19:41      # only the order counts: it decides which plots are free when the project arrives. Never shown.
 url: https://mosswick.benratkey.com
 stack: [Preact, Vite, TypeScript, Node API, SQLite, PWA]
