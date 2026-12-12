@@ -77,6 +77,20 @@
   "pieces": 3
  },
  {
+  "id": "monoco/04-the-lighthouse-2",
+  "project": "monoco",
+  "name": "04-the-lighthouse-2",
+  "title": "The lighthouse, warm accents",
+  "pieces": 5
+ },
+ {
+  "id": "monoco/05-the-lighthouse-3",
+  "project": "monoco",
+  "name": "05-the-lighthouse-3",
+  "title": "The lighthouse, night blue",
+  "pieces": 5
+ },
+ {
   "id": "mosswick/00-r3-06-mushroom-house",
   "project": "mosswick",
   "name": "00-r3-06-mushroom-house",

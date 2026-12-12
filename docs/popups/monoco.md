@@ -19,3 +19,16 @@ Three concepts, `sketches/popups/monoco/01-*` to `03-*`, each a different readin
 1. **The control room** (`01-the-control-room`): the hub. A gold-on-black room run from one place: a wall board of today's tasks, a console, and the AI agents carrying cards in.
 2. **The lighthouse** (`02-the-lighthouse`): independence and a light you can trust. A keeper's island at night, its own light, its own garden, its own boat.
 3. **The bonsai** (`03-the-bonsai`): customization and growth. One tree shaped by hand over months, gold leaf on black lacquer, with the stages of its growth in a row in front.
+
+## Ben's verdict on round 1 (2026-12-12, verbatim)
+
+> monoco/01-the-control-room The control room: ? - This is a strong concept, but I just love the look and feel of the lighthouse so much that I have to choose that design direction over the control room.
+> monoco/02-the-lighthouse The lighthouse: ★ - Absolutely love this. It conveys important things about Monoco in a subtle way, and it's a truly beautiful pop-up display. This is the design to go with. Just a few relatively minor refinements and clean-up: moon overlaps with the gold arch at the top, moving the moon down slightly would solve this. twinkle star on the upper right edge also overlaps the gold arch, moving it just a bit to the right would fix. The lampposts by the dock don't read clearly; they disappear into the darkness. Overall there is a lot of the black/onyx, which is fitting to allow the lighthouse to "shine", but it does make the whole display appear a little flat and monotone. Can we experiment with adding more color(s) without overdoing it? Not looking for a rainbow or an explosion of colors, just a little more variety to ensure the pop-up elements read clearly to the viewer and contrast sufficiently against the dark backdrop. There are some gold dots above the building's chimney that could be chimney smoke or could be stars; let's clarify this one way or the other. Move boat slightly so the top of the mast and its pennant do not intersect with the shoreline; adjust placement of wave/water ripples as needed to accomodate.
+> monoco/03-the-bonsai The bonsai: ✗ - This is a lovely concept, however: It conveys the highly-customized and gradually-built nature of Monoco but not the other concepts. Strike this one.
+
+## Round 2 (2026-12-12)
+
+The lighthouse, refined. Both concepts take every clean-up (the moon, the arch star, the lamps, the chimney: made smoke, the boat and its waves) and try more colour two ways, so Ben can pick a direction or a mix. The colours sit in one `PAL` list at the top of each model. The kit gained two stocks: `harbor` (a deep blue-green sea) and `night` (a night-blue sky).
+
+1. **Warm accents** (`04-the-lighthouse-2`): the black sky and land stay; a blue-green sea with cream foam, an oxblood roof, a green door, flower boxes, an olive lawn, moss, an oxblood hull.
+2. **Night blue** (`05-the-lighthouse-3`): a night-blue sky, olive land, a whitewashed cottage with a charcoal roof and an oxblood door, grey smoke.

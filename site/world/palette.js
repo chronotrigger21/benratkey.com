@@ -26,6 +26,10 @@ export const MATS = {
   onyx:      { top: '#2c2a27', lo: '#121110', hi: '#252320' },
   gold:      { top: '#c9a84c', lo: '#7a6428', hi: '#b8973f' },
   goldLight: { emit: '#e8c55e' },
+  // Monoco round 2 (2026-12-12): a deep blue-green sea and a night-blue sky, for a little colour
+  // against the black.
+  harbor:    { top: '#5b8aa0', lo: '#284452', hi: '#6c9bb0' },
+  night:     { top: '#3d4d75', lo: '#1a2238', hi: '#35446a' },
 };
 
 export const WATER = {

@@ -1267,10 +1267,12 @@ window.GALLERY = [
   "tryIt": "Look at the phone frame. Open it at about 0.55 to watch the board, the console and the agents stand up in turn.",
   "shortcuts": "The board's rows are bars, not words (pop-ups carry no text). The agents had to stay under the hinge height (every piece lies forward when the folder closes), so they're smaller than I'd like; a third agent wouldn't fit in front of the console.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "n": "This is a strong concept, but I just love the look and feel of the lighthouse so much that I have to choose that design direction over the control room."
+  },
   "shots": {
-   "desktop": "_shots/pop-monoco--01-the-control-room-desktop.jpg?v=1797041529",
-   "phone": "_shots/pop-monoco--01-the-control-room-phone.jpg?v=1797041529"
+   "desktop": "_shots/pop-monoco--01-the-control-room-desktop.jpg?v=1797045534",
+   "phone": "_shots/pop-monoco--01-the-control-room-phone.jpg?v=1797045534"
   }
  },
  {
@@ -1288,10 +1290,13 @@ window.GALLERY = [
   "tryIt": "Check the phone frame: the sky arch reaches nearly to the top of the crop. Open it at about 0.55.",
   "shortcuts": "The beam is a flat gold card, not real light; only the lantern, the windows and the lamps glow. The sea is the kit's slate stock, because there's no dark navy.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "Absolutely love this. It conveys important things about Monoco in a subtle way, and it's a truly beautiful pop-up display. This is the design to go with. Just a few relatively minor refinements and clean-up: moon overlaps with the gold arch at the top, moving the moon down slightly would solve this. twinkle star on the upper right edge also overlaps the gold arch, moving it just a bit to the right would fix. The lampposts by the dock don't read clearly; they disappear into the darkness. Overall there is a lot of the black/onyx, which is fitting to allow the lighthouse to \"shine\", but it does make the whole display appear a little flat and monotone. Can we experiment with adding more color(s) without overdoing it? Not looking for a rainbow or an explosion of colors, just a little more variety to ensure the pop-up elements read clearly to the viewer and contrast sufficiently against the dark backdrop. There are some gold dots above the building's chimney that could be chimney smoke or could be stars; let's clarify this one way or the other. Move boat slightly so the top of the mast and its pennant do not intersect with the shoreline; adjust placement of wave/water ripples as needed to accomodate."
+  },
   "shots": {
-   "desktop": "_shots/pop-monoco--02-the-lighthouse-desktop.jpg?v=1797041533",
-   "phone": "_shots/pop-monoco--02-the-lighthouse-phone.jpg?v=1797041533"
+   "desktop": "_shots/pop-monoco--02-the-lighthouse-desktop.jpg?v=1797045538",
+   "phone": "_shots/pop-monoco--02-the-lighthouse-phone.jpg?v=1797045538"
   }
  },
  {
@@ -1309,10 +1314,55 @@ window.GALLERY = [
   "tryIt": "Compare the four stages with the tree on the stand. Look at the phone frame, and open it at about 0.55.",
   "shortcuts": "The foliage is gold card with a glowing highlight, not leaves. The raked lines are thin, so they almost vanish at phone size.",
   "pages": "",
+  "verdict": {
+   "r": "no",
+   "n": "This is a lovely concept, however: It conveys the highly-customized and gradually-built nature of Monoco but not the other concepts. Strike this one."
+  },
+  "shots": {
+   "desktop": "_shots/pop-monoco--03-the-bonsai-desktop.jpg?v=1797045542",
+   "phone": "_shots/pop-monoco--03-the-bonsai-phone.jpg?v=1797045542"
+  }
+ },
+ {
+  "id": "monoco/04-the-lighthouse-2",
+  "folder": "popups/monoco/04-the-lighthouse-2",
+  "href": "popups/workbench/?c=monoco/04-the-lighthouse-2",
+  "title": "The lighthouse, warm accents",
+  "group": "POP:monoco",
+  "project": "monoco",
+  "projectName": "Monoco",
+  "built": true,
+  "starter": false,
+  "concept": "Round 2: 02 (★) with your clean-ups, plus a first try at more colour that keeps the black. The fixes: the moon moved down clear of the gold arch; no star touches the arch any more (the upper-right one is gone); the lamps at the head of the jetty are taller, with gold posts and bigger lit lanterns; the gold dots over the chimney are now clearly smoke (soft cream puffs), and the stars keep clear of it; the boat moved right and forward, so the mast and pennant sit clear of the shoreline, and the waves keep clear of its hull. The colour: the sky and land stay black; the sea is a deep blue-green with a cream foam line along the shore and a few cream wave crests; the cottage has an oxblood roof, a green door and window boxes of red and ginger flowers, on an olive lawn; moss tufts on the land and the rock; a stepping-stone path; an oxblood hull.",
+  "judge": "Is this enough colour, or still too dark and flat? Does the black sky keep the \"gold on black\" feel you liked? Compare with 05: which direction, or a mix?",
+  "tryIt": "Open 04 and 05 side by side in the workbench, and check the phone frame.",
+  "shortcuts": "Every colour lives in a short list at the top of the model, so mixing 04 and 05 (say, 04's black sky with 05's whitewashed cottage) is a quick change. The sea and the night sky are two new stocks, `harbor` and `night`.",
+  "pages": "",
   "verdict": null,
   "shots": {
-   "desktop": "_shots/pop-monoco--03-the-bonsai-desktop.jpg?v=1797041537",
-   "phone": "_shots/pop-monoco--03-the-bonsai-phone.jpg?v=1797041537"
+   "desktop": "_shots/pop-monoco--04-the-lighthouse-2-desktop.jpg?v=1797045546",
+   "phone": "_shots/pop-monoco--04-the-lighthouse-2-phone.jpg?v=1797045546"
+  }
+ },
+ {
+  "id": "monoco/05-the-lighthouse-3",
+  "folder": "popups/monoco/05-the-lighthouse-3",
+  "href": "popups/workbench/?c=monoco/05-the-lighthouse-3",
+  "title": "The lighthouse, night blue",
+  "group": "POP:monoco",
+  "project": "monoco",
+  "projectName": "Monoco",
+  "built": true,
+  "starter": false,
+  "concept": "Round 2: the same scene and the same clean-ups as 04 (the moon, the stars, the lamps, the chimney smoke, the boat), with a bolder try at colour. The sky turns deep night blue (still the gold arch, gold specks and the cream moon), the land olive green, the sea the same deep blue-green as 04. The cottage is whitewashed cream with a charcoal roof, an oxblood door and flower boxes, so it stands out against the dark. The smoke is grey; the boat keeps 04's oxblood hull. The lighthouse stays gold and black, so it's still the brightest thing in the scene.",
+  "judge": "Does the blue sky lose the Monoco \"gold on black\" feel, or does the gold read even better against it? Is the green land too much? Compare with 04.",
+  "tryIt": "Open 04 and 05 side by side in the workbench, and check the phone frame.",
+  "shortcuts": "As 04: every colour is in the list at the top of the model, so any mix of the two is quick.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-monoco--05-the-lighthouse-3-desktop.jpg?v=1797045550",
+   "phone": "_shots/pop-monoco--05-the-lighthouse-3-phone.jpg?v=1797045550"
   }
  },
  {
