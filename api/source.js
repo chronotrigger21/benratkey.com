@@ -12,6 +12,13 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 export class Conflict extends Error {}
+export class NotSetUp extends Error {}
+
+/** Stands in until GITHUB_TOKEN is set: the API still starts (and logs in); the Copy tab says why it can't load. */
+export function missingSource(what) {
+  const fail = async () => { throw new NotSetUp(`The Copy tab isn’t set up on this server yet (no ${what}).`); };
+  return { name: 'not set up', list: fail, read: fail, write: fail };
+}
 
 /** The SHA git gives a file's contents (what GitHub calls the blob SHA). */
 export const blobSha = (text) => {

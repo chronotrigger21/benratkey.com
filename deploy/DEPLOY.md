@@ -144,7 +144,8 @@ http://masamune:5173/admin/. Saves in local mode change your working tree; nothi
 
 ### First-time setup
 
-Each step changes the VPS or GitHub, so each one needs Ben's OK.
+Each step changes the VPS or GitHub, so each one needs Ben's OK. Steps 1, 2 and 4 to 6 were done on
+2026-12-12 (the nginx site's backup: `/etc/nginx/benratkey-next.bak-2026-12-12`); step 3 is Ben's.
 
 1. **The tree** (from masamune):
    ```
@@ -177,7 +178,10 @@ Each step changes the VPS or GitHub, so each one needs Ben's OK.
      repository access **only `chronotrigger21/benratkey.com`**, permission **Contents: Read and
      write** (Metadata: Read comes with it), an expiry you'll remember to renew.
    - Add both lines to the file: `ssh oracle`, then `nano /var/www/benratkey-api-next/shared/.env`,
-     with `GITHUB_TOKEN=…` and the `ADMIN_PASSWORD_HASH=…` line.
+     with `GITHUB_TOKEN=…` and the `ADMIN_PASSWORD_HASH=…` line. Then `pm2 restart
+     benratkey-api-next` (it reads the file at start).
+   - Until then the API still runs: the login answers "isn't set up" without the hash, and the Copy
+     tab says so without the token.
 
 4. **nginx**: the `location /api/` block in `deploy/nginx-benratkey-next.conf`. Re-copy the site file
    (staging step 4 above), keeping certbot's lines: easiest is to paste the block into

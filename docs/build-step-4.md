@@ -33,7 +33,7 @@ Step 4 of `docs/build-plan.md`. Started 2026-12-11, right after the Memex pop-up
 - **Deploy files** (`deploy/receive-api.sh`, `deploy/ecosystem.config.cjs`,
   `deploy/backup-benratkey-api.sh`, the `location /api/` block in `nginx-benratkey-next.conf`), the
   CI step that ships `api/` with its own key, and the setup steps in `deploy/DEPLOY.md`, "The API
-  (staging)". **Not set up on the VPS yet: that needs Ben's OK.**
+  (staging)". Set up on the VPS on 2026-12-12.
 - Tests: `test/unit/api.test.js` (slots, passwords, the routes, the GitHub client); a smoke test of
   `/admin/` with the API mocked. `npm run dev` passes `/api/` to `npm run api`.
 
@@ -48,8 +48,9 @@ Step 4 of `docs/build-plan.md`. Started 2026-12-11, right after the Memex pop-up
 
 ## Next
 
-1. Ben's OK for the VPS setup (`deploy/DEPLOY.md`, "The API (staging)", steps 1, 2 and 4 to 6), and
-   Ben's two secrets (step 3: the password hash and the GitHub token).
+1. ~~The VPS setup~~ (done 2026-12-12 with Ben's OK: the tree, the settings, nginx's `/api/`, the
+   deploy key, the 08:09 UTC backup). Ben's two secrets remain (`deploy/DEPLOY.md`, "The API
+   (staging)", step 3: the password hash and the GitHub token).
 2. The Telegram tab (later in this step): the 200-word charge, a commit per telegram to
    `content/wire/<year>/`, editing and deleting.
 3. The Wire's build side lands with the Gazette (step 5).

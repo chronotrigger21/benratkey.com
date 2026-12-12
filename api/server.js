@@ -18,7 +18,7 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { createApp } from './app.js';
 import { openDb } from './db.js';
-import { githubSource, localSource } from './source.js';
+import { githubSource, localSource, missingSource } from './source.js';
 
 if (process.env.BR_ENV_FILE) {
   for (const line of readFileSync(process.env.BR_ENV_FILE, 'utf8').split('\n')) {
@@ -33,7 +33,9 @@ const need = (k) => { if (!env[k]) throw new Error(`Set ${k}.`); return env[k]; 
 
 const source = env.CONTENT_SOURCE === 'local'
   ? localSource(env.CONTENT_ROOT || join(import.meta.dirname, '..'))
-  : githubSource({ token: need('GITHUB_TOKEN'), repo: env.GITHUB_REPO || 'chronotrigger21/benratkey.com', branch: env.COPY_BRANCH || 'reboot' });
+  : env.GITHUB_TOKEN
+    ? githubSource({ token: env.GITHUB_TOKEN, repo: env.GITHUB_REPO || 'chronotrigger21/benratkey.com', branch: env.COPY_BRANCH || 'reboot' })
+    : missingSource('GITHUB_TOKEN');
 
 // In dev, with no hash set, the password is "local-dev-password" (the API listens on 127.0.0.1 only).
 const passwordHash = env.ADMIN_PASSWORD_HASH || (dev ? await (await import('./auth.js')).hashPassword('local-dev-password') : '');

@@ -12,7 +12,7 @@
 
 import { sessions as makeSessions, sha256, verifyPassword } from './auth.js';
 import { fileName, findSlots, setSlot, MAX_VALUE } from './slots.js';
-import { Conflict } from './source.js';
+import { Conflict, NotSetUp } from './source.js';
 
 const COOKIE = 'br_admin';
 const MAX_BODY = 64 * 1024;
@@ -147,6 +147,7 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
       await route(req, res);
     } catch (e) {
       if (e instanceof HttpError) return send(res, e.status, { error: e.message });
+      if (e instanceof NotSetUp) return send(res, 503, { error: e.message });
       log(`error: ${e.stack || e}`);
       send(res, 500, { error: 'Something went wrong on the server.' });
     }

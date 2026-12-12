@@ -7,7 +7,7 @@ import { createApp } from '../../api/app.js';
 import { hashPassword, LIMITS, verifyPassword } from '../../api/auth.js';
 import { openDb } from '../../api/db.js';
 import { findSlots, setSlot } from '../../api/slots.js';
-import { blobSha, Conflict, githubSource } from '../../api/source.js';
+import { blobSha, Conflict, githubSource, missingSource } from '../../api/source.js';
 import { parseContent } from '../../tools/prerender/content.mjs';
 
 const root = join(import.meta.dirname, '..', '..');
@@ -200,5 +200,20 @@ describe('the GitHub source', () => {
     expect(calls.at(-1)[2]).toMatchObject({ message: 'msg', sha: 'old', branch: 'reboot' });
     await expect(gh.write('content/site.yaml', 'x', 'older', 'msg')).rejects.toBeInstanceOf(Conflict);
     await expect(gh.read('../secrets.yaml')).rejects.toThrow(/Not a content file/);
+  });
+});
+
+describe('an API without a GitHub token', () => {
+  it('starts, logs in, and says why the Copy tab can’t load', async () => {
+    const app = createApp({ db: openDb(':memory:'), source: missingSource('GITHUB_TOKEN'), config: { env: 'test', origins: ['https://o'], secureCookies: false, trustProxy: false, passwordHash: await hashPassword('another long password here'), ipSalt: 's' } });
+    const server = createServer(app);
+    await new Promise((r) => server.listen(0, '127.0.0.1', r));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const login = await fetch(`${base}/api/admin/login`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://o' }, body: JSON.stringify({ password: 'another long password here' }) });
+    const cookie = login.headers.get('set-cookie').split(';')[0];
+    const res = await fetch(`${base}/api/admin/copy`, { headers: { Cookie: cookie } });
+    expect(res.status).toBe(503);
+    expect((await res.json()).error).toMatch(/GITHUB_TOKEN/);
+    server.close();
   });
 });
