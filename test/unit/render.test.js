@@ -85,7 +85,14 @@ describe('renderSite', () => {
     const staging = renderSite({ content: content(), env: 'staging', build, bootSrc }, assets);
     const prod = renderSite({ content: content('A papercraft world.'), env: 'production', build, bootSrc }, assets);
     for (const p of staging) expect(p.html).toContain('<meta name="robots" content="noindex, nofollow">');
-    for (const p of prod) expect(p.html).not.toContain('noindex');
+    for (const p of prod) if (p.path !== '/admin/') expect(p.html).not.toContain('noindex');
+  });
+  it('never indexes the admin app, and gives it no canonical URL', () => {
+    const prod = renderSite({ content: content('A papercraft world.'), env: 'production', build, bootSrc }, assets);
+    const admin = prod.find((p) => p.path === '/admin/');
+    expect(admin.html).toContain('<meta name="robots" content="noindex, nofollow">');
+    expect(admin.html).not.toContain('rel="canonical"');
+    expect(admin.html).toContain('<link rel="manifest" href="/admin/manifest.webmanifest">');
   });
   it('gives the home page a canonical URL and the 404 none', () => {
     const pages = renderSite({ content: content(), env: 'staging', build, bootSrc }, assets);
@@ -106,7 +113,7 @@ describe('renderSite', () => {
   });
   it('gives every world page its shell and its plain page', () => {
     for (const p of renderSite({ content: content(), env: 'staging', build, bootSrc }, assets)) {
-      if (p.path === '/404.html') continue;
+      if (p.path === '/404.html' || p.path === '/admin/') continue;
       expect(p.html).toContain('<div class="world-shell">');
       expect(p.html).toContain('<div id="plain" class="plain">');
     }
