@@ -114,7 +114,7 @@ If `deploy/receive.sh` changes, copy it to `/var/www/benratkey-next/bin/receive`
 ## The API (staging)
 
 `api/` is a small Node + SQLite service (no framework; `yaml` is its one dependency) for the admin
-app at `/admin/`: the login and the Copy tab, later the Telegram and Guestbook tabs. On the VPS:
+app at `/admin/`: the login and the Copy and Telegram tabs, later the Guestbook tab. On the VPS:
 
 | | Staging |
 |---|---|
@@ -137,6 +137,11 @@ answer within 10 seconds, it switches back. It keeps five releases.
 Ben (the token's owner). That push runs CI, which deploys it to staging in about 3 minutes. If the
 file changed since the page loaded, the save is refused (409) and the app asks Ben to reload. After
 launch, `COPY_BRANCH` and the Save to staging / Publish choice change this (build plan).
+
+**Sending a telegram** works the same way: each send, edit and delete is one commit of one file in
+`content/wire/<year>/` to `COPY_BRANCH`, as Ben, and staging shows it at `/writing/wire/` about 3
+minutes later. It needs nothing new on the VPS: the token's Contents permission covers the tree and
+blob reads and deletes, and nginx already passes `DELETE` through `/api/`.
 
 **Locally:** `npm run api` (local mode: reads and writes `content/` on disk, password
 `local-dev-password`, database in `/tmp`) and `npm run dev`; Vite passes `/api/` through. Then

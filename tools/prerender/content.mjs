@@ -11,6 +11,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import YAML from 'yaml';
+import { loadWire } from './wire.mjs';
 
 const SLOT_COMMENT = /^\s*(required|optional)\s*·\s*(.+?)\s*$/;
 
@@ -54,7 +55,8 @@ function walk(node, path, slots) {
 
 // Loads every .yaml file directly in `dir` (recursing into subfolders).
 // `content.site` is content/site.yaml, `content.pages.home` is
-// content/pages/home.yaml, and so on. `content.slots` holds every slot.
+// content/pages/home.yaml, and so on. `content.slots` holds every slot, and
+// `content.wire` every telegram (content/wire/, see wire.mjs), newest first.
 export function loadContent(dir) {
   const content = { slots: new Map() };
   for (const file of yamlFiles(dir)) {
@@ -64,6 +66,7 @@ export function loadContent(dir) {
     setPath(content, rel.split('/'), data);
     for (const [id, slot] of slots) content.slots.set(id, { ...slot, file: relative(join(dir, '..'), file) });
   }
+  content.wire = loadWire(dir, content.projects);
   return content;
 }
 

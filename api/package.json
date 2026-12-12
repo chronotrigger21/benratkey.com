@@ -2,7 +2,7 @@
   "name": "benratkey-api",
   "version": "0.1.0",
   "private": true,
-  "description": "benratkey.com's small API: the admin login and the Copy tab (later the Guestbook and counters).",
+  "description": "benratkey.com's small API: the admin login, the Copy and Telegram tabs (later the Guestbook and counters).",
   "type": "module",
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",

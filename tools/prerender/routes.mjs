@@ -6,6 +6,7 @@
 
 import { adminPage } from '../../site/pages/admin.mjs';
 import { notFoundPage } from '../../site/pages/not-found.mjs';
+import { wirePage } from '../../site/pages/wire.mjs';
 import { islandPage, overviewPage, projectPage } from '../../site/pages/world.mjs';
 import { TABS, islandIds, projectList } from './world.mjs';
 
@@ -19,6 +20,8 @@ export function routes(content) {
       list.push({ path: `/projects/${p.slug}/${t.path ? `${t.path}/` : ''}`, ...WORLD, page: projectPage(p.slug, t) });
     }
   }
+  // The Wire: a plain stand-in until the Gazette (step 5), so telegrams show on staging.
+  list.push({ path: '/writing/wire/', entry: 'entries/wire.js', page: wirePage });
   // The admin app: logged in, never indexed (robots.txt disallows it too).
   list.push({ path: '/admin/', entry: 'entries/admin.js', page: adminPage });
   // nginx serves this for any path that has no file (error_page 404).

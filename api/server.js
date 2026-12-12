@@ -11,7 +11,7 @@
 //                        or $CONTENT_ROOT/content)
 //   GITHUB_TOKEN         fine-grained token: this repo only, Contents read and write
 //   GITHUB_REPO          default chronotrigger21/benratkey.com
-//   COPY_BRANCH          where saves commit (default reboot until launch)
+//   COPY_BRANCH          where Copy and Telegram saves commit (default reboot until launch)
 
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';

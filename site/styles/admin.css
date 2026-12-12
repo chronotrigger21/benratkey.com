@@ -158,3 +158,61 @@ input[type="password"]:focus-visible, .adm textarea:focus-visible, .adm button:f
 .adm-status { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--forest); }
 .adm-status:empty { display: none; }
 .adm-status.is-error { color: var(--oxblood); font-weight: 500; }
+
+/* ---------- the Telegram tab ---------- */
+
+.adm-compose h1 { margin-bottom: 0.3rem; }
+.adm-tform { display: grid; gap: 0.45rem; }
+.adm-tlabel { margin-top: 0.35rem; font-weight: 600; }
+.adm-tlabel:first-child { margin-top: 0; }
+.adm input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.7rem;
+  border: 1.5px solid var(--kraft-dark);
+  border-radius: 4px;
+  background: #fbf7ee;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.adm input[type="text"]:focus-visible { outline: 2.5px solid var(--lamp); outline-offset: 2px; }
+
+/* the charge: a word count with a thin gauge that fills toward 200 */
+.adm-charge { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--olive); font-variant-numeric: tabular-nums; }
+.adm-charge strong { color: var(--forest); }
+.adm-charge-bar { display: block; height: 4px; border-radius: 2px; background: var(--parchment-deep); overflow: hidden; }
+.adm-charge-fill { display: block; height: 100%; background: var(--forest); }
+.adm-charge[data-over="true"] { color: var(--oxblood); font-weight: 600; }
+.adm-charge[data-over="true"] strong { color: var(--oxblood); }
+.adm-charge[data-over="true"] .adm-charge-fill { background: var(--oxblood); }
+
+.adm-projects { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.35rem 0 0; padding: 0; border: 0; }
+.adm-projects legend { margin-bottom: 0.4rem; padding: 0; font-weight: 600; }
+.adm-pchip {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--kraft-dark);
+  border-radius: 999px;
+  background: var(--parchment);
+  color: var(--forest);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.adm-pchip[aria-pressed="true"] { border-color: var(--forest); background: var(--forest); color: var(--night-cream); }
+
+.adm-tactions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1.1rem; margin-top: 0.4rem; }
+.adm-tactions .adm-path { margin-right: auto; }
+.adm-danger { color: var(--oxblood); }
+.adm-tpreview { margin-top: 0.2rem; }
+.adm-tpreview .adm-note { margin: 0; padding: 0.6rem 0.75rem; border-radius: 4px; background: var(--parchment); font-size: 0.9rem; }
+
+.adm-tlist { display: grid; gap: 1.4rem; margin-top: 0.6rem; }
+.adm-titem { display: grid; gap: 0.3rem; }
+.adm-titem .adm-tform { padding: 1rem; border-radius: 4px; background: var(--kraft-light); box-shadow: 0 1px 0 var(--kraft-dark); }
+.adm-tediting { margin: 0; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oxblood); font-weight: 600; }
+.adm-more { justify-self: center; }
+.adm-broken h2 { margin: 0 0 0.3rem; font-size: 1.1rem; color: var(--oxblood); }
+.adm-bitem { padding: 0.6rem 0; border-top: 1px dashed var(--kraft-dark); }
+.adm-bitem p { margin: 0 0 0.3rem; overflow-wrap: anywhere; }

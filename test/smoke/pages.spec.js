@@ -162,3 +162,84 @@ test('/admin/: logs in, lists the copy slots, saves one', async ({ page }) => {
   // the 403 from the first /me check is expected
   expect(problems.filter((p) => !/403/.test(p))).toEqual([]);
 });
+
+// The Telegram tab (step 4, part 2), with /api/admin/* mocked: the charge, the 200-word limit,
+// the slip preview, then send, edit and delete, each one call.
+test('/admin/#telegram: writes within the charge, sends, edits, deletes', async ({ page }) => {
+  const problems = watch(page);
+  const calls = [];
+  const first = { path: 'content/wire/2026/2026-12-01T0900.md', slug: '2026-12-01T0900', sha: 's1', sent: '2026-12-01T09:00:00-08:00', from: '', edited: null, projects: [], text: 'The first one.', charge: 3, no: 1 };
+  await page.route('**/api/admin/**', async (route) => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    if (path === '/api/admin/me') return json(200, { ok: true, env: 'staging', source: 'github:o/r@reboot', maxValue: 4000 });
+    if (path !== '/api/admin/wire') return json(404, { error: 'Not found.' });
+    if (req.method() === 'GET') return json(200, { telegrams: [first], broken: [], maxWords: 200, maxChars: 2000, maxFrom: 80 });
+    const body = req.postDataJSON();
+    calls.push([req.method(), body]);
+    if (req.method() === 'POST') {
+      return json(201, { commit: 'aaaa1111', telegram: { path: 'content/wire/2026/2026-12-11T1432.md', slug: '2026-12-11T1432', sha: 's2', sent: '2026-12-11T14:32:07-08:00', from: body.from, edited: null, projects: body.projects, text: body.text.trim(), charge: 3 } });
+    }
+    if (req.method() === 'PUT') return json(200, { commit: 'bbbb2222', telegram: { ...first, sha: 's3', text: body.text, charge: 4, edited: '2026-12-11T15:00:00-08:00' } });
+    if (req.method() === 'DELETE') return json(200, { ok: true, commit: 'cccc3333' });
+  });
+  await page.goto('/admin/#telegram');
+  await page.evaluate(() => localStorage.clear());
+  await expect(page.locator('.adm-tab[data-tab="telegram"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.adm-tlist .adm-titem')).toHaveCount(1);
+  await expect(page.locator('.adm-summary')).toHaveText('1 telegram on the wire');
+  await expect(page.locator('#adm-main')).not.toContainText('null');
+
+  const box = page.locator('#tg-new-text');
+  const send = page.locator('.adm-compose button[type="submit"]');
+  await expect(send).toBeDisabled();
+  await box.fill(Array.from({ length: 201 }, (_, i) => `w${i}`).join(' '));
+  await expect(page.locator('.adm-compose .adm-charge')).toHaveAttribute('data-over', 'true');
+  await expect(page.locator('.adm-compose .adm-charge')).toContainText('Charge 201 wds · 1 over the 200-word limit');
+  await expect(send).toBeDisabled();
+
+  await box.fill('Mushrooms after rain.');
+  await expect(page.locator('.adm-compose .adm-charge')).toContainText('Charge 3 wds · 197 left');
+  await page.locator('#tg-new-from').fill('Portland, OR');
+  await page.locator('.adm-pchip', { hasText: 'Mosswick' }).click();
+  const preview = page.locator('.adm-tpreview .slip');
+  await expect(preview.locator('.slip-fields dd').first()).toHaveText('002');
+  await expect(preview.locator('.slip-msg')).toHaveText('Mushrooms after rain.');
+  await expect(preview).toContainText('Connected to Mosswick');
+  // the draft survives a reload
+  await page.reload();
+  await expect(page.locator('#tg-new-text')).toHaveValue('Mushrooms after rain.');
+  await expect(page.locator('.adm-pchip', { hasText: 'Mosswick' })).toHaveAttribute('aria-pressed', 'true');
+
+  await send.click();
+  await expect(page.locator('.adm-compose .adm-status')).toContainText('Sent · No. 002 · commit aaaa111');
+  expect(calls[0][0]).toBe('POST');
+  expect(calls[0][1]).toMatchObject({ text: 'Mushrooms after rain.', from: 'Portland, OR', projects: ['mosswick'] });
+  expect(typeof calls[0][1].timeZone).toBe('string');
+  await expect(page.locator('#tg-new-text')).toHaveValue('');
+  await expect(page.locator('.adm-titem')).toHaveCount(2);
+  await expect(page.locator('.adm-titem').first().locator('.slip-fields dd').first()).toHaveText('002');
+
+  // edit No. 001
+  const old = page.locator('.adm-titem').nth(1);
+  await old.getByRole('button', { name: 'Edit' }).click();
+  const save = old.locator('button[type="submit"]');
+  await expect(save).toBeDisabled(); // nothing changed yet
+  await old.locator('textarea').fill('The very first one.');
+  await save.click();
+  await expect(page.locator('.adm-titem').nth(1).locator('.adm-status')).toHaveText('Saved · commit bbbb222');
+  await expect(page.locator('.adm-titem').nth(1).locator('.slip-foot')).toContainText('Corrected');
+  expect(calls[1]).toEqual(['PUT', { path: first.path, sha: 's1', text: 'The very first one.', from: '', projects: [], timeZone: calls[0][1].timeZone }]);
+
+  // delete No. 001: No. 002 becomes No. 001
+  page.once('dialog', (d) => d.accept());
+  await page.locator('.adm-titem').nth(1).getByRole('button', { name: 'Delete' }).click();
+  await expect(page.locator('.adm-titem')).toHaveCount(1);
+  expect(calls[2]).toEqual(['DELETE', { path: first.path, sha: 's3' }]);
+  await expect(page.locator('.adm-titem .slip-fields dd').first()).toHaveText('001');
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow, 'page scrolls sideways').toBeLessThanOrEqual(0);
+  expect(problems).toEqual([]);
+});

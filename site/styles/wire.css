@@ -1,0 +1,105 @@
+/* Telegram slips, after r3-02's Wire: a cream form with oxblood rules and a word charge. Shared by
+   the Wire's stand-in page and the admin app's Telegram tab (its preview and its list). No motion. */
+
+.slips { display: grid; gap: 1.25rem; }
+
+.slip {
+  position: relative;
+  padding: 0.9rem clamp(0.8rem, 3vw, 1.35rem) 1rem;
+  background: #f6eedb;
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 12px 24px -14px var(--card-shadow);
+}
+.slips .slip:nth-child(odd) { rotate: -0.3deg; }
+.slips .slip:nth-child(even) { rotate: 0.25deg; }
+
+.slip-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--oxblood);
+}
+.slip-brand {
+  color: var(--oxblood);
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transform: scaleX(1.25);
+  transform-origin: left;
+}
+.slip-co {
+  color: var(--oxblood);
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.16em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.slip-fields {
+  display: grid;
+  grid-template-columns: 0.6fr 0.8fr 1.7fr;
+  margin: 0;
+  border-bottom: 1px solid var(--oxblood);
+}
+.slip-fields:has(.slip-from) { grid-template-columns: 0.6fr 0.8fr 1.7fr 1.2fr; }
+.slip-fields > div {
+  min-width: 0;
+  padding: 0.25rem 0.4rem 0.2rem;
+  border-right: 1px solid rgba(122, 46, 40, 0.4);
+}
+.slip-fields > div:first-child { padding-left: 0; }
+.slip-fields > div:last-child { border-right: 0; }
+.slip-fields dt {
+  color: var(--oxblood);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.slip-fields dd {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* phones: the place line drops to its own row rather than squeezing the time */
+@media (max-width: 30rem) {
+  .slip-fields:has(.slip-from) { grid-template-columns: 0.6fr 0.8fr 1.7fr; }
+  .slip-fields .slip-from { grid-column: 1 / -1; padding-left: 0; border-top: 1px solid rgba(122, 46, 40, 0.4); border-right: 0; }
+}
+
+.slip-msg {
+  margin: 0.8rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.slip-msg a { color: var(--oxblood); }
+.slip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.7rem 0 0;
+  color: var(--oxblood);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.slip-foot a { color: inherit; }
+
+.wire-page .wire-standin { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--olive); }
+.wire-page .wire-count { margin: 0 0 1rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); }

@@ -50,9 +50,16 @@ export function prerenderDev() {
     apply: 'serve',
     configureServer(server) {
       server.watcher.add(contentDir);
-      server.watcher.on('change', (file) => {
-        if (file.startsWith(contentDir)) server.ws.send({ type: 'full-reload' });
-      });
+      const reload = (file) => {
+        if (!file.startsWith(contentDir)) return;
+        // A telegram shows only on the Wire's page: reload just that one, so a send from the
+        // admin app (local mode writes content/wire/) doesn't reload the admin app under it.
+        if (file.startsWith(join(contentDir, 'wire'))) server.ws.send({ type: 'full-reload', path: '/writing/wire/index.html' });
+        else server.ws.send({ type: 'full-reload' });
+      };
+      server.watcher.on('change', reload);
+      server.watcher.on('add', reload);
+      server.watcher.on('unlink', reload);
 
       // Runs after Vite's own middlewares, so source files and /@vite/* win.
       return () => {

@@ -37,6 +37,49 @@ Step 4 of `docs/build-plan.md`. Started 2026-12-11, right after the Memex pop-up
 - Tests: `test/unit/api.test.js` (slots, passwords, the routes, the GitHub client); a smoke test of
   `/admin/` with the API mocked. `npm run dev` passes `/api/` to `npm run api`.
 
+## Done (part 2: the Telegram tab)
+
+Planned and approved by Ben on 2026-12-11 (all ten choices as proposed), built the same day.
+
+- **`api/telegram-text.js`** (no imports; the admin app bundles it) and **`api/telegram.js`** (adds
+  the file format, with `yaml`): one module for the API, the admin app and the build, so the charge
+  is counted the same way everywhere.
+  - **The charge:** a word is a run of non-space characters with a letter or digit in it, so a link
+    is one word, "well-known" is one, a lone "—" is none. 1 to 200 words, and at most 2,000
+    characters. The place line is one line of up to 80 characters; projects are up to 10 slugs.
+  - **Plain text:** line breaks kept (one blank line at most), bare `http(s)://` links become links
+    at build time, no Markdown.
+  - **The file**, as the plan gives it, plus `edited:` (added by an edit) and `projects:` (the
+    "Connected to" links): `content/wire/<year>/<YYYY-MM-DDTHHMM>.md`, `-2`, `-3`… when a minute is
+    taken. `sent` is the server's clock in the time zone the phone reports, with its offset; the
+    year folder and file name use that local time. An edit keeps `sent` and the file name.
+  - **Numbers** run in order of `sent` (the moment, across zones and years; ties by file name),
+    from 1, worked out every time: deleting a telegram moves the later ones down. Links use the
+    file name, never the number.
+- **The API:** `GET/POST/PUT/DELETE /api/admin/wire`, behind the login (403 `login: true`, never
+  401) and the Origin check. Each send, edit and delete is one commit to `COPY_BRANCH` (`reboot`):
+  `Telegram: 2026-12-11T1432`, `Telegram (edited): …`, `Telegram (deleted): …`. A stale edit or
+  delete is a 409; an edit that changes nothing commits nothing. Files that don't parse are listed
+  apart, so they can be deleted from the tab. On GitHub the list costs two calls (content/'s
+  listing gives wire/'s tree SHA, then one recursive tree), and file texts are cached in memory by
+  blob SHA, so a long Wire costs one call per new or changed telegram.
+- **The Telegram tab:** the text box with the live charge and a gauge (red and Send disabled over
+  200), the place line (it remembers the last one), project chips, and a live preview of the slip
+  (r3-02's form: No., charge, filed, from). The draft is kept in localStorage until it's sent.
+  Below: every telegram as its slip, newest 30 first, with Edit (in place) and Delete (confirms,
+  and says later numbers move down). After each change the list renumbers locally, with no reload.
+- **The build:** `tools/prerender/wire.mjs` loads `content/wire/**` into `content.wire` (through
+  `loadContent`), numbered and charged. **A bad file stops the build** in every environment: broken
+  front matter, an unknown field, a file name that doesn't match `sent`, a charge over 200, or an
+  unknown project. `build.json` counts the telegrams.
+- **`/writing/wire/`:** a plain stand-in page (the slips, newest first) so telegrams show on
+  staging about 3 minutes after they're sent. Step 5 replaces it with the Gazette's Wire page.
+- In dev, a change under `content/wire/` reloads only `/writing/wire/`, not the admin app.
+- Tests: `test/unit/telegram.test.js` (the charge, links, times across DST and odd offsets, the
+  file, numbering, the build's loader, the stand-in page, every route, both sources); a smoke test
+  of the tab with the API mocked (the limit, the preview, the draft surviving a reload, send, edit,
+  delete). Run end to end locally against the real API in local mode too.
+
 ## Choices made on the way
 
 - The API ships separately from the static site (its own tarball, key and forced command), so the
@@ -51,6 +94,7 @@ Step 4 of `docs/build-plan.md`. Started 2026-12-11, right after the Memex pop-up
 1. ~~The VPS setup~~ (done 2026-12-12 with Ben's OK: the tree, the settings, nginx's `/api/`, the
    deploy key, the 08:09 UTC backup). Ben's two secrets remain (`deploy/DEPLOY.md`, "The API
    (staging)", step 3: the password hash and the GitHub token).
-2. The Telegram tab (later in this step): the 200-word charge, a commit per telegram to
-   `content/wire/<year>/`, editing and deleting.
-3. The Wire's build side lands with the Gazette (step 5).
+2. ~~The Telegram tab~~ (done 2026-12-11, part 2 above).
+3. The Wire's real pages land with the Gazette (step 5), from `content.wire`, replacing the
+   `/writing/wire/` stand-in. "Connected to" in a project's Notes tab comes with them.
+4. The nightly SQLite backup is already running (part 1's VPS setup).

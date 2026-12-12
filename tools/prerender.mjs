@@ -57,7 +57,7 @@ writeFileSync(join(dist, 'robots.txt'), robotsTxt(env));
 // one path outside basic auth.
 writeFileSync(
   join(dist, 'build.json'),
-  `${JSON.stringify({ ...build, env, paths: pages.map((p) => p.path) }, null, 2)}\n`,
+  `${JSON.stringify({ ...build, env, telegrams: content.wire.length, paths: pages.map((p) => p.path) }, null, 2)}\n`,
 );
 // The manifest is only for this script; don't publish it.
 rmSync(join(dist, '.vite'), { recursive: true, force: true });

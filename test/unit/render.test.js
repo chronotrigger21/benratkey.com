@@ -113,7 +113,7 @@ describe('renderSite', () => {
   });
   it('gives every world page its shell and its plain page', () => {
     for (const p of renderSite({ content: content(), env: 'staging', build, bootSrc }, assets)) {
-      if (p.path === '/404.html' || p.path === '/admin/') continue;
+      if (['/404.html', '/admin/', '/writing/wire/'].includes(p.path)) continue;
       expect(p.html).toContain('<div class="world-shell">');
       expect(p.html).toContain('<div id="plain" class="plain">');
     }

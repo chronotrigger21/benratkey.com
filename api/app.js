@@ -6,13 +6,21 @@
 //   GET  /api/admin/me        200 when logged in, 403 { login: true } when not
 //   GET  /api/admin/copy      every content file's copy slots, with each file's SHA
 //   PUT  /api/admin/copy      { file, key, value, sha } -> commits that one value (409 if the file changed)
+//   GET  /api/admin/wire      every telegram, newest first, numbered, with its charge
+//   POST /api/admin/wire      { text, from, projects, timeZone } -> commits a new telegram
+//   PUT  /api/admin/wire      { path, sha, text, from, projects, timeZone } -> commits an edit (409 if it changed)
+//   DELETE /api/admin/wire    { path, sha } -> commits its deletion (409 if it changed)
 //
 // State-changing requests must come from the site's own origin (with the SameSite=Strict cookie,
 // that rules out cross-site requests).
 
 import { sessions as makeSessions, sha256, verifyPassword } from './auth.js';
 import { fileName, findSlots, setSlot, MAX_VALUE } from './slots.js';
-import { Conflict, NotSetUp } from './source.js';
+import { Conflict, isContentFile, NotFound, NotSetUp } from './source.js';
+import {
+  checkTelegram, formatTelegram, localStamp, MAX_CHARS, MAX_FROM, MAX_WORDS, numberTelegrams, parseTelegram,
+  readTelegram, TelegramError, telegramPath, telegramSlug, validTimeZone,
+} from './telegram.js';
 
 const COOKIE = 'br_admin';
 const MAX_BODY = 64 * 1024;
@@ -65,6 +73,18 @@ function fileTitle(file, text) {
 function fileSlots(file, text) {
   return findSlots(text).map((s) => ({ id: `${fileId(file)}.${s.key.join('.')}`, key: s.key, required: s.required, prompt: s.prompt, value: s.value }));
 }
+
+/** Runs fn over items, `limit` at a time, keeping their order. */
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); }
+  }));
+  return out;
+}
+
+const CHANGED = 'This telegram changed since you opened it (or it was deleted). Reload to see the latest, then try again.';
 
 /**
  * deps: { db, source, config: { env, origins: [..], secureCookies, trustProxy, passwordHash, ipSalt },
@@ -124,7 +144,7 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
 
     if (path === '/api/admin/copy' && method === 'PUT') {
       const { file, key, value, sha } = await readJson(req);
-      if (typeof file !== 'string' || !Array.isArray(key) || !key.every((k) => typeof k === 'string') || typeof value !== 'string' || typeof sha !== 'string') {
+      if (typeof file !== 'string' || !isContentFile(file) || !Array.isArray(key) || !key.every((k) => typeof k === 'string') || typeof value !== 'string' || typeof sha !== 'string') {
         throw new HttpError(400, 'Send file, key, value and sha.');
       }
       const now = await source.read(file);
@@ -143,7 +163,93 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
       }
     }
 
+    if (path === '/api/admin/wire') return wire(req, res, method);
+
     throw new HttpError(404, 'Not found.');
+  }
+
+  // ---------- the Telegram tab ----------
+
+  /** Every telegram on the branch: the good ones numbered, newest first; broken files listed apart. */
+  async function wireList() {
+    const files = await source.listWire();
+    const read = await mapLimit(files, 8, async (f) => {
+      const text = await source.readBlob(f.path, f.sha);
+      try { return { ...readTelegram(f.path, text), sha: f.sha }; } catch (e) { return { path: f.path, slug: telegramSlug(f.path), sha: f.sha, broken: e.message }; }
+    });
+    return { telegrams: numberTelegrams(read.filter((t) => !t.broken)), broken: read.filter((t) => t.broken) };
+  }
+
+  const zoneOf = (body) => (validTimeZone(body.timeZone) ? body.timeZone : 'UTC');
+  const checked = (body) => { try { return checkTelegram(body); } catch (e) { if (e instanceof TelegramError) throw new HttpError(422, e.message); throw e; } };
+  const pathOf = (body) => {
+    if (typeof body.path !== 'string' || !telegramSlug(body.path) || typeof body.sha !== 'string') throw new HttpError(400, 'Send the telegram’s path and sha.');
+    return body.path;
+  };
+
+  async function wire(req, res, method) {
+    if (method === 'GET') {
+      return send(res, 200, { ...(await wireList()), maxWords: MAX_WORDS, maxChars: MAX_CHARS, maxFrom: MAX_FROM });
+    }
+
+    if (method === 'POST') {
+      const body = await readJson(req);
+      const t = checked(body);
+      const sent = localStamp(now(), zoneOf(body));
+      const taken = new Set((await source.listWire()).map((f) => f.path));
+      let n = 1;
+      while (taken.has(telegramPath(sent, n))) n++;
+      const file = telegramPath(sent, n);
+      const text = formatTelegram({ sent, ...t });
+      const slug = telegramSlug(file);
+      try {
+        const saved = await source.write(file, text, null, `Telegram: ${slug}\n\nSent from the admin app's Telegram tab.`);
+        log(`telegram ${slug}${saved.commit ? ` (${saved.commit.slice(0, 7)})` : ''}`);
+        return send(res, 201, { telegram: { ...readTelegram(file, text), sha: saved.sha }, commit: saved.commit });
+      } catch (e) {
+        if (e instanceof Conflict) throw new HttpError(409, 'Another telegram took this minute’s file name. Send it again.');
+        throw e;
+      }
+    }
+
+    if (method === 'PUT') {
+      const body = await readJson(req);
+      const file = pathOf(body);
+      const t = checked(body);
+      let current;
+      try { current = await source.read(file); } catch (e) { if (e instanceof NotFound) throw new HttpError(409, CHANGED); throw e; }
+      if (current.sha !== body.sha) throw new HttpError(409, CHANGED);
+      let old;
+      try { old = parseTelegram(current.text); } catch (e) { throw new HttpError(422, `This file is broken (${e.message}). Fix it in git, or delete it.`); }
+      const unchanged = old.text === t.text && old.from === t.from && old.projects.join() === t.projects.join();
+      if (unchanged) return send(res, 200, { telegram: { ...readTelegram(file, current.text), sha: current.sha }, commit: null, unchanged: true });
+      const text = formatTelegram({ sent: old.sent, edited: localStamp(now(), zoneOf(body)), ...t });
+      const slug = telegramSlug(file);
+      try {
+        const saved = await source.write(file, text, body.sha, `Telegram (edited): ${slug}\n\nEdited in the admin app's Telegram tab.`);
+        log(`telegram edited ${slug}${saved.commit ? ` (${saved.commit.slice(0, 7)})` : ''}`);
+        return send(res, 200, { telegram: { ...readTelegram(file, text), sha: saved.sha }, commit: saved.commit });
+      } catch (e) {
+        if (e instanceof Conflict) throw new HttpError(409, CHANGED);
+        throw e;
+      }
+    }
+
+    if (method === 'DELETE') {
+      const body = await readJson(req);
+      const file = pathOf(body);
+      const slug = telegramSlug(file);
+      try {
+        const saved = await source.remove(file, body.sha, `Telegram (deleted): ${slug}\n\nDeleted in the admin app's Telegram tab.`);
+        log(`telegram deleted ${slug}${saved.commit ? ` (${saved.commit.slice(0, 7)})` : ''}`);
+        return send(res, 200, { ok: true, commit: saved.commit });
+      } catch (e) {
+        if (e instanceof Conflict) throw new HttpError(409, CHANGED);
+        throw e;
+      }
+    }
+
+    throw new HttpError(405, 'Not allowed.');
   }
 
   return async function handle(req, res) {
@@ -152,6 +258,7 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
     } catch (e) {
       if (e instanceof HttpError) return send(res, e.status, { error: e.message, ...e.extra });
       if (e instanceof NotSetUp) return send(res, 503, { error: e.message });
+      if (e instanceof NotFound) return send(res, 404, { error: 'That file doesn’t exist on this branch.' });
       log(`error: ${e.stack || e}`);
       send(res, 500, { error: 'Something went wrong on the server.' });
     }
