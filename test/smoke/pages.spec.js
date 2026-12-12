@@ -104,6 +104,16 @@ test('Monoco opens its pop-up folder', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+// Hard 17's pop-up (approved 2026-12-12) opens and builds without errors.
+test('Hard 17 opens its pop-up folder', async ({ page }) => {
+  test.setTimeout(90000);
+  const problems = watch(page);
+  await page.goto('/projects/hard-17/');
+  await page.waitForFunction(() => window.__popup && document.querySelector('.pf.opened'), null, { timeout: 30000 });
+  expect(await page.evaluate(() => window.__popup.state().pieces)).toBe(4);
+  expect(problems).toEqual([]);
+});
+
 // Mosswick's pop-up (approved 2026-12-11) opens and builds without errors.
 test('Mosswick opens its pop-up folder', async ({ page }) => {
   test.setTimeout(90000);
@@ -133,7 +143,7 @@ test('a project with a pop-up opens the pop-up folder: tabs, a screenshot, back'
   // slow under SwiftShader, but it must finish (r3-06's phone close could stall forever)
   await expect(page.locator('.pf')).toBeHidden({ timeout: 75000 });
   // a project without a model still opens the plain kraft folder
-  await page.locator('#panel .items .item', { hasText: 'Hard 17' }).first().click();
+  await page.locator('#panel .items .item', { hasText: 'Lumiere' }).first().click();
   await expect(page.locator('.mx')).toBeVisible();
   expect(problems).toEqual([]);
 });

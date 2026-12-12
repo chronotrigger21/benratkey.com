@@ -1159,10 +1159,34 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the wall and lamps, then the dealer's cards, then the hand. Dev mode. Scroll the phone frame.",
   "shortcuts": "The cards stop a little short of 3×: larger cards would either hide the dealer's behind the player's, or fold past the page's edge when the folder closes (a card can be no taller than its distance from the front edge). The dealer's cards sit just in front of the wall, so their tops overlap its lower edge.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "Excellent work. Only one final adjustment: shift the \"H17\" frame downward just a tiny bit so that it doesn't bump against the thin gold trim bordering the dark backdrop. With that change, we should have the final version of this pop-up display."
+  },
   "shots": {
    "desktop": "_shots/pop-hard-17--04-the-table-2-desktop.jpg?v=1797085804",
    "phone": "_shots/pop-hard-17--04-the-table-2-phone.jpg?v=1797085804"
+  }
+ },
+ {
+  "id": "hard-17/05-the-table-3",
+  "folder": "popups/hard-17/05-the-table-3",
+  "href": "popups/workbench/?c=hard-17/05-the-table-3",
+  "title": "The table, final",
+  "group": "POP:hard-17",
+  "project": "hard-17",
+  "projectName": "Hard 17",
+  "built": true,
+  "starter": false,
+  "concept": "04, the table stripped down (★), with Ben's one last adjustment: the H17 sign moves down 8 units, so its gold frame clears the thin gold trim round the wall instead of touching it. Everything else is 04 unchanged.",
+  "judge": "Does the frame sit clear of the trim now?",
+  "tryIt": "The Open slider and Play. Dev mode. Scroll the phone frame.",
+  "shortcuts": "None beyond 04's.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-hard-17--05-the-table-3-desktop.jpg?v=1797104399",
+   "phone": "_shots/pop-hard-17--05-the-table-3-phone.jpg?v=1797104399"
   }
  },
  {

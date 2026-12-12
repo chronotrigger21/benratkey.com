@@ -23,3 +23,11 @@ Three concepts, `sketches/popups/hard-17/01-*` to `03-*`:
 ## Round 2 (2026-12-12)
 
 One concept, `04-the-table-2`: 01 with every change Ben listed. The table is the ground itself (a custom ground: the felt's top is `groundZ`, so the cards stand on it), the carpet, sconces, strategy card and everything else on the tabletop are gone, the lamps hang further apart (±138, from ±86), and the H17 letters are centred in the frame by their measured bounds. The cards are a little over twice 01's size: much larger, and either the player's cards hide the dealer's or they fold past the page's front edge when the folder closes.
+
+## Ben's verdict on round 2 (2026-12-12, verbatim)
+
+> hard-17/04-the-table-2 The table, stripped down: ★ - Excellent work. Only one final adjustment: shift the "H17" frame downward just a tiny bit so that it doesn't bump against the thin gold trim bordering the dark backdrop. With that change, we should have the final version of this pop-up display.
+
+## Round 3 and approval (2026-12-12)
+
+One concept, `05-the-table-3`: 04 with the sign 8 units lower, its frame now clear of the trim. Ben said that change would make it final, so it went straight in: 05 is Hard 17's pop-up, `site/world/popup/models/hard-17.js` (copied from `sketches/popups/hard-17/05-the-table-3/model.js`), named by `popup: hard-17` in `content/projects/hard-17.yaml`. It reached staging with this commit. The concept folders stay as they are. Of the round 1 stocks, the final model uses `felt`, `feltDark`, `ivory`, `navy`, `scarlet` and `emerald`; `cobalt` and `violet` were for 02's and 03's charts, and stay in `site/world/palette.js` with the rest.

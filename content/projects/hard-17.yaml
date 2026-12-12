@@ -4,6 +4,7 @@
 name: Hard 17
 landmark: cards   # the model on its plot (site/world/geometry.js PROPS)
 label: Hard 17   # its label on the island
+popup: hard-17   # its pop-up model: site/world/popup/models/hard-17.js (Ben approved it on 2026-12-12)
 added: 2026-03-10      # only the order counts: it decides which plots are free when the project arrives. Never shown.
 url: https://hard17.benratkey.com
 stack: [Express, PostgreSQL, React, Vite, PWA]
