@@ -1,0 +1,15 @@
+# Hard 17: Ben's notes for its pop-up
+
+Ben's notes for the Hard 17 pop-up design loop (step 1 of the loop, `docs/build-plan.md` "Projects and pop-ups"), 2026-12-11, verbatim. Notes for Claude, never site copy.
+
+> For Hard 17, take a look at the repo firsthand to understand the project for yourself. It's a web app for training blackjack basic strategy using spaced repetition to study challenging hands. No betting, no full blackjack gameplay, just drilling basic strategy for memorization. Like Mosswick, I expect the pop-up display to be relatively straightforward for this one because there isn't anything too abstract about it. Here's a messy brain-dump of associations, ideas, words, concepts to draw from: blackjack table, green felt, deck of cards, memorization, basic strategy chart, practice, casino, poker chips.
+
+## Round 1 (2026-12-11)
+
+Claude read the repo (`CLAUDE.md`, the strategy chart, the client's components and colours) and ran the client locally against a mocked API with demo data (the drill, a wrong answer's feedback, the progress screens) before drawing. The kit gained eight stocks for this loop, from the app's own colours (`site/world/palette.js`): `felt`, `feltDark` (its #0d2818 shell), `ivory` (card white), `navy` (the card back), `scarlet`, and the action buttons `cobalt` (hit), `emerald` (double) and `violet` (split); stand uses the existing `pumpkin`. Add-only, so nothing earlier changes.
+
+Three concepts, `sketches/popups/hard-17/01-*` to `03-*`:
+
+1. **The table** (`01-the-table`): the casino. A blackjack table from the player's seat, with the betting spots left empty, the dealer's ace against the player's hard 17, a strategy card at the corner, and the H17 sign on the card room's wall.
+2. **The chart** (`02-the-chart`): the knowledge. The app's whole chart (all 280 hands) as a board, the cell for hard 17 against an ace ringed in gold, the drill dealing that hand in front, and the five answers as chips, the right one stepped forward.
+3. **The card file** (`03-the-card-file`): the memorising. A desk at night with a card file sorted by the app's four statuses, the due hand pulled out as a flash card, the chart, progress and a spaced-out calendar on the wall, and the phone on the drill.

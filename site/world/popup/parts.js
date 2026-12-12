@@ -16,7 +16,8 @@
 // Card stocks (`mat`) are the world's: palette.js MATS (meadow, sand, forest, moss, olive, kraft,
 // kraftDark, parchment, cream, slate, charcoal, oxblood, lamp, ..., and the pop-up-only onyx, gold,
 // goldLight, harbor and night, added 2026-12-12; loam, pumpkin, mustard, rust, peach, apricot and sienna
-// for Mosswick, 2026-12-11).
+// for Mosswick, 2026-12-11; felt, feltDark, ivory, navy, scarlet, cobalt, emerald and violet for
+// Hard 17, 2026-12-11).
 import { slab, deco, lay, rect, circle, arch, dome, conifer, roundTree, T, DECO } from './kit.js';
 import { boxParts } from './rig.js';
 import { rng } from '../geometry.js';

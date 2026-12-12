@@ -1073,6 +1073,69 @@ window.GALLERY = [
   }
  },
  {
+  "id": "hard-17/01-the-table",
+  "folder": "popups/hard-17/01-the-table",
+  "href": "popups/workbench/?c=hard-17/01-the-table",
+  "title": "The table",
+  "group": "POP:hard-17",
+  "project": "hard-17",
+  "projectName": "Hard 17",
+  "built": true,
+  "starter": false,
+  "concept": "The casino, from the player's seat. A blackjack table glued to the card room's carpet: green felt in a padded rail, the gold printing (two arcs with the suits along them where casinos print their rules), and the five betting spots, left empty, because Hard 17 has no betting. The dealer's chip tray, the shoe and the discard holder stand on the far edge. The dealer shows an ace with the hole card face down (the app's navy back with its gold border), and the player holds a hard 17: the app's namesake, and one of its edge cases (with the dealer hitting soft 17, hard 17 against an ace is a surrender). A basic strategy card stands at the table's corner, the real hard chart in the app's colours, the way casinos let you keep one at the table. On the wall: the app's icon as a sign (white H17 on felt, in a gold frame), two green banker's lamps and two sconces.",
+  "judge": "Does it read as a blackjack table at a glance? Is a table the right picture for an app that isn't a game? Do the empty spots read as \"no betting\", or just as decoration?",
+  "tryIt": "The Open slider and Play: the wall, then the lamps, the tray, shoe and discards, the dealer's cards, the hand, and the strategy card last. Dev mode. Scroll the phone frame.",
+  "shortcuts": "The cards' ranks are told by their pips, as on a real card (no corner numbers: the kit has no lettering). The H17 letters are plain strips, not the app icon's stencil. The felt's printed words (\"Blackjack pays 3 to 2\", \"Insurance\") are left out for the same reason.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-hard-17--01-the-table-desktop.jpg?v=1797061491",
+   "phone": "_shots/pop-hard-17--01-the-table-phone.jpg?v=1797061491"
+  }
+ },
+ {
+  "id": "hard-17/02-the-chart",
+  "folder": "popups/hard-17/02-the-chart",
+  "href": "popups/workbench/?c=hard-17/02-the-chart",
+  "title": "The chart",
+  "group": "POP:hard-17",
+  "project": "hard-17",
+  "projectName": "Hard 17",
+  "built": true,
+  "starter": false,
+  "concept": "The basic strategy chart, the thing Hard 17 exists to put in your head. The app's whole chart stands at the back as a board, taken from its `strategyChart.ts`: hard totals, soft totals and pairs, every one of its 280 hands, coloured with the app's own action buttons (hit blue, stand amber, double green, split purple, surrender red), with a key under the soft totals. The dealer's up cards run along the top as little cards. One cell is ringed in gold: hard 17 against an ace. In front, on the felt, the drill deals that very hand (the dealer's ace and hole card, the player's ten and seven), and the five answers stand as chips on edge, one per button colour; the red one, surrender, the right answer, has stepped forward with a gold glow behind it. A ribbon-spread deck and stacks of chips lie around.",
+  "judge": "Does the chart read as the chart, even without its labels? Is the link between the gold cell, the hand and the forward chip clear? Too much chart, too little casino?",
+  "tryIt": "The Open slider and Play: the board first, then the hands, then the chips. Dev mode. Scroll the phone frame.",
+  "shortcuts": "No row or column labels (no lettering in the kit): the header's little cards stand for 2 to A, the dark tabs for the rows. Pairs that don't split show the play they fall back to, as the app grades them.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-hard-17--02-the-chart-desktop.jpg?v=1797061497",
+   "phone": "_shots/pop-hard-17--02-the-chart-phone.jpg?v=1797061497"
+  }
+ },
+ {
+  "id": "hard-17/03-the-card-file",
+  "folder": "popups/hard-17/03-the-card-file",
+  "href": "popups/workbench/?c=hard-17/03-the-card-file",
+  "title": "The card file",
+  "group": "POP:hard-17",
+  "project": "hard-17",
+  "projectName": "Hard 17",
+  "built": true,
+  "starter": false,
+  "concept": "Memorising, the way Hard 17 does it. A desk at night with a wooden card file on it, the old paper spaced-repetition box, filled with playing cards behind divider tabs in the app's four status colours: struggling (red) at the front, due now; new (grey); learning (amber); and mastered (green) at the back, the fullest row, with the longest gaps between reviews. The hand that's due has been pulled out and set beside the file as a flash card: an index card with the dealer's ten above and the player's hard 16 below. Pinned to the wall: the hard chart, the app's progress screen (a bar each for hard, soft and pairs; demo numbers, never real ones), and a calendar with the review days marked at widening gaps (1, 2, 4, 8, 16). On the desk: a green banker's lamp, a mug, chips kept as counters, and the phone lying face up on the drill (the cards and the five action buttons).",
+  "judge": "Does the spaced-repetition idea come through (the file, the tabs, the calendar), or does it need explaining? Does it still feel like blackjack, away from the table?",
+  "tryIt": "The Open slider and Play: the wall, the lamp and the mug, the file (its rows rise on the box), then the flash card. Dev mode. Scroll the phone frame.",
+  "shortcuts": "The file's rows are a picture of the app's statuses, not a real Leitner box's numbered compartments. The phone's screen is a sketch of the drill, not a screenshot.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-hard-17--03-the-card-file-desktop.jpg?v=1797061502",
+   "phone": "_shots/pop-hard-17--03-the-card-file-phone.jpg?v=1797061502"
+  }
+ },
+ {
   "id": "memex/00-r3-06-library",
   "folder": "popups/memex/00-r3-06-library",
   "href": "popups/workbench/?c=memex/00-r3-06-library",
@@ -1500,7 +1563,10 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the front firs rise last, after the path. Dev mode. Compare with 05.",
   "shortcuts": "None beyond 02's. The big front fir is 92 tall, so it stays inside the page when folded flat.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "We'll go with the firs. Let's lock this in; confirmed as the final design for the Mosswick pop-up display."
+  },
   "shots": {
    "desktop": "_shots/pop-mosswick--04-the-walk-home-firs-desktop.jpg?v=1797056184",
    "phone": "_shots/pop-mosswick--04-the-walk-home-firs-phone.jpg?v=1797056184"
@@ -1521,7 +1587,10 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the birch rises with the lantern, the autumn trees just before the neighbours. Dev mode. Compare with 04.",
   "shortcuts": "None beyond 02's.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": ""
+  },
   "shots": {
    "desktop": "_shots/pop-mosswick--05-the-walk-home-autumn-desktop.jpg?v=1797056189",
    "phone": "_shots/pop-mosswick--05-the-walk-home-autumn-phone.jpg?v=1797056189"

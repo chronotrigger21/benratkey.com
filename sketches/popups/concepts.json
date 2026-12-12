@@ -1,5 +1,26 @@
 [
  {
+  "id": "hard-17/01-the-table",
+  "project": "hard-17",
+  "name": "01-the-table",
+  "title": "The table",
+  "pieces": 8
+ },
+ {
+  "id": "hard-17/02-the-chart",
+  "project": "hard-17",
+  "name": "02-the-chart",
+  "title": "The chart",
+  "pieces": 5
+ },
+ {
+  "id": "hard-17/03-the-card-file",
+  "project": "hard-17",
+  "name": "03-the-card-file",
+  "title": "The card file",
+  "pieces": 5
+ },
+ {
   "id": "memex/00-r3-06-library",
   "project": "memex",
   "name": "00-r3-06-library",

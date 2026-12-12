@@ -41,6 +41,17 @@ export const MATS = {
   peach:     { top: '#f2c690', lo: '#d6a46c', hi: '#f6d09e' },
   apricot:   { top: '#d4935a', lo: '#b27641', hi: '#dda066' },
   sienna:    { top: '#a8613a', lo: '#874a29', hi: '#b56c43' },
+  // Hard 17 round 1 (2026-12-11): the app's own colours (client/src): felt green and its darker
+  // #0d2818 shell, card white, the navy card back, the red suits, and its action buttons (hit blue,
+  // double green, split purple, surrender red; stand is pumpkin), which double as chip colours.
+  felt:      { top: '#3f8a55', lo: '#235c37', hi: '#4a9a62' },
+  feltDark:  { top: '#24543a', lo: '#10301f', hi: '#2a5e41' },
+  ivory:     { top: '#fbf8f0', lo: '#d6d0bf', hi: '#f4f0e4' },
+  navy:      { top: '#2f3a8c', lo: '#1a2058', hi: '#3a46a0' },
+  scarlet:   { top: '#c8372d', lo: '#962a22', hi: '#d4473b' },
+  cobalt:    { top: '#2f62c0', lo: '#1f4590', hi: '#3b72d2' },
+  emerald:   { top: '#2e9a63', lo: '#1e6e46', hi: '#38ad70' },
+  violet:    { top: '#7c4fb4', lo: '#583686', hi: '#8b5cc4' },
 };
 
 export const WATER = {
