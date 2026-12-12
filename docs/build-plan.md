@@ -99,7 +99,7 @@ Every path is a prerendered HTML file. World paths boot the WebGL app, which gli
 - **The production nginx site** is set up and tested ahead of launch, on the VPS's address, before DNS points at it.
 - **Before the DNS switch:**
   - the Ghost JSON export (needs Ben's Ghost admin login);
-  - check the Ghost member list (Ben expects only his own addresses and maybe his brother);
+  - **done 2026-12-12:** the Ghost member list: no subscribers, nothing to export (Ben grows the following from scratch after launch);
   - **done 2026-12-11:** every post image, each page's HTML, the RSS feed and full-page screenshots, saved in `archive/2026-ghost/` (see its README).
 - **The DNS switch:**
   - lower the TTLs a day ahead;
