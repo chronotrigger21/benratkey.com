@@ -2,7 +2,7 @@ name: Test and deploy
 
 # Every push and PR: unit tests, a staging build, and the Playwright smoke test
 # of that build. A push to `reboot` then deploys to https://next.benratkey.com
-# (staging). Production deploys from `main` arrive at launch (build plan, step 7).
+# (staging): the static site, then the API (api/). Production deploys from `main` arrive at launch (build plan, step 7).
 
 on:
   push:
@@ -64,6 +64,26 @@ jobs:
           done
           echo "::error::staging serves '${live}', expected $GITHUB_SHA"
           exit 1
+
+      - name: Deploy the API to staging
+        if: github.event_name == 'push' && github.ref == 'refs/heads/reboot'
+        env:
+          SSH_KEY: ${{ secrets.STAGING_API_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "::warning::No STAGING_API_SSH_KEY secret yet (see deploy/DEPLOY.md, \"The API\"), so the API wasn't deployed."
+            exit 0
+          fi
+          npm ci --omit=dev --prefix api
+          # api/'s tree hash: the server skips the restart when it matches the live release.
+          git rev-parse HEAD:api > api/.tree
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/api_deploy && chmod 600 ~/.ssh/api_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The key's forced command unpacks this, restarts the API and checks /api/health.
+          tar -C api -czf - . | ssh -i ~/.ssh/api_deploy -o BatchMode=yes "ubuntu@$HOST"
 
   # Auto-merge Dependabot PRs that only touch dev tooling (policy agreed 2026-12-08):
   # patch/minor npm bumps where every updated package is dev-only in the lockfile

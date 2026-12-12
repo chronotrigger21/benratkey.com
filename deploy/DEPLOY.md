@@ -1,8 +1,9 @@
 # Deploying benratkey.com
 
 Static files served by nginx on the Oracle VPS (`ssh oracle`, 192.9.135.45), deployed the way Bit by
-Bit is: CI pipes a tarball of `dist/` over SSH to a key pinned to a forced command. The API (step 4
-of `docs/build-plan.md`) and production (step 7) aren't set up yet; see "Later" at the end.
+Bit is: CI pipes a tarball of `dist/` over SSH to a key pinned to a forced command. The API (`api/`)
+deploys the same way with its own key; see "The API (staging)". Production (step 7) isn't set up
+yet; see "Later" at the end.
 
 | | Staging | Production (at launch) |
 |---|---|---|
@@ -110,6 +111,101 @@ Each step changes the VPS or DNS, so each one needs Ben's OK.
 If `deploy/receive.sh` changes, copy it to `/var/www/benratkey-next/bin/receive` again by hand (step
 2's `scp` and `install`). CI can't update it.
 
+## The API (staging)
+
+`api/` is a small Node + SQLite service (no framework; `yaml` is its one dependency) for the admin
+app at `/admin/`: the login and the Copy tab, later the Telegram and Guestbook tabs. On the VPS:
+
+| | Staging |
+|---|---|
+| Tree | `/var/www/benratkey-api-next/` (`bin/`, `releases/`, `current`, `shared/`, `backups/`) |
+| Process | PM2 `benratkey-api-next`, `node server.js`, 127.0.0.1:**3006** (`deploy/ecosystem.config.cjs`) |
+| Settings and secrets | `shared/.env` (mode 600), read through `BR_ENV_FILE`; the keys are listed at the top of `api/server.js` |
+| Database | `shared/benratkey.db`: login sessions and attempts for now (Ben's words live in git) |
+| nginx | `location /api/` in `benratkey-next`, behind the staging password |
+| Deploy key secret | `STAGING_API_SSH_KEY`, forced command `bin/receive-api` |
+| Backups | `bin/backup` (`deploy/backup-benratkey-api.sh`): nightly at 08:09 UTC, and before each deploy |
+
+**How a deploy works.** After the static deploy, CI runs `npm ci --omit=dev --prefix api`, writes
+api/'s git tree hash to `api/.tree`, and pipes a tarball of `api/` to the API key. `receive-api`
+skips everything when the tree hash matches the live release (every Copy save is a commit, and most
+commits don't touch `api/`). Otherwise it snapshots the database, switches `current`, restarts the
+process (starting it on the first deploy) and checks `/api/health`; if the new release doesn't
+answer within 10 seconds, it switches back. It keeps five releases.
+
+**Saving copy.** A Copy-tab save commits one file to `reboot` through the GitHub contents API, as
+Ben (the token's owner). That push runs CI, which deploys it to staging in about 3 minutes. If the
+file changed since the page loaded, the save is refused (409) and the app asks Ben to reload. After
+launch, `COPY_BRANCH` and the Save to staging / Publish choice change this (build plan).
+
+**Locally:** `npm run api` (local mode: reads and writes `content/` on disk, password
+`local-dev-password`, database in `/tmp`) and `npm run dev`; Vite passes `/api/` through. Then
+http://masamune:5173/admin/. Saves in local mode change your working tree; nothing is committed.
+
+### First-time setup
+
+Each step changes the VPS or GitHub, so each one needs Ben's OK.
+
+1. **The tree** (from masamune):
+   ```
+   scp deploy/receive-api.sh deploy/backup-benratkey-api.sh deploy/ecosystem.config.cjs oracle:/tmp/
+   ssh oracle 'sudo mkdir -p /var/www/benratkey-api-next/{bin,releases,shared,backups} \
+     && sudo chown -R ubuntu:ubuntu /var/www/benratkey-api-next \
+     && cd /var/www/benratkey-api-next && echo benratkey-api-next > PM2_NAME \
+     && install -m 755 /tmp/receive-api.sh bin/receive-api && install -m 755 /tmp/backup-benratkey-api.sh bin/backup \
+     && install -m 644 /tmp/ecosystem.config.cjs ecosystem.config.cjs \
+     && rm /tmp/receive-api.sh /tmp/backup-benratkey-api.sh /tmp/ecosystem.config.cjs'
+   ```
+
+2. **The settings**, without the two secrets (the salt is made on the VPS and never printed):
+   ```
+   ssh oracle 'cd /var/www/benratkey-api-next/shared && umask 077 && cat > .env <<EOF
+   BR_ENV=staging
+   PORT=3006
+   BR_DB=/var/www/benratkey-api-next/shared/benratkey.db
+   BR_ORIGINS=https://next.benratkey.com
+   GITHUB_REPO=chronotrigger21/benratkey.com
+   COPY_BRANCH=reboot
+   IP_SALT=$(openssl rand -hex 32)
+   EOF'
+   ```
+
+3. **The two secrets** (Ben, so neither passes through Claude):
+   - The password hash: on masamune, `node api/hash-password.js` asks for the password twice and
+     prints one `ADMIN_PASSWORD_HASH=…` line.
+   - The GitHub token: github.com → Settings → Developer settings → Fine-grained tokens → Generate:
+     repository access **only `chronotrigger21/benratkey.com`**, permission **Contents: Read and
+     write** (Metadata: Read comes with it), an expiry you'll remember to renew.
+   - Add both lines to the file: `ssh oracle`, then `nano /var/www/benratkey-api-next/shared/.env`,
+     with `GITHUB_TOKEN=…` and the `ADMIN_PASSWORD_HASH=…` line.
+
+4. **nginx**: the `location /api/` block in `deploy/nginx-benratkey-next.conf`. Re-copy the site file
+   (staging step 4 above), keeping certbot's lines: easiest is to paste the block into
+   `/etc/nginx/sites-available/benratkey-next` by hand (`sudo cp -p` it first), then
+   `sudo nginx -t && sudo systemctl reload nginx`.
+
+5. **The deploy key**, as for the static site:
+   ```
+   ssh-keygen -t ed25519 -C benratkey-api-next-deploy -N '' -f /tmp/benratkey-api-next-deploy
+   ssh oracle 'cp -p ~/.ssh/authorized_keys ~/.ssh/authorized_keys.bak-$(date +%F) && cat >> ~/.ssh/authorized_keys' \
+     <<<"restrict,command=\"/var/www/benratkey-api-next/bin/receive-api\" $(cat /tmp/benratkey-api-next-deploy.pub)"
+   gh secret set STAGING_API_SSH_KEY < /tmp/benratkey-api-next-deploy
+   shred -u /tmp/benratkey-api-next-deploy /tmp/benratkey-api-next-deploy.pub
+   ```
+
+6. **The nightly backup** (`crontab -e` on the VPS), next to Mosswick's and NovaPump's:
+   ```
+   9 8 * * * /var/www/benratkey-api-next/bin/backup >> /var/www/benratkey-api-next/backups/backup.log 2>&1
+   ```
+
+7. **Check it**: re-run the latest CI run. The API step should print `api deployed <timestamp>
+   (<tree>)` and `pm2 ls` should show `benratkey-api-next` online. Then open
+   https://next.benratkey.com/admin/ (on the Pixel too: Add to Home screen installs it), log in, and
+   save a slot: a `Copy: …` commit lands on `reboot` and staging shows it about 3 minutes later.
+
+If `deploy/receive-api.sh`, `deploy/backup-benratkey-api.sh` or `deploy/ecosystem.config.cjs`
+change, copy them into the tree again by hand (step 1). CI can't update them.
+
 ## Dependabot before launch
 
 GitHub reads `.github/dependabot.yml` only from the default branch, `main`, which keeps the 2023 site
@@ -120,9 +216,8 @@ the weekly version updates do. At launch, drop both `target-branch` lines.
 
 ## Later
 
-- **The API** (step 4): Node + SQLite under PM2 on the next free port (`pm2 ls`), `location /api/`
-  proxied in both nginx sites, its own database for staging, and a nightly backup like Mosswick's
-  `backup-mosswick.sh`.
+- **The API in production** (step 7): `/var/www/benratkey-api`, PM2 `benratkey-api`, port 3007,
+  `location /api/` in the production site, its own key, `.env` and database, set up like staging's.
 - **The version archive** (step 6): it repeats three.js in many sketch folders. Store each copy once on
   the server and share the archive between releases, so a normal deploy uploads only what changed.
 - **Production** (step 7): the `/var/www/benratkey` tree with `ENV` = `production`, its own deploy key

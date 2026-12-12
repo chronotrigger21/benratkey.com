@@ -9,6 +9,7 @@ updates:
   - package-ecosystem: npm
     directories:
       - /
+      - /api
     target-branch: reboot
     schedule:
       interval: weekly

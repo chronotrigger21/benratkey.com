@@ -4,6 +4,7 @@
 // { title, description, body }, and `boot` adds site/boot.js to <head> (the
 // world's paths need it before first paint).
 
+import { adminPage } from '../../site/pages/admin.mjs';
 import { notFoundPage } from '../../site/pages/not-found.mjs';
 import { islandPage, overviewPage, projectPage } from '../../site/pages/world.mjs';
 import { TABS, islandIds, projectList } from './world.mjs';
@@ -18,6 +19,8 @@ export function routes(content) {
       list.push({ path: `/projects/${p.slug}/${t.path ? `${t.path}/` : ''}`, ...WORLD, page: projectPage(p.slug, t) });
     }
   }
+  // The admin app: logged in, never indexed (robots.txt disallows it too).
+  list.push({ path: '/admin/', entry: 'entries/admin.js', page: adminPage });
   // nginx serves this for any path that has no file (error_page 404).
   list.push({ path: '/404.html', entry: 'entries/plain.js', page: notFoundPage, status: 404 });
   return list;

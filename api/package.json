@@ -1,0 +1,18 @@
+{
+  "name": "benratkey-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "benratkey.com's small API: the admin login and the Copy tab (later the Guestbook and counters).",
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "BR_ENV=development CONTENT_SOURCE=local BR_DB=/tmp/benratkey-dev.db node --disable-warning=ExperimentalWarning --watch server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "license": "UNLICENSED"
+}

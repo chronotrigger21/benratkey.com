@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:smoke": "playwright test --trace off",
     "slots": "node tools/slots.mjs",
-    "workbench": "node tools/popups.mjs"
+    "workbench": "node tools/popups.mjs",
+    "api": "npm --prefix api run dev"
   },
   "engines": {
     "node": ">=24"

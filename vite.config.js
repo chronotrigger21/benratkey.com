@@ -13,6 +13,7 @@ export default defineConfig({
       input: {
         world: 'entries/world.js',
         plain: 'entries/plain.js',
+        admin: 'entries/admin.js',
       },
     },
     outDir: '../dist',
@@ -25,5 +26,6 @@ export default defineConfig({
   },
   plugins: [worldData(), prerenderDev()],
   // Reachable as http://masamune:5173 over the tailnet.
-  server: { allowedHosts: ['masamune'] },
+  // /api/ goes to the API in dev (`npm run api`), as nginx passes it through on the VPS.
+  server: { allowedHosts: ['masamune'], proxy: { '/api/': 'http://127.0.0.1:8787' } },
 });

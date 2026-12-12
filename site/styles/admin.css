@@ -1,0 +1,160 @@
+/* The admin app (/admin/): phone first, in the world's papercraft palette. A tool, not a page to
+   look at: plain kraft cards on parchment, big touch targets, no motion. */
+
+.slot-text { white-space: pre-line; margin: 0; }
+
+.adm {
+  min-height: 100dvh;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.adm-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: var(--forest);
+  color: var(--night-cream);
+}
+.adm-brand { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+.adm-brand span { margin-left: 0.3em; font-weight: 400; opacity: 0.7; }
+.adm-who { display: flex; align-items: center; gap: 0.75rem; }
+.adm-env {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--olive);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.adm-env[data-env="production"] { background: var(--oxblood); }
+.adm-head .adm-link { color: var(--night-cream); }
+
+.adm-main { max-width: 44rem; margin: 0 auto; padding: 1rem 0.9rem 4rem; }
+.adm-note { color: var(--olive); }
+.adm-error { margin: 0.5rem 0 0; color: var(--oxblood); font-weight: 500; }
+.adm-error:empty { display: none; }
+
+.adm-card, .adm-file {
+  margin: 0 0 1rem;
+  padding: 1.1rem 1rem 1.2rem;
+  background: var(--kraft-light);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--kraft-dark), 0 12px 26px -16px var(--card-shadow);
+}
+.adm-card h1 { margin: 0 0 0.8rem; font-size: 1.4rem; color: var(--forest); }
+
+.adm-login { display: grid; gap: 0.55rem; }
+.adm-login label { font-weight: 600; }
+
+input[type="password"], .adm textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.7rem;
+  border: 1.5px solid var(--kraft-dark);
+  border-radius: 4px;
+  background: #fbf7ee;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px or more: no zoom on focus on phones */
+  line-height: 1.45;
+}
+.adm textarea { resize: vertical; min-height: 3.2rem; }
+input[type="password"]:focus-visible, .adm textarea:focus-visible, .adm button:focus-visible {
+  outline: 2.5px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+.adm-btn {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.2rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--forest);
+  color: var(--night-cream);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.adm-btn:disabled { background: var(--sage); color: var(--parchment); cursor: default; }
+.adm-link {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--forest);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.adm-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+}
+.adm-tab {
+  flex: 1 0 auto;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--parchment-deep);
+  color: var(--forest);
+  font: inherit;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--kraft-dark);
+  cursor: pointer;
+}
+.adm-tab[aria-current="page"] { background: var(--kraft-light); box-shadow: inset 0 3px 0 var(--oxblood); }
+
+.adm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.adm-summary { margin: 0; font-weight: 600; color: var(--forest); }
+.adm-check { display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
+.adm-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--forest); }
+.adm-hint { margin: 0.2rem 0 1rem; font-size: 0.85rem; color: var(--olive); }
+
+.adm-file h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  color: var(--forest);
+}
+.adm-path { font-size: 0.75rem; font-weight: 400; color: var(--olive); }
+.adm-files.only-empty .adm-slot[data-empty="false"] { display: none; }
+.adm-files.only-empty .adm-file.full { display: none; }
+
+.adm-slot { padding: 0.9rem 0 1rem; border-top: 1px dashed var(--kraft-dark); }
+.adm-slot:first-of-type { border-top: 0; padding-top: 0.2rem; }
+.adm-slot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.adm-slot-head label { font-weight: 600; line-height: 1.35; }
+.adm-chip {
+  flex: none;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--parchment-deep);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.adm-chip[data-required="true"] { background: var(--oxblood); color: var(--parchment); }
+.adm-id { margin: 0.15rem 0 0.45rem; font-size: 0.72rem; color: var(--olive); }
+.adm-slot-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.45rem; }
+.adm-count { font-size: 0.8rem; color: var(--olive); }
+.adm-label { margin: 0.7rem 0 0.3rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--olive); }
+.adm-preview { padding: 0.6rem 0.75rem; border-radius: 4px; background: var(--parchment); line-height: 1.5; }
+.adm-preview .copy-slot { color: var(--olive); }
+.adm-status { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--forest); }
+.adm-status:empty { display: none; }
+.adm-status.is-error { color: var(--oxblood); font-weight: 500; }

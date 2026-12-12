@@ -28,7 +28,8 @@ function watch(page, { documentStatus404 = false } = {}) {
   return problems;
 }
 
-for (const path of build.paths) {
+// /admin/ needs the API, so it gets its own test below, with the API mocked.
+for (const path of build.paths.filter((p) => p !== '/admin/')) {
   test(`${path} loads cleanly`, async ({ page }) => {
     const problems = watch(page);
     const res = await page.goto(`${path}?nogl`, { waitUntil: 'networkidle' });
@@ -115,4 +116,39 @@ test('a project with a pop-up opens the pop-up folder: tabs, a screenshot, back'
   await page.locator('#panel .items .item', { hasText: 'Hard 17' }).first().click();
   await expect(page.locator('.mx')).toBeVisible();
   expect(problems).toEqual([]);
+});
+
+// The admin app (step 4), with /api/admin/* mocked: the smoke server has no API.
+test('/admin/: logs in, lists the copy slots, saves one', async ({ page }) => {
+  const problems = watch(page);
+  let loggedIn = false;
+  const saves = [];
+  await page.route('**/api/admin/**', async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    if (path === '/api/admin/login') { loggedIn = route.request().postDataJSON().password === 'a long test password'; return json(loggedIn ? 200 : 401, loggedIn ? { ok: true } : { error: 'That password isn’t right.' }); }
+    if (!loggedIn) return json(401, { error: 'Log in first.' });
+    if (path === '/api/admin/me') return json(200, { ok: true, env: 'staging', source: 'github:o/r@reboot', maxValue: 4000 });
+    if (path === '/api/admin/copy' && route.request().method() === 'GET') {
+      return json(200, { files: [{ file: 'content/site.yaml', title: 'Site-wide', sha: 'a1', slots: [{ id: 'site.description', key: ['description'], required: true, prompt: 'One sentence for link previews', value: '' }] }] });
+    }
+    if (path === '/api/admin/copy') { saves.push(route.request().postDataJSON()); return json(200, { file: 'content/site.yaml', sha: 'b2', commit: 'abcdef123', slots: [{ id: 'site.description', value: 'Words.' }] }); }
+    return json(404, { error: 'Not found.' });
+  });
+  const res = await page.goto('/admin/');
+  expect(res.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/admin/manifest.webmanifest');
+  await page.locator('#adm-pw').fill('a long test password');
+  await page.locator('.adm-login button').click();
+  await expect(page.locator('.adm-summary')).toHaveText('1 slots · 1 empty (1 required)');
+  await page.locator('textarea').fill('Words.');
+  await expect(page.locator('.adm-preview .slot-text')).toHaveText('Words.');
+  await page.locator('.adm-slot .adm-btn').click();
+  await expect(page.locator('.adm-status')).toHaveText('Saved · commit abcdef1');
+  expect(saves).toEqual([{ file: 'content/site.yaml', key: ['description'], value: 'Words.', sha: 'a1' }]);
+  const manifest = await page.request.get('/admin/manifest.webmanifest');
+  expect(manifest.ok()).toBe(true);
+  // the 401 from the first /me check is expected
+  expect(problems.filter((p) => !/401/.test(p))).toEqual([]);
 });
