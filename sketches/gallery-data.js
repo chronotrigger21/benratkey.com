@@ -1253,6 +1253,69 @@ window.GALLERY = [
   }
  },
  {
+  "id": "monoco/01-the-control-room",
+  "folder": "popups/monoco/01-the-control-room",
+  "href": "popups/workbench/?c=monoco/01-the-control-room",
+  "title": "The control room",
+  "group": "POP:monoco",
+  "project": "monoco",
+  "projectName": "Monoco",
+  "built": true,
+  "starter": false,
+  "concept": "Monoco as the hub everything runs from, and the AI agents hooked into it. A gold-on-black control room in the app's own colours. On the back wall is the day's board: Today / Tomorrow / All tabs, two columns of tasks, each with its checkbox and its project's glowing dot, with a clock on top (you check it close to hourly). In the middle is the console, with three small screens (a list, a calendar, the journal), an inbox tray of cards and a progress dial. In front, two little agent robots (one round-headed, one square-headed) each carry a card to the console along gold rails in the floor, and more cards ride the rails in.",
+  "judge": "Does it say \"hub\" and \"source of truth\" at a glance? Are the agents a good way to show the MCP side, or too cute? Does the board read as Monoco's task list, or just as a generic dashboard? Is the black floor too empty?",
+  "tryIt": "Look at the phone frame. Open it at about 0.55 to watch the board, the console and the agents stand up in turn.",
+  "shortcuts": "The board's rows are bars, not words (pop-ups carry no text). The agents had to stay under the hinge height (every piece lies forward when the folder closes), so they're smaller than I'd like; a third agent wouldn't fit in front of the console.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-monoco--01-the-control-room-desktop.jpg?v=1797041529",
+   "phone": "_shots/pop-monoco--01-the-control-room-phone.jpg?v=1797041529"
+  }
+ },
+ {
+  "id": "monoco/02-the-lighthouse",
+  "folder": "popups/monoco/02-the-lighthouse",
+  "href": "popups/workbench/?c=monoco/02-the-lighthouse",
+  "title": "The lighthouse",
+  "group": "POP:monoco",
+  "project": "monoco",
+  "projectName": "Monoco",
+  "built": true,
+  "starter": false,
+  "concept": "Monoco as the light you keep yourself. A lighthouse on its own rock at night: the tower banded gold and black, the lantern lit, its beam swept out over the sea. Beside it is the keeper's cottage with lit windows (whoever keeps the light runs it: self-hosting). A lamplit path leads down to a jetty, where a small boat came home by the light. The sky carries the gold specks and stars of Monoco's icon and a cream crescent moon. It's about independence, a light you can trust, and the calm that comes with it, more than about features.",
+  "judge": "Does it feel like Monoco (gold on black, steady, trustworthy), or like a generic nautical scene? Is the beam strong enough? Is the grey sea right, or should it be black too?",
+  "tryIt": "Check the phone frame: the sky arch reaches nearly to the top of the crop. Open it at about 0.55.",
+  "shortcuts": "The beam is a flat gold card, not real light; only the lantern, the windows and the lamps glow. The sea is the kit's slate stock, because there's no dark navy.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-monoco--02-the-lighthouse-desktop.jpg?v=1797041533",
+   "phone": "_shots/pop-monoco--02-the-lighthouse-phone.jpg?v=1797041533"
+  }
+ },
+ {
+  "id": "monoco/03-the-bonsai",
+  "folder": "popups/monoco/03-the-bonsai",
+  "href": "popups/workbench/?c=monoco/03-the-bonsai",
+  "title": "The bonsai",
+  "group": "POP:monoco",
+  "project": "monoco",
+  "projectName": "Monoco",
+  "built": true,
+  "starter": false,
+  "concept": "Monoco as something grown and shaped by hand over months, to fit exactly one person. A bonsai (gold leaf on a twisting trunk, the wire still on one branch, a cream tag) stands on a black lacquer stand before a four-panel folding screen of gold mountains and a gold moon on black. In front, a row of four pots shows the same tree at four stages, from a single sprout to a shaped little tree, with gold ticks under each pot (one, two, three, four), for its growth and evolution, version by version. On the floor are the shaping tools on an oxblood cloth (shears, a coil of wire, a little rake) and a raked gravel garden with one stone, for the calm.",
+  "judge": "Does it carry customization and growth? Is it too quiet, or not \"Monoco\" enough without any trace of the app? Does the growth row help, or does it compete with the tree on the stand? Is the gravel garden worth keeping?",
+  "tryIt": "Compare the four stages with the tree on the stand. Look at the phone frame, and open it at about 0.55.",
+  "shortcuts": "The foliage is gold card with a glowing highlight, not leaves. The raked lines are thin, so they almost vanish at phone size.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-monoco--03-the-bonsai-desktop.jpg?v=1797041537",
+   "phone": "_shots/pop-monoco--03-the-bonsai-phone.jpg?v=1797041537"
+  }
+ },
+ {
   "id": "mosswick/00-r3-06-mushroom-house",
   "folder": "popups/mosswick/00-r3-06-mushroom-house",
   "href": "popups/workbench/?c=mosswick/00-r3-06-mushroom-house",

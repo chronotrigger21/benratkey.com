@@ -21,6 +21,11 @@ export const MATS = {
   pupDark:   { top: '#5f3520', lo: '#331a0d', hi: '#54301c' },
   ginger:    { top: '#d49558', lo: '#8a5527', hi: '#c4844a' },
   stripe:    { top: '#dcc57a', lo: '#8f7c3c', hi: '#c9b36a' },
+  // Pop-up stocks (the world doesn't use them): Monoco's gold on black (its app's #c9a84c on
+  // #1a1917), and a gold that glows like the lamps. Added for the Monoco loop, 2026-12-12.
+  onyx:      { top: '#2c2a27', lo: '#121110', hi: '#252320' },
+  gold:      { top: '#c9a84c', lo: '#7a6428', hi: '#b8973f' },
+  goldLight: { emit: '#e8c55e' },
 };
 
 export const WATER = {

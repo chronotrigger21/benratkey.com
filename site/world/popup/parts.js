@@ -14,7 +14,8 @@
 // (the gutter on a phone), z is height off the card. Pieces are rig.js flats and boxes; every detail
 // is a separate glued-on card (deco), so it catches the light and casts a shadow of its own.
 // Card stocks (`mat`) are the world's: palette.js MATS (meadow, sand, forest, moss, olive, kraft,
-// kraftDark, parchment, cream, slate, charcoal, oxblood, lamp, ...).
+// kraftDark, parchment, cream, slate, charcoal, oxblood, lamp, ..., and the pop-up-only onyx, gold
+// and goldLight, added 2026-12-12).
 import { slab, deco, lay, rect, circle, arch, dome, conifer, roundTree, T, DECO } from './kit.js';
 import { boxParts } from './rig.js';
 import { rng } from '../geometry.js';

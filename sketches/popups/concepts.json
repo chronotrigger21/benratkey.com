@@ -56,6 +56,27 @@
   "pieces": 8
  },
  {
+  "id": "monoco/01-the-control-room",
+  "project": "monoco",
+  "name": "01-the-control-room",
+  "title": "The control room",
+  "pieces": 4
+ },
+ {
+  "id": "monoco/02-the-lighthouse",
+  "project": "monoco",
+  "name": "02-the-lighthouse",
+  "title": "The lighthouse",
+  "pieces": 5
+ },
+ {
+  "id": "monoco/03-the-bonsai",
+  "project": "monoco",
+  "name": "03-the-bonsai",
+  "title": "The bonsai",
+  "pieces": 3
+ },
+ {
   "id": "mosswick/00-r3-06-mushroom-house",
   "project": "mosswick",
   "name": "00-r3-06-mushroom-house",
