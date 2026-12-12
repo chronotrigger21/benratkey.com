@@ -13,3 +13,13 @@ Three concepts, `sketches/popups/hard-17/01-*` to `03-*`:
 1. **The table** (`01-the-table`): the casino. A blackjack table from the player's seat, with the betting spots left empty, the dealer's ace against the player's hard 17, a strategy card at the corner, and the H17 sign on the card room's wall.
 2. **The chart** (`02-the-chart`): the knowledge. The app's whole chart (all 280 hands) as a board, the cell for hard 17 against an ace ringed in gold, the drill dealing that hand in front, and the five answers as chips, the right one stepped forward.
 3. **The card file** (`03-the-card-file`): the memorising. A desk at night with a card file sorted by the app's four statuses, the due hand pulled out as a flash card, the chart, progress and a spaced-out calendar on the wall, and the phone on the drill.
+
+## Ben's verdict on round 1 (2026-12-12, verbatim)
+
+> hard-17/01-the-table The table: ★ - I want to go with this concept, but stripped down and simplified considerably to just its core elements: remove the strategy chart, remove the patterned oxblood carpet, remove the warm sconces, move the hanging lamps a bit farther apart, center "H17" more precisely in its frame, remove everything from the tabletop except the four playing cards, make all four cards 2-3x larger, ensure the bottoms of the cards do not intersect with the top of the green felt table.
+> hard-17/02-the-chart The chart: ✗
+> hard-17/03-the-card-file The card file: ✗
+
+## Round 2 (2026-12-12)
+
+One concept, `04-the-table-2`: 01 with every change Ben listed. The table is the ground itself (a custom ground: the felt's top is `groundZ`, so the cards stand on it), the carpet, sconces, strategy card and everything else on the tabletop are gone, the lamps hang further apart (±138, from ±86), and the H17 letters are centred in the frame by their measured bounds. The cards are a little over twice 01's size: much larger, and either the player's cards hide the dealer's or they fold past the page's front edge when the folder closes.

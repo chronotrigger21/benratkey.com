@@ -21,6 +21,13 @@
   "pieces": 5
  },
  {
+  "id": "hard-17/04-the-table-2",
+  "project": "hard-17",
+  "name": "04-the-table-2",
+  "title": "The table, stripped down",
+  "pieces": 4
+ },
+ {
   "id": "memex/00-r3-06-library",
   "project": "memex",
   "name": "00-r3-06-library",

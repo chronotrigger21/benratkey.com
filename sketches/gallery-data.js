@@ -1087,7 +1087,10 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the wall, then the lamps, the tray, shoe and discards, the dealer's cards, the hand, and the strategy card last. Dev mode. Scroll the phone frame.",
   "shortcuts": "The cards' ranks are told by their pips, as on a real card (no corner numbers: the kit has no lettering). The H17 letters are plain strips, not the app icon's stencil. The felt's printed words (\"Blackjack pays 3 to 2\", \"Insurance\") are left out for the same reason.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "I want to go with this concept, but stripped down and simplified considerably to just its core elements: remove the strategy chart, remove the patterned oxblood carpet, remove the warm sconces, move the hanging lamps a bit farther apart, center \"H17\" more precisely in its frame, remove everything from the tabletop except the four playing cards, make all four cards 2-3x larger, ensure the bottoms of the cards do not intersect with the top of the green felt table."
+  },
   "shots": {
    "desktop": "_shots/pop-hard-17--01-the-table-desktop.jpg?v=1797061491",
    "phone": "_shots/pop-hard-17--01-the-table-phone.jpg?v=1797061491"
@@ -1108,7 +1111,10 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the board first, then the hands, then the chips. Dev mode. Scroll the phone frame.",
   "shortcuts": "No row or column labels (no lettering in the kit): the header's little cards stand for 2 to A, the dark tabs for the rows. Pairs that don't split show the play they fall back to, as the app grades them.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": ""
+  },
   "shots": {
    "desktop": "_shots/pop-hard-17--02-the-chart-desktop.jpg?v=1797061497",
    "phone": "_shots/pop-hard-17--02-the-chart-phone.jpg?v=1797061497"
@@ -1129,10 +1135,34 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the wall, the lamp and the mug, the file (its rows rise on the box), then the flash card. Dev mode. Scroll the phone frame.",
   "shortcuts": "The file's rows are a picture of the app's statuses, not a real Leitner box's numbered compartments. The phone's screen is a sketch of the drill, not a screenshot.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": ""
+  },
   "shots": {
    "desktop": "_shots/pop-hard-17--03-the-card-file-desktop.jpg?v=1797061502",
    "phone": "_shots/pop-hard-17--03-the-card-file-phone.jpg?v=1797061502"
+  }
+ },
+ {
+  "id": "hard-17/04-the-table-2",
+  "folder": "popups/hard-17/04-the-table-2",
+  "href": "popups/workbench/?c=hard-17/04-the-table-2",
+  "title": "The table, stripped down",
+  "group": "POP:hard-17",
+  "project": "hard-17",
+  "projectName": "Hard 17",
+  "built": true,
+  "starter": false,
+  "concept": "01, the table (★), simplified to its core elements as Ben asked. The table is now the whole ground (no carpet): green felt in a padded rail, with nothing on it but the four cards. The dealer's ace and hole card stand at the back, the player's hard 17 at the front. The cards are a little over twice 01's size (the dealer's 64 wide, the player's 76), standing on the felt's surface rather than sunk into it. Behind the table: the card room's wall with its gold pinstripe, the H17 sign centred in its frame (the letters are measured and centred, not placed by eye), and the two green banker's lamps, hung further apart. Gone: the strategy card, the carpet, the sconces, the printing and betting spots, the chips, the tray, the shoe and the discard holder.",
+  "judge": "Is it simple enough now? Are the cards the right size?",
+  "tryIt": "The Open slider and Play: the wall and lamps, then the dealer's cards, then the hand. Dev mode. Scroll the phone frame.",
+  "shortcuts": "The cards stop a little short of 3×: larger cards would either hide the dealer's behind the player's, or fold past the page's edge when the folder closes (a card can be no taller than its distance from the front edge). The dealer's cards sit just in front of the wall, so their tops overlap its lower edge.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-hard-17--04-the-table-2-desktop.jpg?v=1797085804",
+   "phone": "_shots/pop-hard-17--04-the-table-2-phone.jpg?v=1797085804"
   }
  },
  {
