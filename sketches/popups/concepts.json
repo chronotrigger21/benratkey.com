@@ -103,5 +103,26 @@
   "name": "00-r3-06-mushroom-house",
   "title": "Mushroom house (r3-06's stand-in)",
   "pieces": 11
+ },
+ {
+  "id": "mosswick/01-the-forest-floor",
+  "project": "mosswick",
+  "name": "01-the-forest-floor",
+  "title": "The forest floor",
+  "pieces": 10
+ },
+ {
+  "id": "mosswick/02-the-walk-home",
+  "project": "mosswick",
+  "name": "02-the-walk-home",
+  "title": "The walk home",
+  "pieces": 11
+ },
+ {
+  "id": "mosswick/03-the-sorting-table",
+  "project": "mosswick",
+  "name": "03-the-sorting-table",
+  "title": "",
+  "pieces": 5
  }
 ]

@@ -1412,5 +1412,68 @@ window.GALLERY = [
    "desktop": "_shots/pop-mosswick--00-r3-06-mushroom-house-desktop.jpg?v=1796996354",
    "phone": "_shots/pop-mosswick--00-r3-06-mushroom-house-phone.jpg?v=1796996354"
   }
+ },
+ {
+  "id": "mosswick/01-the-forest-floor",
+  "folder": "popups/mosswick/01-the-forest-floor",
+  "href": "popups/workbench/?c=mosswick/01-the-forest-floor",
+  "title": "The forest floor",
+  "group": "POP:mosswick",
+  "project": "mosswick",
+  "projectName": "Mosswick",
+  "built": true,
+  "starter": false,
+  "concept": "The forage, the half of the game you play most. Sunny Glade as the game draws it, where every forager starts: a peach sky, a pale sun, two rolling hills dotted with small trees, and the game's lollipop trees in pumpkin, mustard and rust, with leaves falling. In front, glued flat to the card, is the game's one bold element, the 5 × 4 leaf-litter grid. Some tiles are still under their leaf heaps. Some are rustled to bare soil, showing mycelium knots (one dot for each mushroom next door, as in the game; the counts are worked out from where the mushrooms are, two of them still hidden) or an acorn. From four tiles the finds stand up: a fly agaric, a pair of golden chanterelles, a meadow puffball, and the glade's legendary, the Sleepy Sunbonnet, with its sleepy eyes and rosy cheeks. The basket waits at the side with the morning's finds in it, and the snail (the critter that gives you more rustles) is on its way across the grass. It answers Ben's \"foraging for mushrooms\" and \"the pop-up should reflect the theming and content of the game\" as literally as possible.",
+  "judge": "Does it read as Mosswick at a glance, to someone who has played it? Does the grid read as the game's grid (covered tiles, knots, finds) rather than as a black box? The mushrooms carry the game's storybook ink outline (a loam card a little bigger behind each one): does that read as ink, and is it worth keeping?",
+  "tryIt": "The Open slider and Play: the mushrooms stand up out of their tiles, back row first. Dev mode. Scroll the phone frame to fold it flat.",
+  "shortcuts": "The grid is 5 × 4, not the game's 5 × 6, so the tiles stay big enough to read. Unrevealed tiles are light kraft and rustled ones darker kraft: the ground's lighting darkens anything glued flat, so the game's very dark soil would go black. Leaves are simple lenses, not the game's oak and maple outlines. The kit gained seven stocks for this round (`site/world/palette.js`: loam, pumpkin, mustard, rust, peach, apricot, sienna), add-only.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-mosswick--01-the-forest-floor-desktop.jpg?v=1797049495",
+   "phone": "_shots/pop-mosswick--01-the-forest-floor-phone.jpg?v=1797049495"
+  }
+ },
+ {
+  "id": "mosswick/02-the-walk-home",
+  "folder": "popups/mosswick/02-the-walk-home",
+  "href": "popups/workbench/?c=mosswick/02-the-walk-home",
+  "title": "The walk home",
+  "group": "POP:mosswick",
+  "project": "mosswick",
+  "projectName": "Mosswick",
+  "built": true,
+  "starter": false,
+  "concept": "Coming home, the other half of Ben's line (\"returning to your cottage in the woods\"). The forager's cottage in a clearing at dusk, which is the game's own hour (\"a cozy forest den at dusk\"): timber and plaster, a mossy roof with two fly agarics growing on it, the game's round window lit from inside with a window box under it, a round-topped green door, smoke from the chimney, and a candle lantern by the door (the \"wick\" in Mosswick). A stepping-stone path winds home past patches of the game's mushrooms (fly agarics, chanterelles, a parasol, a puffball, button caps), and the full basket is set down on it. Two of the six neighbours are waiting: Hoot the owl on the gate post and Hazel the hedgehog by the path, drawn like the game's portraits, with an ink outline and rosy cheeks. Firs and yellow birches stand round the clearing, and the sun goes down behind two hills under an apricot sky.",
+  "judge": "Does it feel like the game (cozy, unhurried, autumn, dusk) even though the game never shows the cottage from outside? Do the owl and the hedgehog read as Mosswick's neighbours? Is the walk-home story (the path, the basket, the lit window) clear without words?",
+  "tryIt": "The Open slider and Play: the woods, then the cottage (its roof rises on the box), then the path's mushrooms and the neighbours, front last. Dev mode. Scroll the phone frame.",
+  "shortcuts": "The cottage's outside is invented in the game's style (the game only shows its inside). Two neighbours, not six, so the clearing doesn't crowd; the others could come in a later round. Mushrooms keep the ink outline from 01. The basket's mushrooms are small at this scale.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-mosswick--02-the-walk-home-desktop.jpg?v=1797049501",
+   "phone": "_shots/pop-mosswick--02-the-walk-home-phone.jpg?v=1797049501"
+  }
+ },
+ {
+  "id": "mosswick/03-the-sorting-table",
+  "folder": "popups/mosswick/03-the-sorting-table",
+  "href": "popups/workbench/?c=mosswick/03-the-sorting-table",
+  "title": "03-the-sorting-table",
+  "group": "POP:mosswick",
+  "project": "mosswick",
+  "projectName": "Mosswick",
+  "built": true,
+  "starter": false,
+  "concept": "The last part of Ben's line (\"…to sort them\"), inside the cottage: the game's home screen, opened up. A warm plank wall with leaf bunting and string lights on the beam, and the game's round window looking out at Sunny Glade (its lollipop trees and the sun). On the shelf, keepsakes from three neighbours: Bramble's stew pot, Hoot's specimen jar with its little glowing mushroom, and Pip's winter preserves. A painting of the woods hangs on the right. The sorting table holds what the walk brought home, sorted the game's way, by cap colour: a crate of white caps (Pip's pantry), Bramble's soup pot of red caps, and a crate of yellow caps (Fern's dye vats). Each crate wears a tag with its colour swatch, like the game's sorting crates. The almanac lies open beside them, next to the teapot. On the floor: the woven rug with the sleepy cat on it, the basket still half full, the mushroom lamp glowing, and a potted fern. Everything inside comes from the game's decor list (bunting, string lights, teapot, rug, sleepy cat, mushroom lamp, fern pot).",
+  "judge": "Does it read as the cottage from the game (cozy, warm, lived-in)? Is the sorting legible without words: three containers, three cap colours, the basket still to do? Too busy, or about right?",
+  "tryIt": "The Open slider and Play: the wall rises first, then the table (the crates ride on its top), then the lamp, the basket and the cat. Dev mode. Scroll the phone frame.",
+  "shortcuts": "The neighbours are present only through their things (no portraits), so the room stays calm. Each crate holds two or three mushrooms; the game's crates hold more. The floor is the ground card with plank lines cut to its outline. The window's view is a small copy of 01's backdrop.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-mosswick--03-the-sorting-table-desktop.jpg?v=1797049506",
+   "phone": "_shots/pop-mosswick--03-the-sorting-table-phone.jpg?v=1797049506"
+  }
  }
 ];

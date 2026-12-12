@@ -30,6 +30,17 @@ export const MATS = {
   // against the black.
   harbor:    { top: '#5b8aa0', lo: '#284452', hi: '#6c9bb0' },
   night:     { top: '#3d4d75', lo: '#1a2238', hi: '#35446a' },
+  // Mosswick round 1 (2026-12-11): the game's own colours (its src/styles.css and Sunny Glade's
+  // scene): loam (its #2b1e16 forest floor and ink, lifted a touch so faces read), pumpkin, mustard,
+  // a rust leaf red, and the glade's peach sky and apricot and sienna hills. Their side faces stay
+  // close to the top colour, so standing cards read as the game's flat, printed colours.
+  loam:      { top: '#3a2a1f', lo: '#1c130d', hi: '#30231a' },
+  pumpkin:   { top: '#d2772a', lo: '#a85a1c', hi: '#dc8236' },
+  mustard:   { top: '#d9a93b', lo: '#ad8428', hi: '#e2b44a' },
+  rust:      { top: '#b5552f', lo: '#8e4022', hi: '#c0603a' },
+  peach:     { top: '#f2c690', lo: '#d6a46c', hi: '#f6d09e' },
+  apricot:   { top: '#d4935a', lo: '#b27641', hi: '#dda066' },
+  sienna:    { top: '#a8613a', lo: '#874a29', hi: '#b56c43' },
 };
 
 export const WATER = {
