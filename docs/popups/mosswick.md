@@ -13,3 +13,16 @@ Three concepts, `sketches/popups/mosswick/01-*` to `03-*`, one for each part of 
 1. **The forest floor** (`01-the-forest-floor`): foraging. Sunny Glade as the game draws it, with the forage grid laid on the ground (some tiles turned over to show what grew there), rows of the game's mushrooms (the Sleepy Sunbonnet among them), the basket and a snail.
 2. **The walk home** (`02-the-walk-home`): returning. The cottage in its clearing at dusk, with the round window lit, a mossy roof with fly agarics, the lantern, a stepping-stone path past mushroom patches, the full basket, Hoot on the gate post and Hazel by the path.
 3. **The sorting table** (`03-the-sorting-table`): sorting. The cottage inside: the round window, the neighbours' keepsakes, bunting, and the table with three containers sorted by cap colour, the almanac, the rug and sleepy cat, the basket and the mushroom lamp.
+
+## Ben's verdict on round 1 (2026-12-11, verbatim)
+
+> mosswick/01-the-forest-floor The forest floor: ✗
+> mosswick/02-the-walk-home The walk home: ★ - This is already nearly perfect. We will go with this design. Minor refinements: add 2-3 additional trees. place them slightly closer to the front to increase the sense of depth in the pop-up display. Give me two more prototypes to choose from, and I'll lock in one of them as the final design.
+> mosswick/03-the-sorting-table 03-the-sorting-table: ✗
+
+## Round 2 (2026-12-11)
+
+Two prototypes of 02, each with three more trees nearer the front. Everything else is 02 unchanged.
+
+4. **The walk home, with firs** (`04-the-walk-home-firs`): a tall fir and a young one in the front-left corner, and a fir in front of the owl's fence. The palette stays as it is.
+5. **The walk home, with autumn trees** (`05-the-walk-home-autumn`): two of the game's round autumn trees (pumpkin, rust and mustard crowns) at the front left and front right, and a third birch rising behind the owl's fence. Warmer.

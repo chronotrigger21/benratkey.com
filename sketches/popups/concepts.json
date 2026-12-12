@@ -122,7 +122,21 @@
   "id": "mosswick/03-the-sorting-table",
   "project": "mosswick",
   "name": "03-the-sorting-table",
-  "title": "",
+  "title": "The sorting table",
   "pieces": 5
+ },
+ {
+  "id": "mosswick/04-the-walk-home-firs",
+  "project": "mosswick",
+  "name": "04-the-walk-home-firs",
+  "title": "The walk home, with firs",
+  "pieces": 14
+ },
+ {
+  "id": "mosswick/05-the-walk-home-autumn",
+  "project": "mosswick",
+  "name": "05-the-walk-home-autumn",
+  "title": "The walk home, with autumn trees",
+  "pieces": 14
  }
 ]

@@ -1428,7 +1428,10 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the mushrooms stand up out of their tiles, back row first. Dev mode. Scroll the phone frame to fold it flat.",
   "shortcuts": "The grid is 5 × 4, not the game's 5 × 6, so the tiles stay big enough to read. Unrevealed tiles are light kraft and rustled ones darker kraft: the ground's lighting darkens anything glued flat, so the game's very dark soil would go black. Leaves are simple lenses, not the game's oak and maple outlines. The kit gained seven stocks for this round (`site/world/palette.js`: loam, pumpkin, mustard, rust, peach, apricot, sienna), add-only.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": ""
+  },
   "shots": {
    "desktop": "_shots/pop-mosswick--01-the-forest-floor-desktop.jpg?v=1797049495",
    "phone": "_shots/pop-mosswick--01-the-forest-floor-phone.jpg?v=1797049495"
@@ -1449,7 +1452,10 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the woods, then the cottage (its roof rises on the box), then the path's mushrooms and the neighbours, front last. Dev mode. Scroll the phone frame.",
   "shortcuts": "The cottage's outside is invented in the game's style (the game only shows its inside). Two neighbours, not six, so the clearing doesn't crowd; the others could come in a later round. Mushrooms keep the ink outline from 01. The basket's mushrooms are small at this scale.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "star",
+   "n": "This is already nearly perfect. We will go with this design. Minor refinements: add 2-3 additional trees. place them slightly closer to the front to increase the sense of depth in the pop-up display. Give me two more prototypes to choose from, and I'll lock in one of them as the final design."
+  },
   "shots": {
    "desktop": "_shots/pop-mosswick--02-the-walk-home-desktop.jpg?v=1797049501",
    "phone": "_shots/pop-mosswick--02-the-walk-home-phone.jpg?v=1797049501"
@@ -1459,7 +1465,7 @@ window.GALLERY = [
   "id": "mosswick/03-the-sorting-table",
   "folder": "popups/mosswick/03-the-sorting-table",
   "href": "popups/workbench/?c=mosswick/03-the-sorting-table",
-  "title": "03-the-sorting-table",
+  "title": "The sorting table",
   "group": "POP:mosswick",
   "project": "mosswick",
   "projectName": "Mosswick",
@@ -1470,10 +1476,55 @@ window.GALLERY = [
   "tryIt": "The Open slider and Play: the wall rises first, then the table (the crates ride on its top), then the lamp, the basket and the cat. Dev mode. Scroll the phone frame.",
   "shortcuts": "The neighbours are present only through their things (no portraits), so the room stays calm. Each crate holds two or three mushrooms; the game's crates hold more. The floor is the ground card with plank lines cut to its outline. The window's view is a small copy of 01's backdrop.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": ""
+  },
   "shots": {
    "desktop": "_shots/pop-mosswick--03-the-sorting-table-desktop.jpg?v=1797049506",
    "phone": "_shots/pop-mosswick--03-the-sorting-table-phone.jpg?v=1797049506"
+  }
+ },
+ {
+  "id": "mosswick/04-the-walk-home-firs",
+  "folder": "popups/mosswick/04-the-walk-home-firs",
+  "href": "popups/workbench/?c=mosswick/04-the-walk-home-firs",
+  "title": "The walk home, with firs",
+  "group": "POP:mosswick",
+  "project": "mosswick",
+  "projectName": "Mosswick",
+  "built": true,
+  "starter": false,
+  "concept": "Round 2 of 02, the walk home (★), with Ben's refinement: three more trees, placed nearer the front for depth. Here they're firs, the clearing's own evergreens: a tall fir and a young one together in the front-left corner, and a fir in front of the owl's fence on the right. They stand well forward of the back row, so the scene now steps back in four layers (front firs, path and neighbours, the cottage, the woods and the sky). The palette is unchanged. Everything else is 02 exactly.",
+  "judge": "Does the scene feel deeper? Do the front firs frame the path without crowding the hedgehog, the basket or Hoot?",
+  "tryIt": "The Open slider and Play: the front firs rise last, after the path. Dev mode. Compare with 05.",
+  "shortcuts": "None beyond 02's. The big front fir is 92 tall, so it stays inside the page when folded flat.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-mosswick--04-the-walk-home-firs-desktop.jpg?v=1797056184",
+   "phone": "_shots/pop-mosswick--04-the-walk-home-firs-phone.jpg?v=1797056184"
+  }
+ },
+ {
+  "id": "mosswick/05-the-walk-home-autumn",
+  "folder": "popups/mosswick/05-the-walk-home-autumn",
+  "href": "popups/workbench/?c=mosswick/05-the-walk-home-autumn",
+  "title": "The walk home, with autumn trees",
+  "group": "POP:mosswick",
+  "project": "mosswick",
+  "projectName": "Mosswick",
+  "built": true,
+  "starter": false,
+  "concept": "Round 2 of 02, the walk home (★), with Ben's refinement: three more trees, placed nearer the front for depth. Here two of them are the game's own round autumn trees, the lollipop trees from Sunny Glade's map, with pumpkin, rust and mustard crowns: one at the front left beside the fly agarics, one at the front right beside Hoot. The third is a birch, nearer than the back row, rising behind the owl's fence. It brings more warm colour into the clearing as well as depth. Everything else is 02 exactly.",
+  "judge": "Does the scene feel deeper? Is the extra orange and rust welcome, or does it compete with the sunset and the lit window? Do the trees frame the path without crowding anyone?",
+  "tryIt": "The Open slider and Play: the birch rises with the lantern, the autumn trees just before the neighbours. Dev mode. Compare with 04.",
+  "shortcuts": "None beyond 02's.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/pop-mosswick--05-the-walk-home-autumn-desktop.jpg?v=1797056189",
+   "phone": "_shots/pop-mosswick--05-the-walk-home-autumn-phone.jpg?v=1797056189"
   }
  }
 ];
