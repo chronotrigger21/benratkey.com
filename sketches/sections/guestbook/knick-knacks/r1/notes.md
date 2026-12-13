@@ -48,3 +48,8 @@ visitor's choices. The front of a piece is +x; `place()` turns it so facing 0 lo
 - **Fixed while testing:** the jack-o'-lantern's face floated off the ball (now wrapped round it),
   the gramophone's horn showed its dark mouth, the crane had a stray base, the windmill's sails were
   too small, the lantern's handle read as a flag.
+
+## After Ben's ratings (2026-12-13)
+
+19 kept (`../tray.json`). The decal fixes, the inns, the motion in the world and the dev glow
+switch are described in `docs/sections/guestbook.md` ("After the ratings").

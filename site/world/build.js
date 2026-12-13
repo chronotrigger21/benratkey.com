@@ -107,9 +107,21 @@ function subdivide(tris, max) {
 
 // ---------- vertex writer ----------
 class Writer {
-  constructor() { this.pos = []; this.col = []; this.uv = []; this.mask = []; this.cen = []; this.ext = []; this.nrm = []; }
+  constructor() { this.pos = []; this.col = []; this.uv = []; this.mask = []; this.cen = []; this.ext = []; this.nrm = []; this.mot = []; this.piv = []; this.moving = false; }
   get count() { return this.pos.length / 3; }
 }
+
+/** A mesh's motion tag (site/world/knicks/kit.js place(): world axis and pivot) as the shaders'
+ *  aMot / aPiv (see COMMON's moveProj). null when it doesn't move. */
+export function motionAttrs(mo) {
+  if (!mo || !mo.kind) return null;
+  const ph = (((mo.phase || 0) % 1) + 1) % 1;
+  if (mo.kind === 'spin') { const sg = mo.rps < 0 ? -1 : 1; return [[mo.axis[0] * sg, mo.axis[1] * sg, mo.axis[2] * sg, 100 + Math.min(99, Math.abs(mo.rps))], [...mo.at, ph]]; }
+  if (mo.kind === 'flutter') return [[0, 0, mo.amp, 200 + Math.min(99, mo.hz)], [...mo.at, ph]];
+  if (mo.kind === 'bob') return [[0, 0, mo.amp, 300 + Math.min(99, mo.hz)], [0, 0, 0, ph]];
+  return null;
+}
+const NO_MOTION = [[0, 0, 0, 0], [0, 0, 0, 0]];
 
 /** r2-09: a road's two edges in world space (a flat strip of width w along a polyline). */
 export function roadEdges(pts, w, closed = false) {
@@ -225,7 +237,9 @@ export function buildIsland(isl) {
   // face (props: by their base); otherwise tier faces take the rise weight per vertex.
   const riseAt = isl.rise;
   const wOf = (p, wt, tierAnim) => wt || [riseAt ? riseAt(p[0], p[1]) : 0, tierAnim ? 1 : 0];
-  const face = (W, pts, fill, { alpha = 1, mask = -1, dev = 0, anim = 0, lam = null, concave = false, centre = null, nrm = null, wt = null, tierAnim = false, sub = 0 } = {}) => {
+  const face = (W, pts, fill, { alpha = 1, mask = -1, dev = 0, anim = 0, lam = null, concave = false, centre = null, nrm = null, wt = null, tierAnim = false, sub = 0, mo = null } = {}) => {
+    const [mA, mP] = mo || NO_MOTION;
+    if (mo) W.moving = true;
     const pp = pts.map(P3);
     const cen = centre || bboxCentre(pp);
     let tris;
@@ -244,6 +258,7 @@ export function buildIsland(isl) {
       W.cen.push(cen[0], cen[1]);
       W.ext.push(lam ? (p[2] || 0) - lam[0] : 0, lam ? lam[1] : 0, dev, anim);
       if (nrm) W.nrm.push(nrm[0], nrm[1], nrm[2], 1); else W.nrm.push(0, 0, 0, 0);
+      W.mot.push(...mA); W.piv.push(...mP);
     }
   };
   /** A flat ribbon along a projected 2D polyline: [X, Y, D] points; width in projected units. */
@@ -267,20 +282,20 @@ export function buildIsland(isl) {
       for (const k of [0, 1, 2, 0, 2, 3]) {
         const [X, Y, D] = q[k];
         W.pos.push(X, -Y, D); W.col.push(c[0], c[1], c[2], alpha); W.uv.push(X, Y); W.mask.push(...m);
-        W.cen.push(cen[0], cen[1]); W.ext.push(0, 0, 3, 0); W.nrm.push(0, 0, 0, 0);
+        W.cen.push(cen[0], cen[1]); W.ext.push(0, 0, 3, 0); W.nrm.push(0, 0, 0, 0); W.mot.push(0, 0, 0, 0); W.piv.push(0, 0, 0, 0);
       }
     }
   };
   const propFaces = (p) => {
     const wt = [riseAt ? riseAt(p.base[0], p.base[1]) : 0, p.anim === 'build' ? 1 : 0, 1];
-    for (const m of p.meshes) for (const { f, n } of meshFaces(m)) {
+    for (const m of p.meshes) for (const { f, n, mo = motionAttrs(m.motion) } of meshFaces(m)) {
       // grass tufts are only dots in dev mode, so they don't get a void fill.
       // r2-07: anim 3 = a light (windows, lamp glass) that's off by day and lit at dusk; lamp-coloured
       // pennants (thin meshes) stay plain paper. Tops (n.z > 0.92) take the top colour: never relit,
       // but flagged (w = 2) so snow can settle on them.
       const light = f.mat === 'lamp' && !m.thin && !f.cls;
       const top = n[2] > 0.92;
-      face(w, f.p, faceFill(f.mat, n, jit(f.p)), { dev: p.type === 'tuft' ? 3 : f.mat === 'lamp' ? 2 : 0, anim: f.cls === 'blink' ? 1 : f.cls === 'flicker' ? 2 : light ? 3 : 0, nrm: top ? [0, 0, 2] : n, wt });
+      face(w, f.p, faceFill(f.mat, n, jit(f.p)), { dev: p.type === 'tuft' ? 3 : f.mat === 'lamp' ? 2 : 0, anim: f.cls === 'blink' ? 1 : f.cls === 'flicker' ? 2 : light ? 3 : 0, nrm: top ? [0, 0, 2] : n, wt, mo });
     }
   };
 
@@ -405,7 +420,18 @@ export function buildWire(isl, extra = null) {
   // r3-03: the colour slot (unread since r2-11's palette uniforms) carries the rise and build weights
   const riseAt = isl && isl.rise;
   let cur = null; // the prop (or tier) being wired: [rise, build], or null = by position
+  // a prop's `glow` (0–1, default 1) dims and tightens its edges' glow in dev mode (the knick-knacks:
+  // many small edges close together would otherwise glow into one blob). It rides in the anim slot
+  // as 2 + glow; 0 and 1 there still mean plain and blinking.
+  let glowK = 1;
+  // knick-knack motion rides beside the lines, 8 floats per line (out.mot), when anything moves
+  let curMo = null;
+  const mot = [];
   const push = (A, B, cls, width, anim, s0, s1, cen) => {
+    if (glowK < 1 && !anim) anim = 2 + glowK * 0.99;
+    const [mA, mP] = curMo || NO_MOTION;
+    mot.push(...mA, ...mP);
+    if (curMo) out.moving = true;
     let wr = 0, wb = 0, wp = 0;
     if (cur) { wr = cur[0]; wb = cur[1]; wp = cur[2] || 0; }
     else if (riseAt) { const m = worldOf([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2]); wr = riseAt(m[0], m[1]); }
@@ -430,13 +456,16 @@ export function buildWire(isl, extra = null) {
   };
   const dotAt = (p3, cen) => { const P = P3(p3); push(P, P, LINE_CLS.node, 2.4, 0, 0, 0, cen); };
   const meshWire = (mesh, cls) => {
+    curMo = motionAttrs(mesh.motion);
     for (const { f } of meshFaces(mesh)) {
       const lamp = f.mat === 'lamp';
       const c = lamp ? LINE_CLS.lamp : cls;
       const width = cls === LINE_CLS.p ? 0.75 : 0.9;
       outline(f.p, c, width, f.cls === 'blink' ? 1 : 0);
     }
+    curMo = null;
   };
+  out.mot = mot;
   if (extra) { for (const m of extra) meshWire(m, LINE_CLS.k); return out; }
 
   const islCen = proj(isl.center[0], isl.center[1], 0);
@@ -444,8 +473,9 @@ export function buildWire(isl, extra = null) {
   const deferred = [];
   const propWire = (p) => {
     cur = [riseAt ? riseAt(p.base[0], p.base[1]) : 0, p.anim === 'build' ? 1 : 0, 1];
+    glowK = Math.max(0, Math.min(1, p.glow ?? 1));
     for (const m of p.meshes) meshWire(m, p.label ? LINE_CLS.k : LINE_CLS.p);
-    cur = null;
+    cur = null; glowK = 1;
   };
   isl.tiers.forEach((t, k) => {
     const ztop = t.z0 + t.h;

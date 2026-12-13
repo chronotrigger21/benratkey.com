@@ -12,3 +12,7 @@ export const pickRound = (q) => (q.get('r') && rounds[q.get('r')] ? q.get('r') :
 
 /** A round's models in the brainstorm's order: by group, then each model's `order`. */
 export const modelsOf = (round) => (rounds[round] || []).slice().sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name));
+
+/** The inn designs (sketches/sections/guestbook/inns/<nn-name>.js), same format, front +x. */
+const innFiles = import.meta.glob('../../sketches/sections/guestbook/inns/*.js', { eager: true });
+export const inns = Object.entries(innFiles).sort(([a], [b]) => a.localeCompare(b)).map(([, mod]) => mod.default);

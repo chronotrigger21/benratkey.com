@@ -151,6 +151,12 @@ function paperGeometry(parts) {
   g.setAttribute('aCen', new THREE.Float32BufferAttribute(cat('cen'), 2));
   g.setAttribute('aExt', new THREE.Float32BufferAttribute(cat('ext'), 4));
   g.setAttribute('aNrm', new THREE.Float32BufferAttribute(cat('nrm'), 4));
+  // knick-knack motion: only islands with moving pieces carry it (and set uMoving)
+  if (parts.some((p) => p.moving)) {
+    g.setAttribute('aMot', new THREE.Float32BufferAttribute(cat('mot'), 4));
+    g.setAttribute('aPiv', new THREE.Float32BufferAttribute(cat('piv'), 4));
+    g.userData.moving = true;
+  }
   g.computeBoundingSphere();
   return g;
 }
@@ -167,6 +173,12 @@ function lineGeometry(maxInstances) {
   g.instanceCount = 0;
   g.userData.ib = ib;
   return g;
+}
+/** Knick-knack motion beside the line instances: iMot and iPiv, 8 floats per line. */
+function lineMotion(g, mot) {
+  const ib = new THREE.InstancedInterleavedBuffer(new Float32Array(mot), 8);
+  g.setAttribute('iMot', new THREE.InterleavedBufferAttribute(ib, 4, 0));
+  g.setAttribute('iPiv', new THREE.InterleavedBufferAttribute(ib, 4, 4));
 }
 function setLines(g, arr) {
   const ib = g.userData.ib;
@@ -324,16 +336,18 @@ export class GL {
       const { texs, a, b, rect } = shadowTextures(r, TS, this.dummyShadow);
       const g = paperGeometry([d.w, d.tail]);
       const faceVerts = d.w.count;
-      const pm = mat(S.PAPER_VS, S.PAPER_FS, { uShadow: { value: a }, uShadow2: { value: b }, uRect: { value: rect } }, { depthWrite: true, depthTest: true });
+      const moving = !!g.userData.moving, mv = { uMoving: { value: moving ? 1 : 0 } };
+      const pm = mat(S.PAPER_VS, S.PAPER_FS, { uShadow: { value: a }, uShadow2: { value: b }, uRect: { value: rect }, ...mv }, { depthWrite: true, depthTest: true });
       const paper = new THREE.Mesh(g, pm); paper.renderOrder = i;
       const vg = new THREE.BufferGeometry(); // shares the paper buffers; faces only (no ribbons)
-      for (const k of ['position', 'aCen', 'aExt', 'aMask']) vg.setAttribute(k, g.getAttribute(k));
+      for (const k of ['position', 'aCen', 'aExt', 'aMask', ...(moving ? ['aMot', 'aPiv'] : [])]) vg.setAttribute(k, g.getAttribute(k));
       vg.setDrawRange(0, faceVerts); vg.boundingSphere = g.boundingSphere;
-      const voidM = new THREE.Mesh(vg, this.voidMat); voidM.renderOrder = i;
+      const voidM = new THREE.Mesh(vg, moving ? mat(S.VOID_VS, S.VOID_FS, mv, { depthWrite: true, depthTest: true }) : this.voidMat); voidM.renderOrder = i;
       const lg = lineGeometry(d.lines.length / LINE_STRIDE);
       setLines(lg, d.lines);
+      if (moving && d.lines.moving) lineMotion(lg, d.lines.mot);
       lg.boundingSphere = g.boundingSphere.clone(); lg.boundingSphere.radius += 20;
-      const lm = mat(S.LINE_VS, S.LINE_FS, { uSel: { value: 0 }, uHov: { value: 0 } }, { depthTest: true });
+      const lm = mat(S.LINE_VS, S.LINE_FS, { uSel: { value: 0 }, uHov: { value: 0 }, uMoving: { value: moving && d.lines.moving ? 1 : 0 } }, { depthTest: true });
       const lines = new THREE.Mesh(lg, lm); lines.renderOrder = 100 + i;
       this.sPaper.add(paper); this.sWire.add(voidM); this.sWire.add(lines);
       this.items.push({ r, paper, voidM, lines, texs });

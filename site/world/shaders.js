@@ -29,6 +29,26 @@ float dropOf(vec3 w) {
 }
 float worldZ(vec3 p) { return (p.z + 2.0 * p.y) / 3.0; }
 
+// knick-knack motion (step 6): a moving mesh's vertices carry aMot = axis (spin: unit; flutter, bob:
+// (0, 0, amplitude)) and kind * 100 + rate (1 spin, rev/s; 2 flutter, 3 bob, Hz), and aPiv = pivot
+// (world) and phase (0–1). Projected space (X, -Y, D) maps back to the world exactly, so a vertex
+// turns about its world pivot and is projected again. Only islands with moving pieces set uMoving.
+const float ISO_C = 0.8660254;
+vec3 isoWorld(vec3 p) { float s = (p.z - p.y) / 1.5, d = p.x / ISO_C; return vec3((s + d) * 0.5, (s - d) * 0.5, p.z - s); }
+vec3 isoProj(vec3 w) { return vec3((w.x - w.y) * ISO_C, w.z - (w.x + w.y) * 0.5, w.x + w.y + w.z); }
+vec3 rotAbout(vec3 v, vec3 k, float a) { float c = cos(a), s = sin(a); return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c); }
+vec3 moveProj(vec3 p, vec4 mot, vec4 piv, float t) {
+  float L = length(mot.xyz);
+  if (L < 1e-5) return p;
+  float kind = floor(mot.w / 100.0 + 0.001), rate = mot.w - kind * 100.0;
+  float ph = piv.w * 6.2831853, ang = t * rate * 6.2831853 + ph;
+  vec3 w = isoWorld(p);
+  if (kind < 1.5) w = piv.xyz + rotAbout(w - piv.xyz, mot.xyz / L, ang);
+  else if (kind < 2.5) w = piv.xyz + rotAbout(w - piv.xyz, mot.xyz / L, sin(ang) * L);
+  else w.z += sin(ang) * L;
+  return isoProj(w);
+}
+
 float flipDelay(vec2 P) {
   vec2 s = (P - uFlipCam.xy) * uFlipCam.z + uView * 0.5;
   vec2 d = s - uFlipGeo.xy;
@@ -145,6 +165,9 @@ attribute vec4 aMask;
 attribute vec2 aCen;
 attribute vec4 aExt; // zl (height above the tier floor), lamination limit, dev class, anim
 attribute vec4 aNrm; // r2-07: world normal + 1 (sides), (0, 0, 2, 1) tops, 0 = never relit
+attribute vec4 aMot; // knick-knack motion (COMMON's moveProj), read only when uMoving is set
+attribute vec4 aPiv;
+uniform float uMoving;
 uniform vec4 uRect;
 varying vec4 vNrm;
 varying vec2 vP;
@@ -162,7 +185,7 @@ void main() {
     if (uFlipOn > 0.5) a = 1.0 - bez(k01(uFlipT, d + 80.0, 520.0), vec4(0.5, 0.0, 0.8, 0.5));
     else a = bez(k01(uFlipT, d + 110.0, 420.0), vec4(0.0, 0.0, 0.58, 1.0));
   }
-  vec3 pos = position;
+  vec3 pos = uMoving > 0.5 ? moveProj(position, aMot, aPiv, uTime) : position;
   float drop = dropOf(aMask.yzw);
   pos.y -= drop; pos.z -= drop;
   vRB = vec3(worldZ(pos), aMask.y > 0.001 ? 1.0 : 0.0, aMask.z > 0.001 ? 1.0 : 0.0);
@@ -258,6 +281,9 @@ export const VOID_VS = COMMON + /* glsl */ `
 attribute vec2 aCen;
 attribute vec4 aExt;
 attribute vec4 aMask;
+attribute vec4 aMot; // knick-knack motion, as PAPER_VS
+attribute vec4 aPiv;
+uniform float uMoving;
 varying float vA;
 varying float vK;
 varying vec3 vRB;
@@ -269,7 +295,7 @@ void main() {
   }
   vA = a;
   vK = aExt.z;
-  vec3 pos = position;
+  vec3 pos = uMoving > 0.5 ? moveProj(position, aMot, aPiv, uTime) : position;
   float drop = dropOf(aMask.yzw);
   pos.y -= drop; pos.z -= drop;
   vRB = vec3(worldZ(pos), aMask.y > 0.001 ? 1.0 : 0.0, aMask.z > 0.001 ? 1.0 : 0.0);
@@ -299,6 +325,9 @@ attribute vec3 iB;
 attribute vec3 iCol;
 attribute vec3 iMisc; // class, width (css px), blink
 attribute vec4 iPath; // s0, s1 (position along the face outline), face centre
+attribute vec4 iMot;  // knick-knack motion (COMMON's moveProj), read only when uMoving is set
+attribute vec4 iPiv;
+uniform float uMoving;
 uniform float uSel;
 uniform float uHov;
 uniform float uGlow; // blur sigma per unit of zoom (r1-03: 2.2 user units), 0 = no glow
@@ -333,7 +362,9 @@ void main() {
   bool isT = cls < 0.5, isK = abs(cls - 2.0) < 0.5, isNode = cls > 5.5;
   if (uSel > 0.5) { if (isT || isNode) col = uPSelA; else if (isK) col = uPSelB; }
   else if (uHov > 0.5) { if (isT) col = uPHovA; else if (isK) col = uPHovB; }
-  if (iMisc.z > 0.5 && mod(uTime, 2.6) >= 1.3) col = uPAcc;
+  bool blink = iMisc.z > 0.5 && iMisc.z < 1.5;
+  float gk = iMisc.z > 1.5 ? (iMisc.z - 2.0) / 0.99 : 1.0; // a prop's glow (build.js buildWire)
+  if (blink && mod(uTime, 2.6) >= 1.3) col = uPAcc;
   col *= uWireTint; // r2-07: the hour's temperature, over Night moss
   float alpha = isNode ? 0.55 : 1.0;
   if (uFogDev > 0.0) alpha *= 1.0 - uFogDev * 0.5 * fogField(vec2(iA.x + iB.x, -iA.y - iB.y) * 0.5, uTime);
@@ -354,7 +385,8 @@ void main() {
   }
   // r3-03: iCol carries (rise, build, prop): edges drop with their land / plot, and hide while under
   float drop = dropOf(iCol);
-  vec3 pA = iA - vec3(0.0, drop, drop), pB = iB - vec3(0.0, drop, drop);
+  vec3 mA = uMoving > 0.5 ? moveProj(iA, iMot, iPiv, uTime) : iA, mB = uMoving > 0.5 ? moveProj(iB, iMot, iPiv, uTime) : iB;
+  vec3 pA = mA - vec3(0.0, drop, drop), pB = mB - vec3(0.0, drop, drop);
   float zTop = max(worldZ(pA), worldZ(pB));
   bool hidden = (uRise < 0.999 && iCol.x > 0.001 && zTop < -0.05) || (uBuild < 0.999 && iCol.y > 0.001 && zTop < uBuildZ - 0.05);
   vec4 A = projectionMatrix * modelViewMatrix * vec4(pA.xy, pA.z + 1.2, 1.0);
@@ -369,14 +401,14 @@ void main() {
   vec2 dir = len > 1e-3 ? dd / len : vec2(1.0, 0.0);
   vec2 nrm = vec2(-dir.y, dir.x);
   float hw = 0.5 * w * uDpr;
-  float sigCss = uGlow * uZoom;
+  float sigCss = uGlow * uZoom * mix(0.4, 1.0, gk);
   float sig = sigCss * uDpr;
   float ext = hw + 1.0 + 3.0 * sig;
   float u = position.x;
   vec2 p = mix(sa, sb, u) + dir * (u * 2.0 - 1.0) * ext + nrm * position.y * ext;
   vSeg = vec2(u * len + (u * 2.0 - 1.0) * ext, position.y * ext);
   vLen = len; vHW = hw; vSig = sig;
-  vGA = sigCss > 0.0 ? uPGlow * uGlowK * 0.55 * min(1.0, 1.6 * 0.9 / (sigCss * 2.5066)) : 0.0;
+  vGA = sigCss > 0.0 ? gk * uPGlow * uGlowK * 0.55 * min(1.0, 1.6 * 0.9 / (sigCss * 2.5066)) : 0.0;
   vF = f; vS = iPath.xy; vAlpha = alpha; vCol = col;
   gl_Position = hidden ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(p / uRes * 2.0 - 1.0, mix(A.z, B.z, u), 1.0);
 }`;

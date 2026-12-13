@@ -75,6 +75,36 @@ Ben asked to see every ★ and ✓ piece before narrowing the tray to 16–20.
   crowding, dev mode, how much to choose, and what's next). The reply-form template gained two
   optional fields for it: per-item links and a row of links under the intro.
 
+### After the ratings (2026-12-13)
+
+- **The tray** is recorded in `sketches/sections/guestbook/knick-knacks/tray.json` (19 pieces).
+  The island view shows the tray by default (`?set=all` for the whole round).
+- **Fixed:** the picnic cloth, the floppy disk and the mushroom (plus the birdhouse, dovecote and
+  snake, which had the same cause). Their marks were separate two-sided cards sorted against their
+  parent by centre point, so they popped behind it or showed through from behind as a piece
+  turned. Now they're **decals**: faces marked `decal: <layer>` in their parent's mesh
+  (`k.decal()` in the kit), drawn after it, layer by layer, and hidden when the face turns away
+  (`meshFaces` in `site/world/build.js`). The mushroom's spots also lay at the wrong slope; they
+  now lie on the cap's facets. `sheet.html` on the bench draws a piece at 12 facings in a row to
+  check this.
+- **The island:** radius 110 (from 95) and a narrower beach (the meadow at 0.8 of the radius,
+  slid back less).
+- **The inn** (Ben: bigger, and it should read as an inn): three designs in
+  `sketches/sections/guestbook/inns/`, chosen with the island view's Inn switch (`?inn=`):
+  01 the coaching inn (a long two-storey front, a porch, a hanging sign with an open book),
+  02 the inn with a wing (a bay window, a cupola whose weathervane turns, the sign on a post),
+  03 the tall timber inn (three jettied storeys, timber framing, dormers). Each has the paper
+  odometer by the door. Today's house is still there as `?inn=today`.
+- **Motion in the world:** a moving mesh's vertices carry its pivot, axis and rate (`aMot`,
+  `aPiv`; build.js `motionAttrs`), and the paper, dev-void and wire shaders turn them
+  (`moveProj` in `shaders.js`). Only islands with moving pieces carry the attributes or set
+  `uMoving`, so every other island renders as before. Reduced motion and the lite tier freeze
+  them with the rest of the world. Measuring it needs Ben's Pixel (headless runs on a software
+  GPU): the island view with `&bench`, at 0 and at 150.
+- **Dev-mode glow:** a prop may set `glow` (0–1), which dims and tightens its edges' glow
+  (`buildWire` and `LINE_VS`). The island view compares the world's glow, soft (0.3, the default)
+  and none (`?pools=`).
+
 ## Phase 2: the Guestbook concepts
 
 After Ben narrows the set. Each concept is built on the real site code (a built copy, like the

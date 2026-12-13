@@ -87,7 +87,8 @@ export const KIT = {
   map: mapMesh,
   /** Flag a face class on every face of a mesh ('flicker', 'blink'). */
   cls: (m, c) => ({ ...m, faces: m.faces.map((f) => ({ ...f, cls: c })) }),
-  // motion tags (bench turntables now, the world's shader later)
+  // motion tags: the turntables apply them on the CPU (animate); in the world, place() turns them
+  // into world space and the shaders move the vertices (build.js motionAttrs, COMMON's moveProj)
   /** Turn about an axis ('x' | 'y' | 'z') through `at`, `rps` turns a second. */
   spin: (m, axis, at, rps = 0.25) => ({ ...m, motion: { kind: 'spin', axis, at, rps } }),
   /** Sway about a vertical hinge at `at` (a flag's pole), up to `amp` radians. */
@@ -164,7 +165,16 @@ export function place(piece, x, y, z, facing = 0, t = 0) {
   const c = Math.cos(facing + FRONT), s = Math.sin(facing + FRONT);
   const turn = (p) => { return [x + p[0] * c - p[1] * s, y + p[0] * s + p[1] * c, z + p[2]];
   };
-  const meshes = animate(piece.meshes, t).map((m) => mapMesh(m, turn));
+  // motion tags go to world space for the world's shader (build.js motionAttrs): the pivot turned
+  // and moved with the piece, the axis turned, and a phase from the spot so pieces don't move in step
+  const AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+  const phase = (((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1) + 1) % 1;
+  const world = (mo) => {
+    if (!mo) return mo;
+    const a = AX[mo.axis] || mo.axis || [0, 0, 1];
+    return { ...mo, axis: [a[0] * c - a[1] * s, a[0] * s + a[1] * c, a[2]], at: mo.at ? turn(mo.at) : [x, y, z], phase };
+  };
+  const meshes = animate(piece.meshes, t).map((m) => ({ ...mapMesh(m, turn), motion: world(m.motion) }));
   meshes.sort((a, b) => depthOf(a) - depthOf(b));
   return { meshes, lamps: piece.lamps.map(turn), top: z + piece.top };
 }
