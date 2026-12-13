@@ -1,0 +1,29 @@
+/* The island view's control panel: a small card in the corner, above the world. */
+.kb-panel {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 60; width: max-content; max-width: min(430px, calc(100vw - 24px));
+  padding: 10px 12px; border: 1px solid #c9a978; border-radius: 10px;
+  background: rgba(247, 240, 225, 0.94); color: #2e3424; box-shadow: 0 6px 20px rgba(40, 30, 10, 0.18);
+  font: 0.78rem/1.35 'Space Grotesk', system-ui, sans-serif;
+}
+.kb-panel p { margin: 0 0 6px; }
+.kb-panel p:last-child { margin: 0; }
+.kb-title { font-weight: 600; font-size: 0.86rem; }
+.kb-title small { font-weight: 400; color: #7a7356; margin-left: 4px; }
+.kb-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.kb-row > span { min-width: 34px; color: #7a7356; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.kb-row a, .kb-hide {
+  padding: 2px 8px; border: 1px solid #c9a978; border-radius: 99px; color: #2e3424; text-decoration: none;
+  background: #fbf6ea; font: inherit; cursor: pointer;
+}
+.kb-row a[aria-current] { background: #2e3424; border-color: #2e3424; color: #f7f0e1; }
+.kb-shuffle { margin-left: 6px; }
+.kb-hide { margin-left: auto; }
+.kb-note { color: #5d5a44; }
+.kb-panel.kb-min > :not(:last-child) { display: none; }
+.kb-panel.kb-min .kb-row > :not(.kb-hide) { display: none; }
+.kb-panel.kb-dark { background: rgba(10, 17, 12, 0.9); color: #cfe0c4; border-color: #4f6440; }
+.kb-dark .kb-row a, .kb-dark .kb-hide { background: transparent; color: #cfe0c4; border-color: #4f6440; }
+.kb-dark .kb-row a[aria-current] { background: #cfe0c4; color: #0a110c; }
+.kb-dark .kb-title small, .kb-dark .kb-row > span, .kb-dark .kb-note { color: #8fa47e; }
+.kb-panel.kb-min { padding: 4px; }
+@media (max-width: 600px) { .kb-panel.kb-min { left: auto; right: 12px; transform: none; bottom: auto; top: 205px; } }

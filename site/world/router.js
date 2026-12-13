@@ -20,8 +20,14 @@ import { DATA } from './projects.js';
 export const ISLAND_IDS = DATA.order;
 const TAB_PATHS = DATA.tabs.filter((t) => t.path).map((t) => t.path);
 
+// A copy of the world served below a sub-path (a section concept or a bench in the gallery) sets
+// <html data-base="/sections/guestbook/bench/island/">: routes are read and written relative to it.
+// The site itself sets none, so its paths are unchanged.
+const BASE = (typeof document !== 'undefined' && document.documentElement.dataset.base || '/').replace(/\/?$/, '/');
+const strip = (p) => (BASE !== '/' && (p + '/').startsWith(BASE) ? '/' + p.slice(BASE.length) : p);
+
 /** '/projects/hard-17/notes/' -> { path, island: 'projects', project: 'hard-17', tab: 'notes', valid } */
-export function parse(pathname = location.pathname) {
+export function parse(pathname = strip(location.pathname)) {
   let parts;
   try { parts = pathname.split('/').filter(Boolean).map(decodeURIComponent); } catch (e) { parts = ['?']; }
   const island = ISLAND_IDS.includes(parts[0]) ? parts[0] : null;
@@ -44,7 +50,7 @@ export function parentOf(path) {
 export const normalize = (path) => parse('/' + String(path).replace(/^\/+/, '')).path;
 
 let listener = null, applied = null, enabled = true;
-const url = (path) => path + location.search;
+const url = (path) => BASE.slice(0, -1) + path + location.search;
 
 // An island whose page lives outside the world (content/world.yaml `page:`, today Writing's
 // /writing/, the Gazette) has no world route: go() hands it to onExternal (handoff.js) instead.

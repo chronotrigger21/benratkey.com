@@ -1,0 +1,168 @@
+// Guestbook knick-knacks (step 6, docs/sections/guestbook.md): the kit a knick-knack model is built
+// with, and instance(), which turns a model plus a visitor's choices into world-ready meshes at a
+// spot on the island, facing whichever way the visitor left it.
+//
+// A model is a module with no imports (so the same file works in the site, on the bench and in a
+// frozen concept folder):
+//
+//   export default {
+//     id: 'lantern', name: 'Lantern',
+//     where: ['land'],               // any of 'land', 'beach', 'water' (water pieces float at sea level)
+//     options: [                     // the visitor's presets; the first value is the default
+//       { id: 'frame', label: 'Frame', type: 'colour', values: ['charcoal', 'oxblood', ...] },
+//       { id: 'size', label: 'Size', type: 'choice', values: [['s', 'Small'], ['l', 'Large']] },
+//     ],
+//     season: 'Dec–Feb',             // optional: only on the tray in season
+//     secret: 'how it unlocks',      // optional
+//     build(k, o) { return { meshes: [...], lamps: [[x, y, z]] }; },
+//   };
+//
+// build() works in the piece's own space: x and y on the ground, z up, base at z = 0, centred on
+// the origin, its front toward +x. place() turns it a further 45°, so at facing 0 the front looks
+// straight at the viewer (who looks along -(1, 1, 1)). A piece is about as tall as a
+// bench or a lectern (4 to 9 units) and no wider than about 12. Card stocks are palette.js MATS.
+// `lamp` faces are glass: dull by day, lit at dusk (thin `lamp` meshes stay plain paper).
+// Face classes: `flicker` (a flame), `blink`. Mesh motion tags (k.spin, k.flutter, k.bob) animate on
+// the bench's turntables; in the world they stand still until the shader learns them.
+import { prism, box, cyl, frustum, cone, gable, thin } from '../geometry.js';
+import { MATS } from '../palette.js';
+
+const TAU = Math.PI * 2;
+const ngon = (cx, cy, r, n, rot = 0) => Array.from({ length: n }, (_, i) => { const a = rot + (i / n) * TAU; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
+
+// ---------- transforms (return new meshes; tags ride along) ----------
+const mapMesh = (m, fn) => ({ ...m, faces: m.faces.map((f) => ({ ...f, p: f.p.map(fn) })) });
+function rotAxis(m, axis, a, at = [0, 0, 0]) {
+  const c = Math.cos(a), s = Math.sin(a), [ox, oy, oz] = at;
+  const r = {
+    x: ([x, y, z]) => [x, oy + (y - oy) * c - (z - oz) * s, oz + (y - oy) * s + (z - oz) * c],
+    y: ([x, y, z]) => [ox + (x - ox) * c + (z - oz) * s, y, oz - (x - ox) * s + (z - oz) * c],
+    z: ([x, y, z]) => [ox + (x - ox) * c - (y - oy) * s, oy + (x - ox) * s + (y - oy) * c, z],
+  }[axis];
+  return mapMesh(m, r);
+}
+const move = (m, dx = 0, dy = 0, dz = 0) => mapMesh(m, ([x, y, z]) => [x + dx, y + dy, z + dz]);
+const scale = (m, sx, sy = sx, sz = sx, at = [0, 0, 0]) => mapMesh(m, ([x, y, z]) => [at[0] + (x - at[0]) * sx, at[1] + (y - at[1]) * sy, at[2] + (z - at[2]) * sz]);
+
+/** Rotate a point about an axis through `at` (used for motion and facing). */
+export function rotPoint(p, axis, a, at) {
+  return rotAxis({ faces: [{ p: [p] }] }, axis, a, at).faces[0].p[0];
+}
+
+// ---------- the kit ----------
+export const KIT = {
+  TAU,
+  ngon,
+  prism, box, cyl, frustum, cone, gable, thin,
+  /** One single-sided card (drawn from whichever side faces you): k.card([[x,y,z]...], mat) */
+  card: (p, mat, cls) => thin(cls ? { p, mat, cls } : { p, mat }),
+  /** A flat polygon lying on the ground or a surface at height z (a rug, a lily pad, a label). */
+  flat: (poly, z, mat) => thin({ p: poly.map(([x, y]) => [x, y, z]), mat }),
+  /** A sphere-ish lump: a stack of frustums (rows) around a vertical axis. */
+  ball(cx, cy, z, r, mat, n = 8, rows = 3, top = mat) {
+    const out = [];
+    for (let i = 0; i < rows; i++) {
+      const a0 = -Math.PI / 2 + (i / rows) * Math.PI, a1 = -Math.PI / 2 + ((i + 1) / rows) * Math.PI;
+      const r0 = Math.max(0.01, Math.cos(a0) * r), r1 = Math.max(0.01, Math.cos(a1) * r);
+      out.push(frustum(cx, cy, z + r + Math.sin(a0) * r, r0, r1, (Math.sin(a1) - Math.sin(a0)) * r, mat, n, i === rows - 1 ? top : mat, Math.PI / n));
+    }
+    return out;
+  },
+  /** A square bar from a to b, w thick (legs, struts, arms, a tonearm). */
+  rod(a, b, w, mat) {
+    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d) || 1, u0 = d.map((v) => v / L);
+    const ref = Math.abs(u0[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    const cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const nz = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => (x / l) * (w / 2)); };
+    const u = nz(cr(u0, ref)), v = nz(cr(u0, u));
+    const ring = (o) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([i, j]) => [o[0] + u[0] * i + v[0] * j, o[1] + u[1] * i + v[1] * j, o[2] + u[2] * i + v[2] * j]);
+    const A = ring(a), B = ring(b);
+    const faces = A.map((_, i) => { const j = (i + 1) % 4; return { p: [A[i], A[j], B[j], B[i]], mat }; });
+    faces.push({ p: [...A].reverse(), mat }, { p: B, mat });
+    return { faces };
+  },
+  rotX: (m, a, at) => rotAxis(m, 'x', a, at), rotY: (m, a, at) => rotAxis(m, 'y', a, at), rotZ: (m, a, at) => rotAxis(m, 'z', a, at),
+  move, scale,
+  /** Map every point of a mesh through fn([x, y, z]) -> [x, y, z] (stand a shape up, bend it). */
+  map: mapMesh,
+  /** Flag a face class on every face of a mesh ('flicker', 'blink'). */
+  cls: (m, c) => ({ ...m, faces: m.faces.map((f) => ({ ...f, cls: c })) }),
+  // motion tags (bench turntables now, the world's shader later)
+  /** Turn about an axis ('x' | 'y' | 'z') through `at`, `rps` turns a second. */
+  spin: (m, axis, at, rps = 0.25) => ({ ...m, motion: { kind: 'spin', axis, at, rps } }),
+  /** Sway about a vertical hinge at `at` (a flag's pole), up to `amp` radians. */
+  flutter: (m, at, amp = 0.25, hz = 0.6) => ({ ...m, motion: { kind: 'flutter', at, amp, hz } }),
+  /** Rise and fall (a duck or a boat on the water). */
+  bob: (m, amp = 0.5, hz = 0.35) => ({ ...m, motion: { kind: 'bob', amp, hz } }),
+  /** Draw this mesh after (bias > 0) or before (< 0) its neighbours: decals on faces, holes. */
+  bias: (m, b) => ({ ...m, bias: b }),
+  stocks: Object.keys(MATS),
+};
+
+/** Colour chips (palette.js MATS keys) for options, named so models agree. */
+export const PAINT = ['oxblood', 'scarlet', 'rose', 'pumpkin', 'mustard', 'cream', 'moss', 'forest', 'sky', 'harbor', 'cobalt', 'violet', 'charcoal', 'kraft'];
+
+/** The default choices of a model (each option's first value). */
+export function defaults(model) {
+  const o = {};
+  for (const opt of model.options || []) o[opt.id] = opt.type === 'choice' ? opt.values[0][0] : opt.values[0];
+  return o;
+}
+/** Pick a seeded set of choices (the bench's random fills). R: () => [0, 1). */
+export function randomChoices(model, R) {
+  const o = {};
+  for (const opt of model.options || []) {
+    const v = opt.values[Math.floor(R() * opt.values.length)];
+    o[opt.id] = opt.type === 'choice' ? v[0] : v;
+  }
+  return o;
+}
+
+/** A mesh's centroid depth (x + y + z), for painter's order between meshes. */
+const depthOf = (m) => {
+  let s = 0, n = 0;
+  for (const f of m.faces) for (const p of f.p) { s += p[0] + p[1] + p[2]; n++; }
+  return (n ? s / n : 0) + (m.bias || 0);
+};
+
+/** Apply each mesh's motion at time t (seconds). */
+export function animate(meshes, t) {
+  return meshes.map((m) => {
+    const mo = m.motion;
+    if (!mo || !t) return m;
+    if (mo.kind === 'spin') return rotAxis(m, mo.axis, t * mo.rps * TAU, mo.at);
+    if (mo.kind === 'flutter') return rotAxis(m, 'z', Math.sin(t * mo.hz * TAU) * mo.amp, mo.at);
+    if (mo.kind === 'bob') return move(m, 0, 0, Math.sin(t * mo.hz * TAU) * mo.amp);
+    return m;
+  });
+}
+
+/**
+ * Build a model in its own space (choices merged over the defaults). Returns
+ * { meshes, lamps, top, r } with r the footprint radius and top the height.
+ */
+export function local(model, choices = {}) {
+  const o = { ...defaults(model), ...choices };
+  const out = model.build(KIT, o) || {};
+  const meshes = (out.meshes || []).flat(Infinity).filter(Boolean);
+  let top = 0, r = 0;
+  for (const m of meshes) for (const f of m.faces) for (const p of f.p) { top = Math.max(top, p[2]); r = Math.max(r, Math.hypot(p[0], p[1])); }
+  return { meshes, lamps: out.lamps || [], top, r };
+}
+
+/**
+ * Place a built piece: turn it to `facing` (radians about z), move it to (x, y, z), and order its
+ * meshes back to front. Returns what an island prop's build() returns: { meshes, lamps, top }.
+ */
+export const FRONT = Math.PI / 4; // model +x -> the viewer's direction
+export function place(piece, x, y, z, facing = 0, t = 0) {
+  const c = Math.cos(facing + FRONT), s = Math.sin(facing + FRONT);
+  const turn = (p) => { return [x + p[0] * c - p[1] * s, y + p[0] * s + p[1] * c, z + p[2]];
+  };
+  const meshes = animate(piece.meshes, t).map((m) => mapMesh(m, turn));
+  meshes.sort((a, b) => depthOf(a) - depthOf(b));
+  return { meshes, lamps: piece.lamps.map(turn), top: z + piece.top };
+}
+
+/** local() + place() in one step. */
+export const instance = (model, choices, x, y, z, facing = 0) => place(local(model, choices), x, y, z, facing);

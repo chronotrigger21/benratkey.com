@@ -13,7 +13,8 @@
     "slots": "node tools/slots.mjs",
     "workbench": "node tools/popups.mjs",
     "api": "npm --prefix api run dev",
-    "redirects": "node tools/redirects.mjs"
+    "redirects": "node tools/redirects.mjs",
+    "knickbench": "node tools/knicks.mjs"
   },
   "engines": {
     "node": ">=24"

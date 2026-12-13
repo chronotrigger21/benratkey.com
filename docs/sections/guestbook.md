@@ -4,8 +4,10 @@ The first loop of step 6's section round (`docs/build-step-6.md`). Ben's seeds a
 `docs/build-plan.md` (decision 12 and "The section design round"); his brainstorm answers are in
 `docs/build-step-6.md`.
 
-**Status: draft plan, 2026-12-12, waiting for Ben's answers** (reply form:
-http://masamune:8472/_forms/step-6-guestbook-plan.html). Nothing is built until he approves it.
+**Status: approved by Ben on 2026-12-12** through the reply form
+(`sketches/_forms/step-6-guestbook-plan.html`); his answers are under "Ben's answers to the plan".
+Phase 1: the 37 models, the bench and the rating form are built (2026-12-12), waiting for Ben's
+marks.
 
 ## What's already settled
 
@@ -49,6 +51,29 @@ Ben asked to see every ★ and ✓ piece before narrowing the tray to 16–20.
     pieces stand.
 - **How Ben rates them:** a reply form with every piece (★ ✓ ? ✗ and a note each), with links to
   the bench. A second round refines the survivors if needed.
+
+### Phase 1, built (2026-12-12)
+
+- **The models:** `sketches/sections/guestbook/knick-knacks/r1/` (37 files, plus `notes.md` with
+  what moves, what glows, and the shortcuts). The kit is `site/world/knicks/kit.js` (not
+  `site/world/knick-knacks/`); three Guestbook card stocks joined `site/world/palette.js` (rose,
+  sky, pebble).
+- **The bench:** `npm run knickbench` (`tools/knicks.mjs`) checks every model and option value, then
+  builds `tools/knickbench/` into `sketches/sections/guestbook/bench/`.
+  - Turntables: http://masamune:8472/sections/guestbook/bench/. They redraw the world's faces,
+    colours and ordering on a 2D canvas so a piece can turn; motion plays here only.
+  - On the island: http://masamune:8472/sections/guestbook/bench/island/guestbook/. It's the real
+    world page, prerendered as the build would, with `<html data-base>` (new in
+    `site/world/router.js`) so the router runs under the bench's path. Before the world boots,
+    `tools/knickbench/island.js` refits the Guestbook island: the beach (the meadow shrinks and
+    slides back), the inn, lectern, signpost, lamppost and four trees, and the pieces in slots. Its
+    panel sets the fill (empty, one of each, 10, 40, 150), the reshuffle seed, the light, dev mode,
+    and the pieces' size (60%, 80%, as modelled). The island widens to fit, as a stand-in for real
+    growth.
+- **The rating form:** `sketches/_forms/step-6-knick-knacks-r1.html` (all 37 with links to the
+  bench, and ten questions: tray size, piece size, the beach, pieces afloat, the glow, motion,
+  crowding, dev mode, how much to choose, and what's next). The reply-form template gained two
+  optional fields for it: per-item links and a row of links under the intro.
 
 ## Phase 2: the Guestbook concepts
 
@@ -94,8 +119,59 @@ where the book and the tray live:
 - **Nothing is saved:** the real API comes after the winner.
 - Phone and desktop, reduced motion, dev mode, and the lite tier.
 
-## Questions for Ben
+## Ben's answers to the plan (2026-12-12)
 
-In the reply form: which pieces to model, the bench, the beach, how to rate the pieces, the order
-of the phases, his rating of the six directions, the demo entries, whether he signs first at
-launch, and the pending ghost.
+Summary:
+- **37 pieces**, the maybes included. The bench as proposed, with the sandy beach. Ben rates the
+  pieces in a reply form. **Pieces first, then the concepts.**
+- **All six directions get built:** ★ for 1, 2, 3, 4 and 6, ✓ for 5. "Actually visualizing them
+  with the built prototypes will be essential for narrowing down the direction."
+- Invented demo visitors. **Ben signs first at launch** (entry No. 1). The pending ghost, yes.
+
+Verbatim:
+
+```
+# Step 6: my answers on the Guestbook plan
+
+## 1 · Which pieces get modelled
+
+- Answer: 37, with the maybes (Claude’s pick)
+
+## 2 · The knick-knack bench
+
+- Answer: Approve (Claude’s pick)
+
+## 3 · The sandy beach
+
+- Answer: Yes, try it (Claude’s pick)
+
+## 4 · How you rate the pieces
+
+- Answer: A reply form (Claude’s pick)
+
+## 5 · The order of the phases
+
+- Answer: Pieces first, then concepts (Claude’s pick)
+
+## 6 · The six directions
+
+- 1 · The book on the sea: ★ Love
+- 2 · At the lectern: ★ Love
+- 3 · Linked, side by side: ★ Love
+- 4 · The front desk (your ★ a): ★ Love
+- 5 · The pop-up visitors’ book (your ✓ b): ✓ Keep
+- 6 · The dollhouse inn (new): ★ Love
+- Notes (other directions, mixes): I quite like the sound of all of these, to be honest. Actually visualizing them with the built prototypes will be essential for narrowing down the direction. There are a lot of promising possibilities here.
+
+## 7 · Demo entries
+
+- Answer: Invented visitors (Claude’s pick)
+
+## 8 · Launch day
+
+- Answer: Yes, I’ll sign first
+
+## 9 · After signing
+
+- Answer: Yes (Claude’s pick)
+```

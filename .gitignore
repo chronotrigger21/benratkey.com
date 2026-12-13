@@ -9,3 +9,4 @@ api/.tree
 *.db
 *.db-shm
 *.db-wal
+tools/knickbench/island/

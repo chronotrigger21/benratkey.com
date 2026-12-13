@@ -52,6 +52,11 @@ export const MATS = {
   cobalt:    { top: '#2f62c0', lo: '#1f4590', hi: '#3b72d2' },
   emerald:   { top: '#2e9a63', lo: '#1e6e46', hi: '#38ad70' },
   violet:    { top: '#7c4fb4', lo: '#583686', hi: '#8b5cc4' },
+  // Guestbook knick-knacks (2026-12-12): a few more chip colours for visitors (a dusty rose, a
+  // pale sky blue) and a warm pebble grey for cairns, beside slate.
+  rose:      { top: '#d99a9a', lo: '#9c5f60', hi: '#cf8c8c' },
+  sky:       { top: '#a9cbe0', lo: '#5f879f', hi: '#97bcd3' },
+  pebble:    { top: '#bfb3a2', lo: '#776c5e', hi: '#afa391' },
 };
 
 export const WATER = {
