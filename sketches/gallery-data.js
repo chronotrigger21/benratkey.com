@@ -1649,5 +1649,113 @@ window.GALLERY = [
    "desktop": "_shots/pop-mosswick--05-the-walk-home-autumn-desktop.jpg?v=1797056189",
    "phone": "_shots/pop-mosswick--05-the-walk-home-autumn-phone.jpg?v=1797056189"
   }
+ },
+ {
+  "id": "guestbook/01-book-on-the-sea",
+  "folder": "sections/guestbook/01-book-on-the-sea",
+  "href": "sections/guestbook/concepts/01-book-on-the-sea/guestbook/",
+  "title": "The book on the sea",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "Land on the Guestbook and the camera lifts the island to the top of the screen. The guestbook surfaces out of the sea in front of it, open at the endpaper. The book sits on the water, tipped back a little, with ripples where it meets the sea.",
+  "judge": "",
+  "tryIt": "1. The book sinks and the tray rises in its place: Pick → Make it yours → Write.\n2. The last step, \"Where it will stand\", glides the camera to the free spot and draws your piece there in pencil. It updates live if you go back and turn it.\n3. Sign, and the book comes back up, open at your page, also in pencil.",
+  "shortcuts": "The island holds only the newest 60 pieces. Older entries are **pressed between the pages**: their page shows the piece flattened and faded, like a flower kept in a book. The island never grows. The book is the archive.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-01-book-on-the-sea-desktop.jpg?v=1797197332",
+   "phone": "_shots/sec-guestbook-01-book-on-the-sea-phone.jpg?v=1797197332"
+  }
+ },
+ {
+  "id": "guestbook/02-at-the-lectern",
+  "folder": "sections/guestbook/02-at-the-lectern",
+  "href": "sections/guestbook/concepts/02-at-the-lectern/guestbook/",
+  "title": "At the lectern",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "The book lives in the world. It lies open on a reading stand at the front of the island. The stand is a kit model that replaces today's little lectern: a post, a shelf, a slanted desk and an open book in oxblood. The real book (the same pages, in the DOM) is laid exactly onto the desk. The world's projection is affine, so one CSS matrix per frame maps a page onto the desk's plane, riding the camera and the island's bob.",
+  "judge": "",
+  "tryIt": "The book goes down and the tray comes up out of the stand: the signer grows from the desk the same way. The last step glides to the spot and draws your piece in pencil. After signing, the camera returns to the stand and the book lifts open at your pencil page.",
+  "shortcuts": "The island widens as people sign (the bench's rule), so the stand and the inn stay where they are and the meadow grows around them. At 150 the island is about radius 150.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-02-at-the-lectern-desktop.jpg?v=1797197378",
+   "phone": "_shots/sec-guestbook-02-at-the-lectern-phone.jpg?v=1797197378"
+  }
+ },
+ {
+  "id": "guestbook/03-side-by-side",
+  "folder": "sections/guestbook/03-side-by-side",
+  "href": "sections/guestbook/concepts/03-side-by-side/guestbook/",
+  "title": "Linked, side by side",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "Not a book but a register: every signature is a row (number, name, where from, date, the knick-knack), newest first, with the island beside it. On desktop the register runs down the left and the island fills the rest. On a phone the island is on top and the register is a sheet you pull up from the bottom, with three heights: a tap on the grab bar or a drag.",
+  "judge": "",
+  "tryIt": "The signer takes the register's place. The last step frames the spot (on a phone, the sheet drops low), with your piece in pencil. Signed, your row sits at the top of the register in pencil.",
+  "shortcuts": "The main island holds the first 50 signatures. Each 50 after that start a new islet chained off it (annex 2 at 51, annex 3 at 101…), each with a signpost. The Guestbook becomes a small archipelago whose shape shows its own history, and the register says which annex a piece is on. The islands move together as one group, so they keep clear of the mainland. Try `?fill=150`: three islands.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-03-side-by-side-desktop.jpg?v=1797197428",
+   "phone": "_shots/sec-guestbook-03-side-by-side-phone.jpg?v=1797197428"
+  }
+ },
+ {
+  "id": "guestbook/04-front-desk",
+  "folder": "sections/guestbook/04-front-desk",
+  "href": "sections/guestbook/concepts/04-front-desk/guestbook/",
+  "title": "The front desk",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "You go into the inn. Land on the island and the camera glides to the inn's door. The door opens: the interior grows out of it as a circle, and you're at the front desk.\n- **The key rack:** behind the desk, a pigeonhole for every guest, their knick-knack sitting in it like a room key, with a number tag. A green dot marks a piece that also stands outside.\n- **The register:** open on the counter, tipped toward you.\n- **The bell:** ring it to sign. There's a lamp, and a drawer in the counter.",
+  "judge": "",
+  "tryIt": "Ring the bell and the tray slides out of the desk. The last step steps you outside to see the spot, with your piece drawn in pencil. Signed, you're back inside: your pigeonhole sits at the end of the rack in pencil hatching.",
+  "shortcuts": "The island outside shows only the newest 40. The rack keeps everyone: it grows a cell at a time and scrolls (on a phone, two rows scrolling sideways). It only draws the pigeonholes in view, so it copes with hundreds.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-04-front-desk-desktop.jpg?v=1797197475",
+   "phone": "_shots/sec-guestbook-04-front-desk-phone.jpg?v=1797197475"
+  }
+ },
+ {
+  "id": "guestbook/05-popup-book",
+  "folder": "sections/guestbook/05-popup-book",
+  "href": "sections/guestbook/concepts/05-popup-book/guestbook/",
+  "title": "The pop-up visitors' book",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "A cloth-bound visitors' book, one guest a spread. Their knick-knack pops up out of the gutter as the page opens: a paper flat on a fold stands up off the right-hand page with a little overshoot, then folds flat again as you turn on (CSS 3D, drawn with the turntable renderer). The left page is printed:\n- their number on a ribbon, their name, where from and when, and the message;\n- a small printed map of the island, with a ring where their piece stands.",
+  "judge": "",
+  "tryIt": "The blank page at the back of the book: the signer opens inside the book's covers. The last step lowers the book to the bottom of the screen and shows the spot in pencil. Your page then pops up in pencil grey.",
+  "shortcuts": "The island holds this season's guests and last season's. Older pieces leave the island but keep their page, and the map space says \"stood on the island in Autumn 2026\". Ribbon tabs down the book's edge jump to each season's first guest. It's a slow, natural turnover: the island stays lively, and the book is the record.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-05-popup-book-desktop.jpg?v=1797197526",
+   "phone": "_shots/sec-guestbook-05-popup-book-phone.jpg?v=1797197526"
+  }
+ },
+ {
+  "id": "guestbook/06-dollhouse",
+  "folder": "sections/guestbook/06-dollhouse",
+  "href": "sections/guestbook/concepts/06-dollhouse/guestbook/",
+  "title": "The dollhouse inn",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "The inn is a dollhouse with six guest rooms, four upstairs and two downstairs beside the lobby (desk, bell, stairs). It's a new kit model, `dollhouse.js`. Land on the island and the camera comes to the inn. The roof lifts off and floats above it, a little transparent, while the inn's front comes away. Inside, the six newest guests are staying: each knick-knack stands in its room, with a numbered tag on the door.",
+  "judge": "",
+  "tryIt": "1. \"Check in (sign)\": the usual steps. The last one frames the room you'll take, the room of whoever has stayed longest, and says who checks out.\n2. Sign: your piece appears in that room in pencil.\n3. Then the moment: the departing guest's knick-knack hops out of the door and across the meadow to its spot on the island, and the camera follows it. It stays there for good.",
+  "shortcuts": "The rooms are a queue. Six guests stay at a time, and everyone before them stands on the island, which widens as it fills (the bench's rule). The inn shows who's new; the island shows everyone who came before.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-06-dollhouse-desktop.jpg?v=1797197574",
+   "phone": "_shots/sec-guestbook-06-dollhouse-phone.jpg?v=1797197574"
+  }
  }
 ];
