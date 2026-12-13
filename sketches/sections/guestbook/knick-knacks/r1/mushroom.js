@@ -9,23 +9,34 @@ export default {
   ],
   build(k, o) {
     const m = [];
+    // a spot lies flat on facet i of a frustum (n sides, radii r0 → r1 over height h from z):
+    // a small disc in the facet's own plane, `along` its slope (0 bottom … 1 top)
+    const spot = (x, y, z, r0, r1, h, n, i, along, d) => {
+      const A = k.ngon(x, y, r0, n), B = k.ngon(x, y, r1, n), j = (i + 1) % n;
+      const a = [(A[i][0] + A[j][0]) / 2, (A[i][1] + A[j][1]) / 2, z], b = [(B[i][0] + B[j][0]) / 2, (B[i][1] + B[j][1]) / 2, z + h];
+      const c = a.map((v, q) => v + (b[q] - v) * along);
+      const nrm = (v) => { const l = Math.hypot(...v); return v.map((q) => q / l); };
+      const u = nrm([A[j][0] - A[i][0], A[j][1] - A[i][1], 0]), w = nrm(b.map((v, q) => v - a[q]));
+      let out = nrm([u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]);
+      if (out[0] * (c[0] - x) + out[1] * (c[1] - y) < 0) out = out.map((q) => -q);
+      return k.card(Array.from({ length: 7 }, (_, t) => {
+        const ang = (t / 7) * Math.PI * 2, cu = Math.cos(ang) * d, cw = Math.sin(ang) * d * 0.9;
+        return [0, 1, 2].map((q) => c[q] + u[q] * cu + w[q] * cw + out[q] * 0.04);
+      }), 'ivory');
+    };
     const one = (x, y, s) => {
-      const h = 4.2 * s, r = 3.4 * s;
+      const h = 4.2 * s, r = 3.4 * s, capZ = h - 0.4 * s;
       m.push(k.frustum(x, y, 0, 1.1 * s, 0.85 * s, h, 'cream', 8));
-      const capZ = h - 0.4 * s;
       m.push(k.frustum(x, y, capZ, r, r * 0.92, 0.8 * s, o.cap, 10, o.cap));
-      m.push(k.frustum(x, y, capZ + 0.8 * s, r * 0.92, r * 0.5, 1.5 * s, o.cap, 10, o.cap));
-      m.push(k.frustum(x, y, capZ + 2.3 * s, r * 0.5, 0.01, 0.7 * s, o.cap, 10, o.cap));
+      const band = [x, y, capZ + 0.8 * s, r * 0.92, r * 0.5, 1.5 * s, 10], tip = [x, y, capZ + 2.3 * s, r * 0.5, 0.01, 0.7 * s, 10];
       if (o.spots === 'yes') {
-        // spots on the cap's top band and shoulders, facing every way
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2 + 0.3, rr = r * 0.72, zz = capZ + 1.55 * s;
-          const c = [x + Math.cos(a) * rr, y + Math.sin(a) * rr, zz];
-          const t = [-Math.sin(a), Math.cos(a), 0], up = [Math.cos(a) * 0.45, Math.sin(a) * 0.45, 0.9];
-          const d = 0.42 * s;
-          m.push(k.bias(k.card([0, 1, 2, 3, 4, 5].map((j) => { const b = (j / 6) * Math.PI * 2; return [c[0] + (t[0] * Math.cos(b) + up[0] * Math.sin(b)) * d + Math.cos(a) * 0.12, c[1] + (t[1] * Math.cos(b) + up[1] * Math.sin(b)) * d + Math.sin(a) * 0.12, c[2] + up[2] * Math.sin(b) * d]; }), 'ivory'), 0.4));
-        }
-        m.push(k.bias(k.flat(k.ngon(x, y, 0.6 * s, 6), capZ + 2.32 * s, 'ivory'), 0.6));
+        // spots on every other facet of the shoulder, staggered up and down, and three on the crown
+        m.push(k.decal(k.frustum(band[0], band[1], band[2], band[3], band[4], band[5], o.cap, 10, o.cap),
+          [0, 2, 4, 6, 8].map((i, q) => spot(...band, i, q % 2 ? 0.62 : 0.38, 0.44 * s))));
+        m.push(k.decal(k.frustum(tip[0], tip[1], tip[2], tip[3], tip[4], tip[5], o.cap, 10, o.cap), [1, 4, 7].map((i) => spot(...tip, i, 0.28, 0.27 * s))));
+      } else {
+        m.push(k.frustum(band[0], band[1], band[2], band[3], band[4], band[5], o.cap, 10, o.cap));
+        m.push(k.frustum(tip[0], tip[1], tip[2], tip[3], tip[4], tip[5], o.cap, 10, o.cap));
       }
     };
     const n = +o.n;

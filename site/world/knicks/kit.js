@@ -94,7 +94,12 @@ export const KIT = {
   flutter: (m, at, amp = 0.25, hz = 0.6) => ({ ...m, motion: { kind: 'flutter', at, amp, hz } }),
   /** Rise and fall (a duck or a boat on the water). */
   bob: (m, amp = 0.5, hz = 0.35) => ({ ...m, motion: { kind: 'bob', amp, hz } }),
-  /** Draw this mesh after (bias > 0) or before (< 0) its neighbours: decals on faces, holes. */
+  /** Decals: each argument after `base` is a layer (a mesh or a list of them: cards, flats…) lying
+   *  on base's faces. They join its mesh, drawn just after it, layer by layer, and hide when the
+   *  face they're on turns away. Keep each layer a hair proud of the one below (0.02–0.05), on a
+   *  face of a convex base. k.decal(k.box(…), [label, shutter], [label lines]) */
+  decal: (base, ...layers) => ({ faces: [...base.faces, ...layers.flatMap((l, i) => [l].flat(Infinity).filter(Boolean).flatMap((p) => p.faces.map((f) => ({ ...f, decal: i + 1 }))))] }),
+  /** Draw this mesh after (bias > 0) or before (< 0) its neighbours (prefer k.decal for surface marks). */
   bias: (m, b) => ({ ...m, bias: b }),
   stocks: Object.keys(MATS),
 };

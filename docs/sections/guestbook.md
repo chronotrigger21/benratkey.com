@@ -175,3 +175,121 @@ Verbatim:
 
 - Answer: Yes (Claude’s pick)
 ```
+
+## Ben's ratings of round 1 (2026-12-13)
+
+Summary:
+- **The tray (19):** 16 ★ (lantern, flag, paper boat, cairn, beach umbrella, pumpkin, birdhouse,
+  windmill, dovecote, duck, crab, paper crane, hourglass, pinwheel, candle, the garter snake) and
+  3 ✓ that need fixes (picnic blanket: its cloth flickers; mushroom: the spots stick out; floppy
+  disk: its decals pop in and out as it turns). 18 cut, including every seasonal piece; the
+  secret snake stays.
+- Tray of 16–20. Pieces stay as modelled; instead the island may grow and **the inn should get
+  bigger and read as an inn** ("explore possibilities"). The beach stays, **a little narrower**,
+  so the meadow has more room. Pieces afloat: yes. The glow: right as it is.
+- **Motion: all of it**, especially the windmill and pinwheel, if it doesn't hurt performance with
+  many pieces (test it). Dev mode: smaller, fainter light pools, compared with none at all.
+  How the island fills: phase 2. Choices: about right. Next: straight to the six concepts.
+
+His reply, verbatim:
+
+```
+# Step 6: my ratings of the knick-knacks, round 1
+
+## Mark each piece
+
+**★ Love (16):**
+- Lantern
+- Flag on a pole
+- Paper boat
+- Cairn
+- Beach umbrella
+- Pumpkin
+- Birdhouse on a post
+- Windmill
+- Dovecote
+- Duck
+- Crab
+- Paper crane
+- Hourglass
+- Pinwheel
+- Candle
+- The garter snake
+
+**✓ Keep (3):**
+- Picnic blanket and basket — I like this concept a lot, but I'm seeing flickering and inconsistent appearance of the picnic blanket surface. Check screenshots from a number of angles and see if you can diagnose and fix?
+- Mushroom — I love this concept, but the white spots appear as though they are sticking out (perpendicular from the surface of the mushroom cap) rather than laying flat on the surface. Take some extra screenshots and examine closely and fix?
+- Floppy disk — take some extra screenshots from multiple angles and doubke-check for consistent appearance of surface decals; I'm seeing them flicker and pop in and out a bit as the model turns.
+
+**✗ Cut (18):**
+- Bicycle
+- Flower pot
+- Sapling
+- Scarecrow
+- Beach hut
+- Snail
+- Frog on a lily pad
+- Rabbit
+- Owl on a stump
+- Stack of books
+- Gramophone
+- Game cartridge
+- Little CRT
+- Die
+- Playing card on its edge
+- Snowman
+- Jack-o’-lantern
+- Painted egg
+
+**Group notes:**
+- Seasonal and secret: I'm deciding the cut the seasonal knick-knacks, but let's keep the secret snake.
+
+## 1 · How big is the tray?
+
+- Answer: 16–20 (Claude’s pick)
+
+## 2 · How big are the pieces on the island?
+
+- Answer: As modelled
+- Notes: I don't want to make the knick-knack pieces any smaller. But to compensate, it may make sense to adjust the size of the guestbook island, and make the inn a larger structure so that it clearly stands out (it kind of just looks like a generic house right now). Let's explore possibilities.
+
+## 3 · The sandy beach
+
+- Answer: Keep it, but narrower
+- Notes: I think we should make the beach slightly narrower. It seems like the meadow consis gets crowded long before the beach is full, so we want a slightly altered beach/meadow surface area ratio that gives the meadow a bit more space. Not a huge adjustment, though.
+
+## 4 · Pieces afloat
+
+- Answer: Yes (Claude’s pick)
+- Notes: Yes, I love these. Keep them.
+
+## 5 · The glow at night
+
+- Answer: About right
+- Notes: Looks right to me. No adjustment needed on the night glow for now.
+
+## 6 · Motion in the world
+
+- Answer: All of it (Claude’s pick)
+- Notes: Ideally would love to have the motion, especially the turning windmill and pinwheel. But we'll need to test to ensure this doesn't tank the site's performance, especially with many knick-knacks in place.
+
+## 7 · When the island fills up
+
+- Answer: Leave it to phase 2
+- Notes: Let's explore options and concepts in phase 2. I could imagine solving this in a few different ways, or a combination.
+
+## 8 · The pieces in dev mode
+
+- Answer: Smaller, fainter pools (Claude’s pick)
+- Notes: Agreed, currently these pools of light look blown out and foggy. They should be much smaller and fainter for the knick-knacks. Maybe removing the light pools for knick-knacks altogether is also worth considering? I think I'd like to compare the options.
+
+## 9 · How much can a visitor choose?
+
+- Answer: About right (Claude’s pick)
+- Notes: Yes, this seems about right.
+
+## 10 · Then what?
+
+- Answer: Straight to the six concepts (Claude’s pick)
+- Notes: Straight to concepts; we have a solid list of knick-knack pieces now, and only a few need fixes/revisions.
+```

@@ -32,9 +32,12 @@ export const resetJitter = () => {};
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const Dof = (p) => p[0] + p[1] + (p[2] || 0);
 
-/** r1-03's meshFaces: front faces only, normals pointing out, sorted back to front. */
+/** r1-03's meshFaces: front faces only, normals pointing out, sorted back to front.
+ *  A face marked `decal: n` (a label, a spot, a check on a cloth) lies on one of its mesh's faces: it
+ *  faces out like them, hides when they turn away, and is drawn after them (layer n after n - 1). */
 export function meshFaces(mesh) {
-  const mc = centroid(mesh.faces.flatMap((f) => f.p));
+  const body = mesh.faces.filter((f) => !f.decal);
+  const mc = centroid((body.length ? body : mesh.faces).flatMap((f) => f.p));
   const out = [];
   for (const f of mesh.faces) {
     let n = newell(f.p);
@@ -46,7 +49,7 @@ export function meshFaces(mesh) {
     }
     out.push({ f, n, depth: c[0] + c[1] + c[2] });
   }
-  return out.sort((a, b) => a.depth - b.depth);
+  return out.sort((a, b) => (a.f.decal || 0) - (b.f.decal || 0) || a.depth - b.depth);
 }
 const propVerts = (p) => p.meshes.flatMap((m) => m.faces.flatMap((f) => f.p));
 

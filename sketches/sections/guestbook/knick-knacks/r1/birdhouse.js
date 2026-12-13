@@ -9,9 +9,9 @@ export default {
   ],
   build(k, o) {
     const z = 6, m = [k.cyl(0, 0, 0, 0.5, z, 'kraftDark', 5)];
-    m.push(k.box(0, 0, z, 3.2, 3.4, 3.4, o.walls));
+    // the box with its hole as a decal on the front
+    m.push(k.decal(k.box(0, 0, z, 3.2, 3.4, 3.4, o.walls), k.card(k.ngon(0, 0, 0.7, 8).map(([u, v]) => [1.63, u, z + 2 + v]), 'loam')));
     m.push(k.gable(0, 0, z + 3.4, 4, 4.2, 2.2, o.roof, false, o.walls));
-    m.push(k.bias(k.card(k.ngon(0, 0, 0.7, 8).map(([u, v]) => [1.62, u, z + 2 + v]), 'loam'), 0.5));   // the hole
     m.push(k.rod([1.6, 0, z + 0.9], [2.6, 0, z + 0.9], 0.25, 'kraftDark'));                              // the perch
     if (o.bird === 'yes') {
       m.push(...k.ball(2.7, 0, z + 1.05, 0.75, 'oxblood', 7, 2), ...k.ball(3.1, 0, z + 2.2, 0.5, 'oxblood', 6, 2));

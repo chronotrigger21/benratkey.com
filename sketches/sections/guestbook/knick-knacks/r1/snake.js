@@ -14,16 +14,17 @@ export default {
     for (let i = 0; i <= 14; i++) { const t = i / 14; pts.push([Math.sin(t * Math.PI * 2.2) * 2.6 - 0.5, -5 + t * 9.5, w / 2]); }
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i], b = pts[i + 1], ww = w * (i < 3 ? 0.6 + i * 0.13 : 1);
-      m.push(k.rod(a, b, ww, body));
-      const d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d), n = [-d[1] / L * 0.17, d[0] / L * 0.17], z = a[2] + ww / 2 + 0.02;
-      m.push(k.bias(k.card([[a[0] + n[0], a[1] + n[1], z], [b[0] + n[0], b[1] + n[1], z], [b[0] - n[0], b[1] - n[1], z], [a[0] - n[0], a[1] - n[1], z]], stripe), 0.4));
+      const d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d), n = [-d[1] / L * 0.17, d[0] / L * 0.17], z = a[2] + ww / 2 + 0.03;
+      m.push(k.decal(k.rod(a, b, ww, body), k.card([[a[0] + n[0], a[1] + n[1], z], [b[0] + n[0], b[1] + n[1], z], [b[0] - n[0], b[1] - n[1], z], [a[0] - n[0], a[1] - n[1], z]], stripe)));
     }
     // the raised neck and head
     const e = pts.at(-1), neck = [e[0] + 0.3, e[1] + 1.2, 2.2];
     m.push(k.rod(e, neck, w, body));
-    m.push(k.box(neck[0] + 0.2, neck[1] + 0.7, 1.75, 1.3, 1.9, 0.95, body, body, -0.15));
+    // the head, with its eyes as decals on its sides (the box is turned by -0.15)
+    const hc = [neck[0] + 0.2, neck[1] + 0.7], ro = -0.15, side = [Math.cos(ro), Math.sin(ro)], len = [-Math.sin(ro), Math.cos(ro)];
+    const eye = (sg) => k.card(k.ngon(0, 0, 0.17, 6).map(([u, v]) => [hc[0] + side[0] * sg * 0.68 + len[0] * (0.5 + u), hc[1] + side[1] * sg * 0.68 + len[1] * (0.5 + u), 2.3 + v]), 'mustard');
+    m.push(k.decal(k.box(hc[0], hc[1], 1.75, 1.3, 1.9, 0.95, body, body, ro), [eye(-1), eye(1)]));
     m.push(k.card([[neck[0] + 0.3, neck[1] + 1.65, 2], [neck[0] + 0.3, neck[1] + 2.7, 2.1], [neck[0] + 0.6, neck[1] + 3, 2.1], [neck[0] + 0.3, neck[1] + 2.75, 2.05], [neck[0], neck[1] + 3, 2.1]], 'scarlet'));
-    for (const s of [-1, 1]) m.push(k.bias(k.card(k.ngon(0, 0, 0.15, 4).map(([u, v]) => [neck[0] + 0.2 + s * 0.68, neck[1] + 1.2 + u, 2.3 + v]), 'mustard'), 0.6));
     return { meshes: m };
   },
 };

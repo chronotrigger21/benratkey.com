@@ -10,16 +10,18 @@ export default {
     const W = 10, D = 8, rot = 0.18, m = [];
     const R = ([x, y]) => [x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot)];
     const quad = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(R);
-    m.push(k.bias(k.flat(quad(-W / 2, -D / 2, W / 2, D / 2), 0.05, o.cloth), -2));
+    // the cloth, with its pattern as decals (drawn on it, never under it)
+    const marks = [];
     if (o.pattern === 'gingham') {
       const nx = 5, ny = 4;
       for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if ((i + j) % 2 === 0) {
         const x0 = -W / 2 + (i * W) / nx, y0 = -D / 2 + (j * D) / ny;
-        m.push(k.bias(k.flat(quad(x0, y0, x0 + W / nx, y0 + D / ny), 0.06, 'cream'), -1.5));
+        marks.push(k.flat(quad(x0, y0, x0 + W / nx, y0 + D / ny), 0.08, 'cream'));
       }
     } else if (o.pattern === 'stripes') {
-      for (let i = 0; i < 4; i++) { const x0 = -W / 2 + 0.8 + i * 2.5; m.push(k.bias(k.flat(quad(x0, -D / 2, x0 + 1, D / 2), 0.06, 'cream'), -1.5)); }
+      for (let i = 0; i < 4; i++) { const x0 = -W / 2 + 0.8 + i * 2.5; marks.push(k.flat(quad(x0, -D / 2, x0 + 1, D / 2), 0.08, 'cream')); }
     }
+    m.push(k.bias(k.decal(k.flat(quad(-W / 2, -D / 2, W / 2, D / 2), 0.05, o.cloth), marks), -2));
     // the basket, its lid, and its handle
     const [bx, by] = R([-1.5, 1]);
     m.push(k.box(bx, by, 0, 3.6, 2.6, 2.2, 'kraft', 'kraft', rot));
