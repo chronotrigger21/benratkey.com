@@ -661,10 +661,12 @@ if (HOOKS) {
   window.__world = {
     /** island(group): its main island (center, tiers, props as built) and its bbox in projected space. */
     island: (group) => { const b = bobOf(group); return b && { isl: b.r.isl, bbox: b.r.bbox }; },
+    /** Every island in a group (the Guestbook's annexes, Friends' two). */
+    islands: (group) => bobs.filter((b) => b.r.isl.group === group).map((b) => ({ isl: b.r.isl, bbox: b.r.bbox })),
     groupBox,
     /** A world point [x, y, z] to the screen, riding its island's bob (and, in dev mode, the paper's lift if paper). */
-    toScreen(p, group, { paper = true } = {}) {
-      const [X, Y] = proj(p[0], p[1], p[2]), b = group && bobOf(group);
+    toScreen(p, group, { paper = true } = {}) { // group: a group's id, or one island (an isl object)
+      const [X, Y] = proj(p[0], p[1], p[2]), b = group && (typeof group === 'object' ? bobs.find((q) => q.r.isl === group) : bobOf(group));
       return toScreen(X, Y + (b ? b.y - (paper && dev ? 16 : 0) : 0));
     },
     screenToWorld: (sx, sy) => toWorld(sx, sy),

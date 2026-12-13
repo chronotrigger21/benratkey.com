@@ -87,10 +87,11 @@ export function createSigner({ no = 1, onStep = () => {}, onDraft = () => {}, on
     onStep(step, draft);
   }
   function fit(c) {
-    const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    c.width = Math.max(1, r.width * dpr); c.height = Math.max(1, r.height * dpr);
+    // layout size, not the box on screen: a concept may be scaling the signer as it flies in
+    const w = c.offsetWidth, hh = c.offsetHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    c.width = Math.max(1, w * dpr); c.height = Math.max(1, hh * dpr);
     const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return [ctx, r.width, r.height];
+    return [ctx, w, hh];
   }
   function paintTray() {
     const dev = document.body.classList.contains('dev');

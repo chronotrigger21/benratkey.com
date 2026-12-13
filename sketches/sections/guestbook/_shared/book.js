@@ -54,7 +54,7 @@ export function createBook({ entries, whereOf = () => 'land', onPage = () => {},
   function paintThumbs(root) {
     for (const c of root.querySelectorAll('.gb-thumb')) {
       const no = +c.closest('[data-no]').dataset.no, e = no === pending?.no ? pending : entries[no - 1];
-      const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      const r = { width: c.offsetWidth, height: c.offsetHeight }, dpr = Math.min(2, devicePixelRatio || 1); // layout size (the book may be scaled)
       if (!r.width) continue;
       c.width = r.width * dpr; c.height = r.height * dpr;
       const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

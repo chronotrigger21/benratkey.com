@@ -83,7 +83,7 @@ export function refit({ entries = [], innId = null, max = Infinity, grow = true,
       const [x, y] = p.base;
       if (p.type === 'house') return Math.abs(pt[0] - x) < 24 && Math.abs(pt[1] - y) < 19;
       if (p.type === 'inn') return nearInn(pt, [x, y], 7);
-      return Math.hypot(pt[0] - x, pt[1] - y) < (p.type === 'tree' ? 11 : 10);
+      return Math.hypot(pt[0] - x, pt[1] - y) < (p.clear || (p.type === 'tree' ? 11 : 10)); // a concept's prop can ask for more room
     });
     const out = { land: [], beach: [], water: [] };
     for (let row = -24; row <= 24; row++) {

@@ -1,0 +1,30 @@
+/* Concept 02: at the lectern. The book is laid onto the stand's desk with a matrix that follows the
+   camera (the world's projection is affine, so a page maps exactly); lifted, it floats above it. */
+.c2-book {
+  position: fixed; left: 0; top: 0; z-index: 30; width: min(760px, calc(100vw - 16px)); transform-origin: 0 0;
+  will-change: transform;
+}
+.c2-book[hidden] { display: none; }
+.c2-book.c2-down { cursor: pointer; }
+.c2-book.c2-down .gb-nav, .c2-book.c2-down .gb-spread { pointer-events: none; }
+.c2-book.c2-down .gb-nav { visibility: hidden; }
+.c2-book.c2-down .gb-spread { box-shadow: none; background: transparent; padding: 0; }
+.c2-book.c2-down .gb-two .gb-l, .c2-book.c2-down .gb-two .gb-r { box-shadow: inset 0 0 0 1px rgba(120, 90, 50, 0.25); }
+.c2-book:not(.c2-down) .gb-spread { box-shadow: 0 30px 60px rgba(30, 20, 5, 0.38), inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.c2-close, .c2-hint {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 31;
+  font: 600 0.85rem var(--font); padding: 8px 16px; border-radius: 99px;
+  background: var(--gb-paper); color: var(--gb-ink); border: 1px solid #c9a978; box-shadow: 0 3px 10px rgba(40, 30, 10, 0.2);
+}
+.c2-close { bottom: 86px; cursor: pointer; }
+.c2-hint { bottom: 64px; margin: 0; font-weight: 400; pointer-events: none; }
+.c2-close[hidden], .c2-hint[hidden] { display: none; }
+body.dev .c2-close, body.dev .c2-hint { background: rgba(10, 17, 12, 0.92); color: #cfe0c4; border-color: #4f6440; font-family: var(--gb-mono); }
+.c2-signer { position: fixed; z-index: 32; left: 50%; bottom: 14px; translate: -50% 0; width: min(780px, calc(100vw - 16px)); max-height: 72vh; transform-origin: 0 0; }
+.c2-signer.c2-placing { max-height: 32vh; }
+@media (max-width: 600px) {
+  .c2-close { bottom: 64px; }
+  .c2-hint { bottom: 60px; }
+  .c2-book .gb-pg, .c2-book .gb-face { height: 52vh; }
+  .c2-signer { bottom: 56px; max-height: 66vh; }
+}

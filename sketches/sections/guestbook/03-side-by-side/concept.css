@@ -1,0 +1,68 @@
+/* Concept 03: linked, side by side. A register (rows, not pages) beside the island on desktop, a
+   sheet pulled up from the bottom on a phone. */
+.c3-reg {
+  position: fixed; z-index: 30; left: 14px; top: 14px; bottom: 14px; width: min(400px, 40vw);
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--gb-paper); color: var(--gb-ink); border: 1px solid #c9a978; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(40, 30, 10, 0.25); font-family: var(--font);
+}
+.c3-reg[hidden] { display: none; }
+.c3-grab { display: none; }
+.c3-head { padding: 14px 16px 8px; border-bottom: 1px solid var(--gb-rule); display: flex; flex-direction: column; gap: 8px; }
+.c3-head .copy-slot { color: var(--olive); }
+.c3-headrow { display: flex; align-items: center; gap: 10px; }
+.c3-total { flex: 1; font-size: 0.8rem; color: var(--gb-mute); }
+.c3-x { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #c9a978; background: transparent; cursor: pointer; font-size: 1.1rem; color: var(--gb-ink); }
+.c3-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.c3-chip {
+  flex: none; display: flex; align-items: center; gap: 4px; padding: 3px 10px 3px 4px; border-radius: 99px;
+  border: 1px solid #c9a978; background: #fffaf0; font: 0.76rem var(--font); color: var(--gb-ink); cursor: pointer; white-space: nowrap;
+}
+.c3-chip[data-p=""] { padding-left: 10px; }
+.c3-chip canvas { width: 22px; height: 22px; }
+.c3-chip small { color: var(--gb-mute); }
+.c3-chip[aria-pressed="true"] { background: var(--gb-ink); color: var(--gb-paper); border-color: var(--gb-ink); }
+.c3-chip[aria-pressed="true"] small { color: #d9cfb6; }
+.c3-rows { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; }
+.c3-row { border-bottom: 1px solid #ece1c6; }
+.c3-row[hidden] { display: none; }
+.c3-rowbtn {
+  width: 100%; display: grid; grid-template-columns: 2.4em 1fr auto; gap: 8px; align-items: baseline; text-align: left;
+  padding: 9px 16px; background: transparent; border: 0; font: inherit; color: inherit; cursor: pointer;
+}
+.c3-rowbtn:hover, .c3-row.open .c3-rowbtn { background: #f4ead4; }
+.c3-no { font: 600 0.8rem var(--gb-mono); color: var(--gb-mute); }
+.c3-who b { display: block; font-weight: 600; font-size: 0.92rem; }
+.c3-who small, .c3-what small { display: block; font-size: 0.72rem; color: var(--gb-mute); }
+.c3-what { font-size: 0.78rem; text-align: right; }
+.c3-more { padding: 0 16px 12px calc(2.4em + 24px); }
+.c3-more .gb-msg { margin: 0; }
+.c3-more .copy-slot { color: var(--olive); }
+.c3-site { margin: 6px 0 0; font-size: 0.78rem; }
+.c3-site a { color: var(--gb-cloth); }
+.c3-wait { margin: 6px 0 0; font-size: 0.74rem; font-style: italic; color: var(--gb-mute); }
+.c3-empty { padding: 20px 16px; color: var(--gb-mute); }
+.c3-reg.c3-signing .c3-head, .c3-reg.c3-signing .c3-rows { display: none; }
+.c3-reg .gb-signer { flex: 1; min-height: 0; border: 0; box-shadow: none; border-radius: 10px; }
+.c3-reg .gb-make { grid-template-columns: 1fr; }
+.c3-reg .gb-big { height: 13rem; }
+
+body.dev .c3-reg { background: rgba(10, 17, 12, 0.95); border-color: #4f6440; color: #cfe0c4; font-family: var(--gb-mono); }
+body.dev .c3-head, body.dev .c3-row { border-color: #2c3a27; }
+body.dev .c3-rowbtn:hover, body.dev .c3-row.open .c3-rowbtn { background: #18241a; }
+body.dev .c3-who b { color: #f5a84e; }
+body.dev .c3-chip { background: transparent; border-color: #2c3a27; color: #cfe0c4; }
+body.dev .c3-chip[aria-pressed="true"] { background: #cfe0c4; color: #0a110c; }
+body.dev .c3-x { color: #cfe0c4; border-color: #4f6440; }
+body.dev .c3-head .copy-slot, body.dev .c3-more .copy-slot { color: var(--w-sage, #a3ae8a); }
+body.dev .c3-site a { color: #f5a84e; }
+
+@media (max-width: 760px) {
+  .c3-reg { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: var(--c3-h, 56dvh); border-radius: 14px 14px 0 0; transition: height 0.35s var(--ease-glide); }
+  .c3-grab { display: block; height: 22px; cursor: grab; touch-action: none; flex: none; position: relative; }
+  .c3-grab::after { content: ""; position: absolute; left: 50%; top: 8px; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: #c9b48c; }
+  .c3-head { padding-top: 2px; }
+  .c3-head .copy-slot { display: none; }
+  .c3-reg.c3-placing { height: 30dvh; }
+}
+@media (prefers-reduced-motion: reduce) { .c3-reg { transition: none; } }
