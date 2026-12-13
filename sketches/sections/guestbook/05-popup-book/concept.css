@@ -1,0 +1,83 @@
+/* Concept 05: the pop-up visitors' book. A cloth-bound book over the world; on each right page a
+   paper flat stands up off the gutter on a fold (CSS 3D), on the left the printed entry and map. */
+.c5-scrim { position: fixed; inset: 0; z-index: 29; background: rgba(40, 32, 18, 0.32); }
+.c5-scrim[hidden] { display: none; }
+body.dev .c5-scrim { background: rgba(0, 0, 0, 0.5); }
+.c5-book { position: fixed; z-index: 30; left: 50%; top: 50%; width: min(860px, calc(100vw - 20px)); translate: -50% -50%; font-family: var(--font); color: var(--gb-ink); }
+.c5-book[hidden] { display: none; }
+.c5-spread {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 26rem;
+  padding: 9px; border-radius: 8px; background: #2f3b26; box-shadow: 0 24px 60px rgba(20, 14, 4, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.c5-pg { position: relative; background: #f8f1e0; padding: 22px 24px 16px; min-width: 0; }
+.c5-left { border-radius: 4px 0 0 4px; box-shadow: inset -18px 0 22px -18px rgba(60, 40, 10, 0.45); display: flex; flex-direction: column; }
+.c5-right { border-radius: 0 4px 4px 0; box-shadow: inset 18px 0 22px -18px rgba(60, 40, 10, 0.45); perspective: 900px; perspective-origin: 50% 20%; display: flex; flex-direction: column; justify-content: flex-end; }
+.c5-stage { position: absolute; left: 0; right: 0; top: 10%; bottom: 22%; transform-style: preserve-3d; }
+.c5-pop {
+  position: absolute; left: 20%; right: 20%; top: 8%; bottom: 0; transform-origin: 50% 100%; transform-style: preserve-3d;
+  filter: drop-shadow(0 8px 6px rgba(60, 40, 10, 0.25));
+}
+.c5-pop[hidden] { display: none; }
+.c5-pop canvas { width: 100%; height: 100%; display: block; }
+.c5-pop.c5-mine canvas { filter: grayscale(1) contrast(0.8) brightness(1.15); opacity: 0.85; }
+.c5-fold { /* the paper tab the flat stands on */
+  position: absolute; left: 30%; right: 30%; bottom: -10px; height: 14px; background: #efe3c6; transform: rotateX(70deg); transform-origin: 50% 0;
+  box-shadow: 0 2px 4px rgba(60, 40, 10, 0.2);
+}
+.c5-rp { position: relative; z-index: 2; }
+.c5-cover-note { margin: 0; font-size: 0.85rem; color: var(--gb-mute); text-align: center; }
+.c5-inside { margin: auto 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.c5-inside .copy-slot { color: var(--olive); align-self: stretch; }
+.c5-entry { display: flex; flex-direction: column; gap: 4px; height: 100%; }
+.c5-ribbon { margin: -22px 0 8px -24px; }
+.c5-ribbon span { display: inline-block; padding: 6px 14px 6px 24px; background: var(--gb-cloth); color: #f4e4c4; font: 600 0.74rem var(--gb-mono); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%); }
+.c5-where { margin: auto 0 0; display: flex; gap: 10px; align-items: center; }
+.c5-map { width: 120px; height: 74px; flex: none; }
+.c5-gone { width: 120px; height: 74px; flex: none; border: 1px dashed #c9b48c; border-radius: 6px; }
+.c5-where figcaption { font-size: 0.74rem; color: var(--gb-mute); }
+.c5-find { align-self: flex-start; margin-top: 8px; font: 600 0.78rem var(--font); padding: 5px 12px; border-radius: 99px; border: 1px solid #c9a978; background: #fffaf0; cursor: pointer; color: var(--gb-ink); }
+.c5-tabs { position: absolute; right: -32px; top: 18px; display: flex; flex-direction: column; gap: 4px; }
+.c5-tab {
+  writing-mode: vertical-rl; padding: 10px 5px; border: 0; border-radius: 0 5px 5px 0; cursor: pointer;
+  font: 600 0.66rem var(--font); letter-spacing: 0.06em; color: #f8f1e0; box-shadow: 2px 2px 4px rgba(20, 14, 4, 0.25);
+}
+.c5-t0 { background: #2d5f86; } .c5-t1 { background: #6f7446; } .c5-t2 { background: #c08a2b; } .c5-t3 { background: #a3391f; }
+.c5-tab[aria-selected="true"] { translate: 6px 0; }
+.c5-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+.c5-nav > button:not(.c5-close) { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #c9a978; background: var(--gb-paper); color: var(--gb-ink); font: 600 1.15rem var(--font); cursor: pointer; }
+.c5-nav button:disabled { opacity: 0.35; }
+.c5-count { font-size: 0.8rem; color: #f8f1e0; min-width: 8em; text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.c5-close, .c5-reopen button { font: 600 0.85rem var(--font); padding: 8px 14px; border-radius: 99px; cursor: pointer; background: var(--gb-paper); color: var(--gb-ink); border: 1px solid #c9a978; }
+.c5-reopen { position: fixed; z-index: 31; left: 50%; bottom: 70px; transform: translateX(-50%); }
+.c5-reopen[hidden] { display: none; }
+
+/* signing: the signer is your page */
+.c5-book.c5-signing .c5-pg, .c5-book.c5-signing .c5-tabs, .c5-book.c5-signing .c5-nav { visibility: hidden; }
+.c5-book .gb-signer { position: absolute; inset: 9px; border-radius: 4px; box-shadow: none; background: #f8f1e0; border: 0; }
+.c5-book.c5-placing { top: auto; bottom: 10px; translate: -50% 0; }
+.c5-book.c5-placing .c5-spread { min-height: 0; height: 30vh; }
+
+body.dev .c5-spread { background: #0a110c; box-shadow: 0 0 0 1px #4f6440; }
+body.dev .c5-pg, body.dev .c5-book .gb-signer { background: #0f1811; color: #cfe0c4; font-family: var(--gb-mono); }
+body.dev .c5-left { box-shadow: inset -1px 0 0 #4f6440; }
+body.dev .c5-right { box-shadow: none; }
+body.dev .c5-fold { background: transparent; box-shadow: inset 0 0 0 1px #aebf8f; }
+body.dev .c5-pop { filter: none; }
+body.dev .c5-ribbon span { background: transparent; color: #f5a84e; box-shadow: inset 0 0 0 1px #f5a84e; }
+body.dev .gb-name { color: #f5a84e; }
+body.dev .c5-msg, body.dev .c5-entry .gb-msg { font-family: var(--gb-mono); color: #f4e9cc; }
+body.dev .c5-find, body.dev .c5-close, body.dev .c5-reopen button { background: rgba(10, 17, 12, 0.92); color: #cfe0c4; border-color: #4f6440; font-family: var(--gb-mono); }
+
+@media (max-width: 640px) {
+  .c5-book { top: auto; bottom: 58px; translate: -50% 0; }
+  .c5-spread { grid-template-columns: 1fr; grid-template-rows: 15rem auto; min-height: 0; }
+  .c5-right { order: -1; border-radius: 4px 4px 0 0; box-shadow: inset 0 -18px 22px -18px rgba(60, 40, 10, 0.45); }
+  .c5-left { border-radius: 0 0 4px 4px; box-shadow: none; padding: 14px 16px 12px; max-height: 40vh; overflow: auto; }
+  .c5-ribbon { margin: -14px 0 6px -16px; }
+  .c5-tabs { right: 8px; top: -26px; flex-direction: row; }
+  .c5-tab { writing-mode: horizontal-tb; border-radius: 5px 5px 0 0; padding: 5px 8px; }
+  .c5-tab[aria-selected="true"] { translate: 0 -4px; }
+  .c5-map, .c5-gone { width: 96px; height: 58px; }
+  .c5-nav { flex-wrap: wrap; }
+  .c5-reopen { bottom: 64px; }
+}

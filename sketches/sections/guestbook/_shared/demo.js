@@ -69,7 +69,7 @@ export function entries(n, seed = 1) {
   const pool = TRAY.filter((m) => m.id !== 'snake');
   const span = Math.max(30, n * 2.2); // days from the first signature to today
   for (let i = 0; i < n; i++) {
-    const age = i === 0 ? span : span * (1 - i / n) * (0.85 + R() * 0.15);
+    const age = i === 0 ? span : span * (1 - (i + R() * 0.8) / n); // oldest first, always in order
     const m = i === 0 ? model('lantern') : R() < 0.03 ? model('snake') : pick(pool);
     const first = pick(FIRST), last = pick(LAST);
     const e = {

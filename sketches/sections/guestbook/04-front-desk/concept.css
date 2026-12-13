@@ -1,0 +1,91 @@
+/* Concept 04: the front desk. A paper interior grown out of the inn's door: wallpaper, the key rack,
+   a counter with the register open on it, a bell, a lamp. */
+.c4-room {
+  position: fixed; inset: 0; z-index: 30; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 220, 160, 0.35), transparent 60%),
+    repeating-linear-gradient(90deg, #efe2c4 0 22px, #ead9b6 22px 24px, #efe2c4 24px 46px);
+  font-family: var(--font); color: var(--gb-ink);
+}
+.c4-room[hidden] { display: none; }
+.c4-wall { display: flex; flex-direction: column; align-items: center; padding: 22px 20px 0; min-height: 0; }
+.c4-plaque {
+  margin: 0 0 10px; padding: 4px 18px; background: var(--gb-cloth); color: #f4e4c4; border-radius: 3px;
+  font: 600 0.72rem var(--font); letter-spacing: 0.24em; text-transform: uppercase; box-shadow: 0 2px 0 #4e1d19;
+}
+.c4-rack-wrap {
+  max-width: min(980px, 100%); max-height: max(150px, calc(100vh - 480px)); min-height: 0; overflow: auto; padding: 10px; border-radius: 6px;
+  background: #6a4f31; box-shadow: inset 0 0 0 4px #8a6a42, 0 10px 22px rgba(40, 25, 10, 0.35);
+  scrollbar-width: thin; scrollbar-color: #a98758 transparent;
+}
+.c4-rack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, 64px); grid-auto-rows: 64px; gap: 4px; width: min(940px, calc(100vw - 80px)); }
+.c4-hole {
+  position: relative; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 2px; cursor: pointer;
+  background: linear-gradient(#3e2c18, #57412a 30%, #6a4f31); box-shadow: inset 0 6px 8px rgba(0, 0, 0, 0.45);
+}
+.c4-hole canvas { position: absolute; inset: 4px 4px 12px; width: 56px; height: 48px; }
+.c4-tag { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); padding: 0 4px; font: 600 0.6rem/1.3 var(--gb-mono); color: #3a2a18; background: #f1e3c2; border-radius: 2px; }
+.c4-hole.c4-out-now::after { content: ""; position: absolute; right: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: #b3bb90; box-shadow: 0 0 0 1px #3e2c18; }
+.c4-hole.on { box-shadow: inset 0 6px 8px rgba(0, 0, 0, 0.45), 0 0 0 2px #f5c46d; }
+.c4-hole:focus-visible { outline: 2px solid #f5c46d; outline-offset: 1px; }
+.c4-hole.c4-mine { background: repeating-linear-gradient(45deg, #57412a 0 6px, #4b3823 6px 12px); }
+.c4-hole.c4-mine canvas { filter: grayscale(1) brightness(1.3); opacity: 0.85; }
+.c4-none { grid-column: 1 / -1; color: #f1e3c2; padding: 8px; }
+.c4-none .copy-slot { color: #f1e3c2; }
+
+.c4-counter { position: relative; height: 150px; }
+.c4-top { position: absolute; left: 0; right: 0; top: 0; height: 26px; background: linear-gradient(#8a2f28, #6e2721); box-shadow: 0 -2px 0 #a33a31; }
+.c4-front { position: absolute; left: 0; right: 0; top: 26px; bottom: 0; background: repeating-linear-gradient(90deg, #8a6a42 0 90px, #7c5d38 90px 92px); box-shadow: inset 0 10px 14px rgba(0, 0, 0, 0.25); }
+.c4-drawer { position: absolute; left: 50%; top: 22px; width: 160px; height: 34px; margin-left: -80px; border-radius: 3px; background: #9c7b4f; box-shadow: inset 0 0 0 2px #6a4f31; }
+.c4-drawer::after { content: ""; position: absolute; left: 50%; top: 14px; width: 30px; height: 6px; margin-left: -15px; border-radius: 3px; background: #3e2c18; }
+.c4-bell {
+  position: absolute; right: max(30px, calc(50% - 470px)); top: -34px; width: 60px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.c4-bell span { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 28px; border-radius: 28px 28px 2px 2px; background: radial-gradient(circle at 35% 30%, #fff3c8, #d4a640 55%, #8c6a1c); }
+.c4-bell span::before { content: ""; position: absolute; left: 50%; top: -6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #8c6a1c; }
+.c4-bell::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; border-radius: 2px; background: #2b2a2e; }
+.c4-bell:focus-visible { outline: 2px solid #f5c46d; outline-offset: 2px; border-radius: 8px; }
+.c4-lamp { position: absolute; left: max(30px, calc(50% - 470px)); top: -70px; width: 34px; height: 70px; }
+.c4-lamp::before { content: ""; position: absolute; left: 15px; top: 24px; width: 4px; height: 46px; background: #2b2a2e; }
+.c4-lamp::after { content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 26px; border-radius: 4px 4px 14px 14px; background: #2f3b26; box-shadow: 0 18px 34px 10px rgba(255, 200, 120, 0.4); }
+
+.c4-book { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); width: min(640px, calc(100vw - 24px)); z-index: 2; }
+.c4-book .gb-pg, .c4-book .gb-face { min-height: 15rem; }
+.c4-book .gb-thumb { height: 5rem; }
+.c4-book .gb-spread { transform: perspective(1200px) rotateX(14deg); transform-origin: 50% 100%; }
+.c4-nav { position: absolute; left: 16px; bottom: 16px; z-index: 3; display: flex; gap: 8px; }
+.c4-nav button, .c4-outbar button {
+  font: 600 0.85rem var(--font); padding: 8px 14px; border-radius: 99px; cursor: pointer;
+  background: var(--gb-paper); color: var(--gb-ink); border: 1px solid #c9a978; box-shadow: 0 3px 8px rgba(40, 30, 10, 0.25);
+}
+.c4-nav button[hidden], .c4-outbar[hidden] { display: none; }
+.c4-outbar { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 31; }
+.c4-room.c4-signing .c4-book, .c4-room.c4-signing .c4-nav { visibility: hidden; }
+.c4-signer { position: fixed; z-index: 33; left: 50%; bottom: 12px; translate: -50% 0; width: min(720px, calc(100vw - 16px)); max-height: 76vh; }
+.c4-signer.c4-placing { max-height: 32vh; }
+
+/* dev mode: the room is drawn as a wireframe plan */
+body.dev .c4-room { background: #0a110c; background-image: linear-gradient(rgba(79, 100, 64, 0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 100, 64, 0.18) 1px, transparent 1px); background-size: 24px 24px; color: #cfe0c4; }
+body.dev .c4-plaque { background: transparent; color: #f5a84e; box-shadow: inset 0 0 0 1px #f5a84e; font-family: var(--gb-mono); }
+body.dev .c4-rack-wrap { background: transparent; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c4-hole { background: #0f1811; box-shadow: inset 0 0 0 1px #2c3a27; }
+body.dev .c4-tag { background: transparent; color: #8fa47e; }
+body.dev .c4-top { background: transparent; box-shadow: inset 0 0 0 1px #aebf8f; }
+body.dev .c4-front { background: transparent; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c4-drawer { background: transparent; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c4-nav button, body.dev .c4-outbar button { background: rgba(10, 17, 12, 0.92); color: #cfe0c4; border-color: #4f6440; font-family: var(--gb-mono); }
+
+@media (max-width: 600px) {
+  .c4-wall { padding: 14px 8px 0; }
+  .c4-rack-wrap { overflow-x: auto; overflow-y: hidden; max-height: 154px; }
+  .c4-rack { grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(2, 64px); grid-auto-columns: 64px; width: max-content; }
+  .c4-counter { height: 70px; }
+  .c4-drawer { display: none; }
+  .c4-book { bottom: 64px; }
+  .c4-book .gb-pg, .c4-book .gb-face { min-height: 0; height: 44vh; }
+  .c4-book .gb-spread { transform: none; }
+  .c4-nav { bottom: 12px; left: 8px; }
+  .c4-bell { top: -40px; right: 14px; }
+  .c4-lamp { display: none; }
+  .c4-outbar { bottom: 64px; }
+}

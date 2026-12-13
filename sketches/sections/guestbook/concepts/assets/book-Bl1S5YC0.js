@@ -1,4 +1,4 @@
-import{A as e,D as t,a as n,c as r,u as i}from"./pick-CUn76XRK.js";var a={land:`on the meadow`,beach:`on the beach`,water:`afloat`};function o({entries:o,whereOf:s=()=>`land`,onPage:c=()=>{},onSign:l=()=>{},mode:u=`auto`,invite:d=`One or two lines: the invitation to sign`,reduced:f=()=>matchMedia(`(prefers-reduced-motion: reduce)`).matches,cls:p=``}={}){let m=null,h=document.createElement(`section`);h.className=`gb-book ${p}`,h.setAttribute(`aria-label`,`The guestbook`),h.innerHTML=`
+import{A as e,D as t,a as n,c as r,u as i}from"./pick-BqKQ-8u1.js";var a={land:`on the meadow`,beach:`on the beach`,water:`afloat`};function o({entries:o,whereOf:s=()=>`land`,onPage:c=()=>{},onSign:l=()=>{},mode:u=`auto`,invite:d=`One or two lines: the invitation to sign`,reduced:f=()=>matchMedia(`(prefers-reduced-motion: reduce)`).matches,cls:p=``}={}){let m=null,h=document.createElement(`section`);h.className=`gb-book ${p}`,h.setAttribute(`aria-label`,`The guestbook`),h.innerHTML=`
     <div class="gb-spread"><div class="gb-pg gb-l"></div><div class="gb-pg gb-r"></div></div>
     <nav class="gb-nav">
       <button type="button" class="gb-prev" aria-label="Previous page">‹</button>
