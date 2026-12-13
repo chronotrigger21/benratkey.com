@@ -1,0 +1,41 @@
+/* Concept 01: the book on the sea. The book lies on the water in front of the island, tipped back a
+   little as if floating; the tray rises in its place when you sign. */
+.c1-sea {
+  position: fixed; left: 50%; bottom: 0; z-index: 30; transform: translateX(-50%);
+  width: min(780px, 94vw); padding: 0 0 18px; perspective: 1400px; pointer-events: none;
+}
+.c1-sea > * { pointer-events: auto; }
+.c1-sea .gb-book { transform: rotateX(9deg); transform-origin: 50% 100%; }
+.c1-sea .gb-pg, .c1-sea .gb-face { min-height: 19rem; }
+.c1-water { /* ripples where the book meets the sea */
+  position: absolute; left: 4%; right: 4%; bottom: 6px; height: 34px; pointer-events: none; z-index: -1;
+  border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.5); box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.16), 0 0 0 20px rgba(255, 255, 255, 0.08);
+  opacity: 0; transition: opacity 0.6s 0.3s;
+}
+.c1-sea.on .c1-water { opacity: 1; }
+body.dev .c1-water { border-color: rgba(174, 191, 143, 0.4); box-shadow: 0 0 0 9px rgba(174, 191, 143, 0.12), 0 0 0 20px rgba(174, 191, 143, 0.06); }
+.c1-close {
+  position: absolute; right: -6px; top: -14px; z-index: 5; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid #c9a978; background: var(--gb-paper); color: var(--gb-ink); font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 3px 8px rgba(40, 30, 10, 0.2);
+}
+body.dev .c1-close { background: #0a110c; color: #cfe0c4; border-color: #4f6440; }
+.c1-sea .gb-signer { max-height: 56vh; }
+.c1-sea.c1-placing .gb-signer { max-height: 32vh; }
+.c1-sea .gb-signer[hidden], .c1-sea .gb-book[hidden] { display: none; }
+
+/* pressed pieces: flat and faded, like a flower kept in a book */
+.c1-pressed .gb-thumb { transform: scaleY(0.42); filter: sepia(0.7) saturate(0.6) contrast(0.9); opacity: 0.8; }
+.c1-pressed footer { font-style: italic; }
+
+@media (max-width: 600px) {
+  .c1-sea { width: 100vw; padding: 0 6px 8px; box-sizing: border-box; bottom: 50px; }
+  .c1-sea .gb-book { transform: none; }
+  .c1-sea .gb-pg, .c1-sea .gb-face { min-height: 0; height: 40vh; }
+  .c1-sea .gb-msg { font-size: 0.92rem; }
+  .c1-sea .gb-signer { max-height: 60vh; }
+  .c1-sea.c1-placing .gb-signer { max-height: 30vh; }
+  .c1-close { right: 4px; top: -40px; }
+}
+
+.c1-sea:has(.gb-signer:not([hidden])) .c1-close { display: none; }

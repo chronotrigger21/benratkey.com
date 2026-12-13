@@ -2,6 +2,8 @@
 // with a weathervane that turns with the wind, and the sign on its own post by the path.
 export default {
   id: '02-wing', name: 'The inn with a wing', kind: 'inn',
+  // points a concept pins things to (the model's own space, front +x): the odometer's face, the door, the sign
+  anchors: { odometer: [11.75, -8.2, 5.5], door: [11.6, -3, 4], sign: [20, -13, 11] },
   options: [
     { id: 'walls', label: 'Walls', type: 'colour', values: ['cream', 'parchment', 'rose', 'sky'] },
     { id: 'roof', label: 'Roof', type: 'colour', values: ['slate', 'oxblood', 'forest', 'kraftDark'] },

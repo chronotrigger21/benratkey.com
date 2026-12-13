@@ -2,6 +2,8 @@
 // limewash, two dormers in a steep roof and a tall chimney. The sign hangs from the first floor.
 export default {
   id: '03-timber', name: 'The tall timber inn', kind: 'inn',
+  // points a concept pins things to (the model's own space, front +x): the odometer's face, the door, the sign
+  anchors: { odometer: [11.1, 2.6, 5.3], door: [10.6, -2.5, 3.7], sign: [14.5, -12.8, 12] },
   options: [
     { id: 'walls', label: 'Limewash', type: 'colour', values: ['cream', 'parchment', 'rose', 'mustard'] },
     { id: 'roof', label: 'Roof', type: 'colour', values: ['slate', 'oxblood', 'kraftDark', 'forest'] },

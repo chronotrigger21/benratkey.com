@@ -1,0 +1,148 @@
+// The Guestbook island for the phase 2 concepts: the knick-knack bench's refit (tools/knickbench/
+// island.js, round 1's ratings: radius 110, a narrower beach, a bigger inn) holding the demo
+// entries' pieces. Call refit() before the world boots; it rewrites the Guestbook's ISLANDS def.
+//
+//   refit({ entries, innId, max, grow, seed }) -> { r, placed, next(where), innAnchor(name), slots }
+//     entries  the demo entries (demo.js), oldest first
+//     innId    which inn (sketches/sections/guestbook/inns/), or 'today' for today's house
+//     max      only the newest `max` entries stand on the island (the rest are in the book)
+//     grow     false: the island stays at radius 110 however many sign (a concept handles the rest)
+//
+// Each piece's prop carries `entry: <no>`, so a concept finds it in the built world
+// (__world.island('guestbook').isl.props). Positions here are relative to the island's centre.
+import { ISLANDS, buildIsland, rng } from '../../../../site/world/geometry.js';
+import { instance } from '../../../../site/world/knicks/kit.js';
+import { FRONT, rotPoint, defaults } from '../../../../site/world/knicks/kit.js';
+import { model } from './demo.js';
+
+const innFiles = import.meta.glob('../inns/*.js', { eager: true });
+export const INNS = Object.entries(innFiles).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
+
+const T = (s, h, side, top, off) => ({ s, h, side, top, off });
+const KEEP = ['house', 'signpost', 'lectern', 'lamppost'];
+export const INN_FACING = -0.45; // a three-quarter view: its front and one side
+const TREES = [[-52, 10, 0.9], [-56, -30, 0.75], [4, -62, 0.85], [44, -44, 0.8, true]];
+export const R0 = 110;
+const SP = 13; // slot spacing (a piece is about 6–10 across)
+/** Glow in dev mode: Ben's pick from the bench's comparison (soft) */
+export const GLOW = 0.3;
+
+const hull2 = (pts) => {
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo.at(-2), lo.at(-1), q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()) { while (up.length >= 2 && cr(up.at(-2), up.at(-1), q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+export const inPoly = (pt, poly) => {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if (yi > pt[1] !== yj > pt[1] && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+};
+export const edgeDist = (pt, poly) => {
+  let best = Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy;
+    const t = Math.max(0, Math.min(1, ((pt[0] - a[0]) * vx + (pt[1] - a[1]) * vy) / l2));
+    best = Math.min(best, Math.hypot(pt[0] - a[0] - vx * t, pt[1] - a[1] - vy * t));
+  }
+  return best;
+};
+
+/** A piece's world-ready prop build, tagged with its entry. */
+export const pieceBuild = (e) => (X, Y, Z) => ({ ...instance(model(e.piece), e.choices, X, Y, Z, e.facing), entry: e.no, glow: GLOW });
+
+export function refit({ entries = [], innId = null, max = Infinity, grow = true, seed = 1, def: defIn = null } = {}) {
+  const def = defIn || ISLANDS.find((d) => d.id === 'guestbook');
+  const innModel = INNS.find((m) => m.id === innId) || (innId === 'today' ? null : INNS[0]);
+  const innHull = innModel && hull2(instance(innModel, defaults(innModel), 0, 0, 0, INN_FACING).meshes.flatMap((m) => m.faces.flatMap((f) => f.p.map((p) => [p[0], p[1]]))));
+  const nearInn = (pt, at, pad) => innHull && (() => { const h = innHull.map(([x, y]) => [x + at[0], y + at[1]]); return inPoly(pt, h) || edgeDist(pt, h) < pad; })();
+
+  function shape(r) {
+    const k = r / 95, off = [-10 * k, -10 * k], squeeze = 0.88 * k;
+    const at = ([x, y]) => [off[0] + x * squeeze, off[1] + y * squeeze];
+    const fixed = def.props.filter((p) => KEEP.includes(p.type)).map((p) => ({ ...p, at: at(p.at) }));
+    const house = fixed.find((p) => p.type === 'house');
+    if (innModel) Object.assign(house, { type: 'inn', build: (X, Y, Z) => instance(innModel, defaults(innModel), X, Y, Z, INN_FACING) });
+    const clear = (p) => p === house || !nearInn(p.at, house.at, 5);
+    const trees = TREES.map(([x, y, s, round]) => ({ type: 'tree', tier: 1, at: at([x, y]), s, round })).filter(clear);
+    return {
+      d: { ...def, r, tiers: [T(1, 8, 'kraft', 'sand'), { s: 0.84, h: 2.5, side: 'kraftDark', top: 'kraftDark', sheet: true, off }, T(0.8, 10, 'moss', 'meadow', off)], props: [...fixed.filter(clear), ...trees] },
+      house,
+    };
+  }
+
+  function slots(r) {
+    const { d, house } = shape(r), isl = buildIsland(d, 0, 0);
+    const sand = isl.tiers[0].poly, sheet = isl.tiers[1].poly, meadow = isl.tiers[2].poly;
+    const blocked = (pt) => isl.props.some((p) => {
+      if (p.type === 'tuft') return false;
+      const [x, y] = p.base;
+      if (p.type === 'house') return Math.abs(pt[0] - x) < 24 && Math.abs(pt[1] - y) < 19;
+      if (p.type === 'inn') return nearInn(pt, [x, y], 7);
+      return Math.hypot(pt[0] - x, pt[1] - y) < (p.type === 'tree' ? 11 : 10);
+    });
+    const out = { land: [], beach: [], water: [] };
+    for (let row = -24; row <= 24; row++) {
+      for (let col = -24; col <= 24; col++) {
+        const pt = [col * SP + (row % 2 ? SP / 2 : 0), row * SP * 0.87];
+        if (Math.hypot(...pt) > r * 1.1 || blocked(pt)) continue;
+        if (inPoly(pt, meadow)) { if (edgeDist(pt, meadow) > 6) out.land.push(pt); }
+        else if (inPoly(pt, sand) && !inPoly(pt, sheet) && edgeDist(pt, sand) > 6 && edgeDist(pt, sheet) > 6) out.beach.push(pt);
+      }
+    }
+    for (const [out0, step] of [[11, 17], [25, 20]]) {
+      const n = Math.round((Math.PI * 2 * (r + out0)) / step);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2, dir = [Math.cos(a), Math.sin(a)];
+        if (dir[0] + dir[1] < -0.35) continue;
+        let lo = 0, hi = r * 2;
+        for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; (inPoly([dir[0] * m, dir[1] * m], sand) ? (lo = m) : (hi = m)); }
+        out.water.push([dir[0] * (lo + out0), dir[1] * (lo + out0)]);
+      }
+    }
+    return { ...out, d, house, isl };
+  }
+
+  const show = entries.slice(Math.max(0, entries.length - max));
+  const need = (k) => show.filter((e) => (model(e.piece).where || ['land']).every((w) => w === k)).length;
+  let s;
+  for (let r = R0; ; r += 8) {
+    s = slots(r);
+    const dry = show.length - need('water');
+    if (!grow || (s.land.length >= need('land') * 1.1 + 4 && s.land.length + s.beach.length >= dry * 1.1 + 6) || r > 400) break;
+  }
+  const R = rng(seed * 7919 + 17);
+  const free = { land: s.land, beach: s.beach, water: s.water };
+  for (const k of Object.keys(free)) { const a = free[k]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }
+  const tierZ = { land: s.isl.tiers[2].z0 + s.isl.tiers[2].h, beach: s.isl.tiers[0].z0 + s.isl.tiers[0].h, water: 0 };
+  const placed = [];
+  for (const e of show) {
+    const kinds = (model(e.piece).where || ['land']).slice().sort((a, b) => free[b].length - free[a].length);
+    const kind = kinds.find((k) => free[k].length);
+    if (!kind) continue;
+    const at = free[kind].pop();
+    placed.push({ entry: e, kind, at, z: tierZ[kind] });
+    s.d.props.push({ type: 'knick', tier: kind === 'land' ? 1 : 0, at, water: kind === 'water', build: pieceBuild(e) });
+  }
+  Object.assign(def, s.d);
+  return {
+    r: s.d.r, placed, free, tierZ, innModel, house: s.house,
+    /** The next free spot for a new piece that can stand on `where` (a list), or null. */
+    next(where = ['land']) {
+      const kind = where.slice().sort((a, b) => free[b].length - free[a].length).find((k) => free[k].length);
+      return kind ? { kind, at: free[kind].at(-1), z: tierZ[kind] } : null;
+    },
+    /** A point on the inn (its model's anchors: odometer, door, sign), relative to the island's centre. */
+    innAnchor(name) {
+      const a = innModel?.anchors?.[name];
+      const h = s.house, z0 = tierZ.land;
+      if (!a) return [h.at[0], h.at[1], z0 + 20];
+      const p = rotPoint(a, 'z', INN_FACING + FRONT, [0, 0, 0]);
+      return [h.at[0] + p[0], h.at[1] + p[1], z0 + p[2]];
+    },
+  };
+}

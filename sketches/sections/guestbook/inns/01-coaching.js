@@ -2,6 +2,8 @@
 // sign with an open book on it, a lantern, and the paper odometer by the door.
 export default {
   id: '01-coaching', name: 'The coaching inn', kind: 'inn',
+  // points a concept pins things to (the model's own space, front +x): the odometer's face, the door, the sign
+  anchors: { odometer: [12.75, 2.3, 5.5], door: [12.6, -4, 4], sign: [16, -19.4, 12.4] },
   options: [
     { id: 'walls', label: 'Walls', type: 'colour', values: ['cream', 'parchment', 'rose', 'sky'] },
     { id: 'roof', label: 'Roof', type: 'colour', values: ['oxblood', 'slate', 'kraftDark', 'forest'] },

@@ -32,7 +32,7 @@ import { proj, setShadow } from './iso.js';
 import { createAmbience } from './ambctl.js';
 import { PRESETS as AMB_PRESETS } from './ambience.js';
 import { CONTENT, ORDER } from './content.js';
-import { projectList, findProject, isReal, isPreview, mainland, regrow, fillTo, addProject, resetProjects, resetSeed, BUILT_SEED, currentSeed, DATA } from './projects.js';
+import { projectList, findProject, isReal, isPreview, mainland, regrow, fillTo, addProject, resetProjects, resetSeed, BUILT_SEED, currentSeed, DATA, HOOKS } from './projects.js';
 import { hash, MEADOW_TOP } from './land.js';
 import { slot as slotHtml, esc } from './pages/util.js';
 import * as sound from './sound.js';
@@ -436,6 +436,7 @@ function select(group, { fromKeyboard = false, dur = 1450 } = {}) {
   if (!selected) prevCam = { ...cam };
   closePanel();
   markSelected(group);
+  if (hook.islands[group]) { hook.islands[group].enter({ dur, fromKeyboard }); return; } // a section concept lands instead
   const go = () => {
     fillPanel(group);
     openPanel();
@@ -447,6 +448,7 @@ function select(group, { fromKeyboard = false, dur = 1450 } = {}) {
 /** Leave the island for the overview (or `to`). */
 function back(to = null, dur = 1300) {
   if (!selected) { if (to) glideTo(to, dur); return; }
+  hook.islands[selected]?.leave?.();
   closePanel();
   markSelected(null);
   labelsEl.querySelectorAll('.lm.hi').forEach((n) => n.classList.remove('hi'));
@@ -608,6 +610,7 @@ function tap(target, sx, sy) {
     if (pages.current.format === 'placeholder') router.up();
     return;
   }
+  for (const f of hook.taps) if (f(sx, sy, target)) return; // a section concept took the tap
   const lm = hitLandmark(sx, sy);
   if (lm) { router.go(`/projects/${lm}`); return; }
   const pl = hitPlot(sx, sy);
@@ -646,6 +649,51 @@ const world = {
   reduced: () => reduced,
 };
 const pages = createPages(world);
+
+// ======================================================================
+//  SECTION CONCEPTS (a dev hook, off in production): a concept in sketches/sections/ drives the
+//  world through window.__world. It can take over an island's landing (enter/leave instead of the
+//  card), take taps before the world does, draw over every frame, read the camera and frame a box.
+// ======================================================================
+const hook = { islands: {}, taps: [], frames: [] };
+if (HOOKS) {
+  const bobOf = (group) => bobs.find((b) => b.r.isl.group === group && b.r.isl.name) || bobs.find((b) => b.r.isl.group === group);
+  window.__world = {
+    /** island(group): its main island (center, tiers, props as built) and its bbox in projected space. */
+    island: (group) => { const b = bobOf(group); return b && { isl: b.r.isl, bbox: b.r.bbox }; },
+    groupBox,
+    /** A world point [x, y, z] to the screen, riding its island's bob (and, in dev mode, the paper's lift if paper). */
+    toScreen(p, group, { paper = true } = {}) {
+      const [X, Y] = proj(p[0], p[1], p[2]), b = group && bobOf(group);
+      return toScreen(X, Y + (b ? b.y - (paper && dev ? 16 : 0) : 0));
+    },
+    screenToWorld: (sx, sy) => toWorld(sx, sy),
+    zoom: () => cam.z,
+    camera: () => ({ ...cam }),
+    size: () => [vw, vh],
+    phone,
+    /** Glide to frame a projected-space box: area 'full' | 'panel' | {w,h,cx,cy}. Resolves when it lands. */
+    frame(bb, { fill = 0.78, zmax = 2.4, area = 'full', dur = 1300 } = {}) {
+      const a = area === 'full' ? fullArea() : area === 'panel' ? panelArea() : area;
+      glideTo(focusOn(bb, fill, zmax, a, false), dur);
+      return glideDone();
+    },
+    overview,
+    own(group, handlers) { hook.islands[group] = handlers; },
+    onTap(f) { hook.taps.push(f); },
+    onFrame(f) { hook.frames.push(f); wake(); },
+    selected: () => selected,
+    isDev: () => dev,
+    reduced: () => reduced,
+    still: () => still,
+    wake: () => { dirty = true; wake(); },
+    toast,
+    go: (p, o) => router.go(p, o),
+    up: () => router.up(),
+    ready: () => firstDrawn, // the first frame is on screen
+  };
+  window.dispatchEvent(new Event('world:hook'));
+}
 
 // ======================================================================
 //  THE HAND-OFF (handoff.js): an island whose page lives outside the world (Writing -> the Gazette)
@@ -1019,6 +1067,7 @@ function frame(now) {
       if (firstFrame) { firstFrame(); firstFrame = null; }
     }
   }
+  for (const f of hook.frames) if (f({ t, now })) active = true; // section concepts draw over the frame
   // render on demand: with nothing moving (the lite tier at rest), the loop goes to sleep
   if (active || dirty || BENCH) requestAnimationFrame(frame);
   else looping = false;

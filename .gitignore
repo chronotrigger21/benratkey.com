@@ -10,3 +10,4 @@ api/.tree
 *.db-shm
 *.db-wal
 tools/knickbench/island/
+tools/guestbook/pages/
