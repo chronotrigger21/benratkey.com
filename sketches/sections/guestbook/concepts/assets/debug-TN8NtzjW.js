@@ -1,4 +1,4 @@
-import{BUILT_SEED as e,addProject as t,currentSeed as n,fillTo as r,projectList as i,removeLast as a,resetProjects as o,setSeed as s}from"./projects-B5rQqBJB.js";import{M as c,N as l,P as u,j as d}from"./main-BG4LcLmD.js";function f({onChange:f,tier:p,go:m,amb:h,isDev:g,flip:_,mainland:v,onSeed:y}){let b=document.createElement(`section`);b.className=`dbg`,b.setAttribute(`aria-label`,`Debug: project list`),b.innerHTML=`
+import{BUILT_SEED as e,addProject as t,currentSeed as n,fillTo as r,projectList as i,removeLast as a,resetProjects as o,setSeed as s}from"./projects-BRl7NW7F.js";import{M as c,N as l,P as u,j as d}from"./main-BRX5woq3.js";function f({onChange:f,tier:p,go:m,amb:h,isDev:g,flip:_,mainland:v,onSeed:y}){let b=document.createElement(`section`);b.className=`dbg`,b.setAttribute(`aria-label`,`Debug: project list`),b.innerHTML=`
     <button class="dbg-head" aria-expanded="true"><b>debug</b> <span class="dbg-count"></span><i aria-hidden="true">▾</i></button>
     <div class="dbg-body">
       <p class="dbg-label">Transition</p>

@@ -28,14 +28,14 @@ export const CONCEPTS = [
   ['06-dollhouse', 'The dollhouse inn'],
 ];
 
-export function startConcept({ id, name, max = Infinity, grow = true, setup, panelNote = '', defs = null, select = null }) {
+export function startConcept({ id, name, max = Infinity, grow = true, setup, panelNote = '', defs = null, select = null, inn = null, innFacing }) {
   const q = new URLSearchParams(location.search);
   const fill = fillOf(q);
   const seed = Math.abs(Math.round(+q.get('seed'))) || 1;
   const innId = q.get('inn') || null;
   const entries = demoEntries(fill, seed);
   defs?.({ entries, fill, seed });
-  const isl = refit({ entries: select ? select(entries) : entries, innId, max, grow, seed }); // select: which of them stand on the main island
+  const isl = refit({ entries: select ? select(entries) : entries, innId, inn, innFacing, max, grow, seed }); // select: which of them stand on the main island
   const where = new Map(isl.placed.map((p) => [p.entry.no, p.kind]));
   const ctx = {
     q, fill, seed, entries, isl, name,

@@ -693,6 +693,8 @@ if (HOOKS) {
     go: (p, o) => router.go(p, o),
     up: () => router.up(),
     ready: () => firstDrawn, // the first frame is on screen
+    /** Build the world again from ISLANDS (a concept changed a def's props). The camera stays put. */
+    rebuild: () => { build(); applyCam(); wake(); },
   };
   window.dispatchEvent(new Event('world:hook'));
 }

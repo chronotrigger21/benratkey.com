@@ -5,6 +5,7 @@
 import { meshFaces } from '../../../../site/world/build.js';
 import { place, local } from '../../../../site/world/knicks/kit.js';
 import { MOSS } from '../../../../site/world/devpal.js';
+import { faceFill } from '../../../../site/world/palette.js';
 import { model } from './demo.js';
 
 let cv = null, ctx = null, W = null, dpr = 1;
@@ -94,3 +95,23 @@ export function ring(c, at, r, { color = '#a3391f', width = 2, dash = null, grou
 
 /** A world point on screen (riding the bob; the paper layer unless dev). */
 export const screenOf = (at, group = 'guestbook') => S(at, group, !W.isDev());
+
+/** Draw world-space meshes as paper (the world's face colours, flat): a roof lifting off, a piece on
+ *  the move. offset [dx, dy, dz] in world units; tilt rotates about x through `pivot`. */
+export function drawMeshes(c, meshes, { offset = [0, 0, 0], alpha = 1, group = 'guestbook', dev = W.isDev() } = {}) {
+  c.save();
+  c.globalAlpha = alpha;
+  c.lineJoin = 'round';
+  const all = meshes.flatMap((m) => meshFaces(m).map((x) => ({ ...x, m })));
+  all.sort((a, b) => a.depth - b.depth);
+  for (const { f, n } of all) {
+    const pts = f.p.map((p) => S([p[0] + offset[0], p[1] + offset[1], p[2] + offset[2]], group, !dev));
+    c.beginPath();
+    pts.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y)));
+    c.closePath();
+    if (dev) { c.fillStyle = MOSS.voidSide; c.fill(); c.strokeStyle = MOSS.lines[0]; c.lineWidth = 1; c.stroke(); continue; }
+    const col = faceFill(f.mat, n, 0);
+    c.fillStyle = col; c.fill(); c.strokeStyle = col; c.lineWidth = 0.6; c.stroke();
+  }
+  c.restore();
+}

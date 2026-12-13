@@ -1,0 +1,44 @@
+/* Concept 06: the dollhouse inn. Door tags float over the rooms; a guest's card hangs off its room. */
+.c6-tags { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.c6-tags[hidden] { display: none; }
+.c6-tag {
+  position: absolute; left: 0; top: 0; translate: -50% -100%; pointer-events: auto;
+  display: flex; align-items: center; gap: 4px; padding: 2px 7px 2px 2px; border-radius: 99px;
+  background: var(--gb-paper); border: 1px solid #c9a978; box-shadow: 0 2px 6px rgba(40, 30, 10, 0.25);
+  font: 600 0.66rem var(--font); color: var(--gb-ink); cursor: pointer; white-space: nowrap;
+}
+.c6-tag b { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--gb-cloth); color: #f4e4c4; font-size: 0.66rem; }
+.c6-tag.gb-pencil { border-style: dashed; color: var(--gb-pencil); font-weight: 400; font-style: italic; }
+.c6-tag.gb-pencil b { background: #8a857c; }
+.c6-card {
+  position: fixed; left: 0; top: 0; z-index: 31; translate: 14px -50%; width: min(300px, calc(100vw - 40px));
+  padding: 12px 14px; border-radius: 8px; background: var(--gb-page); border: 1px solid #c9a978; box-shadow: 0 10px 26px rgba(40, 30, 10, 0.3);
+  font-family: var(--font); color: var(--gb-ink);
+}
+.c6-card header { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--gb-mute); }
+.c6-cx { border: 0; background: transparent; font-size: 1.1rem; cursor: pointer; color: var(--gb-ink); }
+.c6-card .gb-msg { max-height: 9em; }
+.c6-card footer { margin-top: 8px; font-size: 0.7rem; color: var(--gb-mute); border-top: 1px solid var(--gb-rule); padding-top: 6px; }
+.c6-bar { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 6px; border-radius: 99px; background: rgba(251, 246, 234, 0.94); box-shadow: 0 6px 18px rgba(40, 30, 10, 0.22); }
+.c6-bar[hidden] { display: none; }
+.c6-reg, .c6-x, .c6-sx { font: 600 0.85rem var(--font); padding: 8px 14px; border-radius: 99px; border: 1px solid #c9a978; background: transparent; color: var(--gb-ink); cursor: pointer; }
+.c6-x { padding: 6px 11px; }
+.c6-sheet { position: fixed; z-index: 32; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(760px, calc(100vw - 16px)); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.c6-sheet[hidden] { display: none; }
+.c6-sheet .gb-book { width: 100%; }
+.c6-sx { background: var(--gb-paper); }
+.c6-signer { position: fixed; z-index: 33; left: 50%; bottom: 12px; translate: -50% 0; width: min(720px, calc(100vw - 16px)); max-height: 70vh; }
+.c6-signer.c6-placing { max-height: 34vh; }
+body.dev .c6-tag, body.dev .c6-card, body.dev .c6-bar { background: rgba(10, 17, 12, 0.94); border-color: #4f6440; color: #cfe0c4; font-family: var(--gb-mono); }
+body.dev .c6-tag b { background: transparent; color: #f5a84e; box-shadow: inset 0 0 0 1px #f5a84e; }
+body.dev .c6-reg, body.dev .c6-x, body.dev .c6-sx, body.dev .c6-cx { color: #cfe0c4; border-color: #4f6440; background: transparent; }
+@media (max-width: 600px) {
+  .c6-bar { bottom: 60px; }
+  .c6-tag { font-size: 0.66rem; padding-right: 6px; }
+  .c6-card { translate: -50% 12px; }
+  .c6-sheet { bottom: 56px; }
+  .c6-sheet .gb-pg { height: 44vh; }
+  .c6-signer { bottom: 56px; }
+}
+.c6-bar button { white-space: nowrap; }
+@media (max-width: 600px) { .c6-reg, .c6-bar .gb-sign { padding: 7px 11px; font-size: 0.8rem; } }

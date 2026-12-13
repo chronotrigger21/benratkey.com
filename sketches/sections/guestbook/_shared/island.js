@@ -55,10 +55,10 @@ export const edgeDist = (pt, poly) => {
 /** A piece's world-ready prop build, tagged with its entry. */
 export const pieceBuild = (e) => (X, Y, Z) => ({ ...instance(model(e.piece), e.choices, X, Y, Z, e.facing), entry: e.no, glow: GLOW });
 
-export function refit({ entries = [], innId = null, max = Infinity, grow = true, seed = 1, def: defIn = null } = {}) {
+export function refit({ entries = [], innId = null, inn = null, innFacing = INN_FACING, max = Infinity, grow = true, seed = 1, def: defIn = null } = {}) {
   const def = defIn || ISLANDS.find((d) => d.id === 'guestbook');
-  const innModel = INNS.find((m) => m.id === innId) || (innId === 'today' ? null : INNS[0]);
-  const innHull = innModel && hull2(instance(innModel, defaults(innModel), 0, 0, 0, INN_FACING).meshes.flatMap((m) => m.faces.flatMap((f) => f.p.map((p) => [p[0], p[1]]))));
+  const innModel = inn || INNS.find((m) => m.id === innId) || (innId === 'today' ? null : INNS[0]); // inn: a concept's own inn model
+  const innHull = innModel && hull2(instance(innModel, defaults(innModel), 0, 0, 0, innFacing).meshes.flatMap((m) => m.faces.flatMap((f) => f.p.map((p) => [p[0], p[1]]))));
   const nearInn = (pt, at, pad) => innHull && (() => { const h = innHull.map(([x, y]) => [x + at[0], y + at[1]]); return inPoly(pt, h) || edgeDist(pt, h) < pad; })();
 
   function shape(r) {
@@ -66,7 +66,7 @@ export function refit({ entries = [], innId = null, max = Infinity, grow = true,
     const at = ([x, y]) => [off[0] + x * squeeze, off[1] + y * squeeze];
     const fixed = def.props.filter((p) => KEEP.includes(p.type)).map((p) => ({ ...p, at: at(p.at) }));
     const house = fixed.find((p) => p.type === 'house');
-    if (innModel) Object.assign(house, { type: 'inn', build: (X, Y, Z) => instance(innModel, defaults(innModel), X, Y, Z, INN_FACING) });
+    if (innModel) Object.assign(house, { type: 'inn', build: (X, Y, Z) => instance(innModel, defaults(innModel), X, Y, Z, innFacing) });
     const clear = (p) => p === house || !nearInn(p.at, house.at, 5);
     const trees = TREES.map(([x, y, s, round]) => ({ type: 'tree', tier: 1, at: at([x, y]), s, round })).filter(clear);
     return {
@@ -141,7 +141,7 @@ export function refit({ entries = [], innId = null, max = Infinity, grow = true,
       const a = innModel?.anchors?.[name];
       const h = s.house, z0 = tierZ.land;
       if (!a) return [h.at[0], h.at[1], z0 + 20];
-      const p = rotPoint(a, 'z', INN_FACING + FRONT, [0, 0, 0]);
+      const p = rotPoint(a, 'z', innFacing + FRONT, [0, 0, 0]);
       return [h.at[0] + p[0], h.at[1] + p[1], z0 + p[2]];
     },
   };
