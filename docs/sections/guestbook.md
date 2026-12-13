@@ -6,8 +6,9 @@ The first loop of step 6's section round (`docs/build-step-6.md`). Ben's seeds a
 
 **Status: approved by Ben on 2026-12-12** through the reply form
 (`sketches/_forms/step-6-guestbook-plan.html`); his answers are under "Ben's answers to the plan".
-Phase 1: the 37 models, the bench and the rating form are built (2026-12-12), waiting for Ben's
-marks.
+Phase 1: the 37 models and the bench were built 2026-12-12 and rated 2026-12-13 (a tray of 19,
+fixes and three inns since). Phase 2: the six concepts are built (2026-12-13), waiting for Ben's
+ratings.
 
 ## What's already settled
 
