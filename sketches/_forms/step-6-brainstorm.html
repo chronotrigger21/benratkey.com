@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 6: your reply · benratkey.com</title>
+<link rel="stylesheet" href="../_shared/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); line-height: 1.45; background: var(--parchment); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--parchment-deep); border-bottom: 1px solid var(--kraft-dark); padding: 10px 16px 8px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.05rem; margin: 0; font-weight: 600; color: var(--forest); }
+  .tally { font-size: 0.85rem; color: var(--olive); }
+  .tally b { color: var(--forest); }
+  nav { max-width: 860px; margin: 8px auto 0; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  nav a { flex: none; font-size: 0.78rem; text-decoration: none; color: var(--forest); border: 1px solid var(--kraft-dark); border-radius: 99px; padding: 3px 9px; background: var(--parchment); }
+  nav a.done { background: var(--sage); border-color: var(--olive); }
+  nav a.part { background: linear-gradient(90deg, var(--sage) 50%, var(--parchment) 50%); }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 120px; }
+  .intro { color: var(--olive); font-size: 0.92rem; margin: 14px 0 4px; }
+  section.card { background: #f7f1e3; border: 1px solid var(--kraft-light); border-radius: 10px; padding: 14px 16px 16px; margin: 18px 0; box-shadow: 0 2px 0 var(--card-shadow); scroll-margin-top: 110px; }
+  section.card.done { border-color: var(--sage); }
+  .kicker { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--olive); font-weight: 600; }
+  h2 { font-size: 1.08rem; margin: 2px 0 6px; color: var(--forest); }
+  h3 { font-size: 0.95rem; margin: 18px 0 6px; color: var(--forest); }
+  .q { margin: 0 0 8px; }
+  .rec { font-size: 0.88rem; color: var(--olive); margin: 0 0 10px; }
+  .rec::before { content: "Claude's pick: "; font-weight: 600; }
+  .field { margin: 10px 0 0; }
+  .field > label, .flabel { display: block; font-size: 0.85rem; font-weight: 600; color: var(--forest); margin-bottom: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: inherit; cursor: pointer; }
+  .chip { font-size: 0.85rem; border: 1px solid var(--kraft-dark); background: var(--parchment); color: var(--ink); border-radius: 99px; padding: 5px 11px; transition: transform var(--t-press); }
+  .chip:active { transform: translateY(1px); }
+  .chip[aria-pressed="true"] { background: var(--forest); color: var(--parchment); border-color: var(--forest); }
+  .chip .r { font-size: 0.7rem; opacity: 0.75; margin-left: 4px; }
+  textarea, input[type=text] { width: 100%; font: inherit; font-size: 0.92rem; border: 1px solid var(--kraft-dark); border-radius: 6px; background: #fffaf0; padding: 7px 9px; color: var(--ink); }
+  textarea { resize: vertical; min-height: 2.6em; }
+  textarea:focus, input:focus { outline: 2px solid var(--olive); outline-offset: 0; }
+  .group { margin-top: 18px; }
+  .group h3 { margin-top: 22px; border-bottom: 1px dashed var(--kraft-dark); padding-bottom: 4px; }
+  .kk { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid #ebe1cb; }
+  .kk .name { font-weight: 600; font-size: 0.93rem; }
+  .kk .custom { font-size: 0.82rem; color: #5d5a48; grid-column: 1; }
+  .tag { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: var(--kraft-light); color: var(--forest); padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
+  .marks { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 4px; align-items: center; }
+  .mark { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--kraft-dark); background: var(--parchment); font-size: 1rem; line-height: 1; color: var(--forest); }
+  .mark[aria-pressed="true"][data-m="love"] { background: var(--lamp); border-color: #b86d22; color: #fff; }
+  .mark[aria-pressed="true"][data-m="keep"] { background: var(--forest); border-color: var(--forest); color: var(--parchment); }
+  .mark[aria-pressed="true"][data-m="maybe"] { background: var(--sage); border-color: var(--olive); }
+  .mark[aria-pressed="true"][data-m="cut"] { background: var(--oxblood); border-color: var(--oxblood); color: var(--parchment); }
+  .notebtn { border: 0; background: none; color: var(--olive); font-size: 0.8rem; padding: 2px 4px; text-decoration: underline dotted; }
+  .notebtn.has { color: var(--oxblood); font-weight: 600; }
+  .kk .note { grid-column: 1 / -1; display: none; margin-top: 4px; }
+  .kk.open .note { display: block; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .ghost { font-size: 0.8rem; border: 1px dashed var(--kraft-dark); background: none; color: var(--forest); border-radius: 6px; padding: 4px 9px; }
+  .legend { font-size: 0.82rem; color: var(--olive); margin: 6px 0 0; }
+  .rate { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ebe1cb; }
+  .rate .desc { font-size: 0.85rem; color: #5d5a48; }
+  .gaps { font-size: 0.9rem; margin: 6px 0 12px; }
+  .gaps a { color: var(--oxblood); }
+  .gaps.ok { color: var(--forest); font-weight: 600; }
+  #out { font-family: ui-monospace, monospace; font-size: 0.8rem; min-height: 14em; }
+  .primary { background: var(--forest); color: var(--parchment); border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  #outmsg { font-size: 0.85rem; color: var(--olive); }
+  .saved { font-size: 0.75rem; color: var(--olive); }
+  @media (max-width: 520px) {
+    .mark { width: 38px; height: 38px; }
+    .kk { grid-template-columns: 1fr; }
+    .marks { grid-row: auto; grid-column: 1; margin-top: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Step 6 · your reply</h1>
+    <span class="tally" id="tally"></span>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main">
+  <p class="intro">Every topic from Claude's message, one card each. Your draft saves in this browser as you go, so you can stop and come back (even on another day, in the same browser). Answer in any order; the chips above turn green as you cover each one. At the end, <b>Build reply</b> turns it all into one message to paste back to Claude.</p>
+</main>
+
+<script>
+// ---------- the content ----------
+const PICKS = new Set(['lantern','flag','boat','cairn','mushroom','pot','sapling','birdhouse','windmill','snail','duck','owl','crane','books','crt','cartridge']);
+const KK = [
+  { g: 'Travellers and the inn', items: [
+    ['lantern','Lantern','frame colour, glass tint; lights up after dark'],
+    ['flag','Flag on a pole','two colours; pennant, swallowtail or banner; flutters'],
+    ['hat','Hat on a walking stick','bowler, wide brim or beanie; colour'],
+    ['trunk','Steamer trunk','colour; 1–3 travel stickers (one per island?)'],
+    ['bike','Bicycle','frame colour; basket or none'],
+    ['boat','Paper boat','paper colour, sail colour; moored at the shore'],
+    ['bottle','Message in a bottle','glass colour; on the beach'],
+    ['cairn','Cairn','3–5 stones in stone tones'],
+    ['arrow','Signpost arrow','colour; the compass direction it points'],
+    ['picnic','Picnic blanket and basket','colour; gingham, stripes or plain'],
+    ['umbrella','Beach umbrella','colour, stripes'],
+    ['kite','Kite','colour, tail bows; flies over the island on a string'],
+  ]},
+  { g: 'Garden and growing', items: [
+    ['mushroom','Mushroom','cap colour, spots or none, 1–3 in a cluster'],
+    ['pot','Flower pot','tulip, daisy or sunflower; petal and pot colours'],
+    ['sapling','Sapling','fir, round or blossom; grows a little each year it stands'],
+    ['pumpkin','Pumpkin','orange, cream or green'],
+    ['skep','Bee skep','colour'],
+    ['birdhouse','Birdhouse on a post','roof and wall colours; bird or none'],
+    ['scarecrow','Scarecrow','shirt colour, hat'],
+    ['cactus','Cactus in a pot','1–3 arms, pot colour'],
+  ]},
+  { g: 'Little buildings', items: [
+    ['hut','Beach hut','stripe colour, door colour'],
+    ['windmill','Windmill','colour, 4 or 6 sails; sails turn slowly'],
+    ['dovecote','Dovecote','roof colour'],
+    ['booth','Telegraph booth','colour (a nod to the Wire)'],
+  ]},
+  { g: 'Creatures', items: [
+    ['cat','Cat','ginger, black, grey, tabby or calico; sitting or loaf'],
+    ['dog','Dog','coat, ears'],
+    ['snail','Snail','shell colour, swirl direction'],
+    ['duck','Duck','mallard, white or rubber yellow; bobs in the water'],
+    ['frog','Frog on a lily pad','colour; at the shore'],
+    ['rabbit','Rabbit','colour; ears up or floppy'],
+    ['owl','Owl on a stump','colour; eyes glow at night'],
+    ['crab','Crab','colour; on the sand'],
+  ]},
+  { g: 'Curios from a mantelpiece', items: [
+    ['crane','Paper crane','plain or patterned paper'],
+    ['teapot','Teapot','colour; steams'],
+    ['books','Stack of books','2–5 books, spine colours (Memex nod)'],
+    ['typewriter','Typewriter','colour'],
+    ['gramophone','Gramophone','horn colour'],
+    ['globe','Globe on a stand','colour'],
+    ['hourglass','Hourglass','sand colour'],
+    ['candle','Candle','wax colour; lit after dark'],
+    ['pinwheel','Pinwheel','colours; spins'],
+  ]},
+  { g: 'Digital and nods to the site', items: [
+    ['floppy','Floppy disk','label colour; 3½″ or 5¼″'],
+    ['cartridge','Game cartridge','shell colour (the handheld console thread)'],
+    ['crt','Little CRT','screen glyph from a set (:) <3 >_ ♪); glows green in dev mode'],
+    ['die','Die','colour; which face is up'],
+    ['card','Playing card on its edge','suit and rank (Hard 17 nod)'],
+  ]},
+  { g: 'Seasonal and secret', items: [
+    ['snowman','Snowman','Dec–Feb; scarf colour'],
+    ['jack','Jack-o’-lantern','October; face'],
+    ['egg','Painted egg','spring; pattern'],
+    ['snake','The garter snake','secret: Konami code or a console command'],
+  ]},
+];
+const MARKS = [['love','★','Love'],['keep','✓','Keep'],['maybe','?','Maybe'],['cut','✗','Cut']];
+
+// Questions. Field types: chips (one), multi (several), rate (★✓?✗), text. `req` fields decide "covered".
+const QS = [
+  { id: 'q1', kicker: 'Knick-knacks', title: '1 · The final set: tray size',
+    q: 'Which knick-knacks you keep is covered by the marks above. How many should the tray hold at launch?',
+    rec: '12–16 at launch.',
+    fields: [
+      { id: 'size', type: 'chips', req: true, options: ['8–12', '12–16', '16–20', '20 or more', 'As many as I keep'], rec: '12–16' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q2', kicker: 'Knick-knacks', title: '2 · Pets',
+    q: 'Can visitors leave a cat or a dog, or do those belong only to Pepper and the cats in About?',
+    rec: 'Keep both for About.',
+    fields: [
+      { id: 'pets', type: 'chips', req: true, options: ['Keep both for About', 'Allow both', 'Allow cats only', 'Allow dogs only'], rec: 'Keep both for About' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q3', kicker: 'Knick-knacks', title: '3 · Tap to read',
+    q: 'Tapping a knick-knack on the island opens that guest’s entry (name, place, message, date), so the island is a guestbook you can read and the book is the full list.',
+    rec: 'Yes.',
+    fields: [
+      { id: 'tap', type: 'chips', req: true, options: ['Yes', 'No', 'Something else (notes)'], rec: 'Yes' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q4', kicker: 'Knick-knacks', title: '4 · Where pieces stand',
+    q: 'Placed automatically on the growing island (a hash picks the spot, like the projects; the camera shows it after signing), or the visitor picks one of a few free spots?',
+    rec: 'Automatic, and the visitor chooses which way it faces.',
+    fields: [
+      { id: 'place', type: 'chips', req: true, options: ['Automatic + visitor picks facing', 'Automatic, no choices', 'Visitor picks a spot', 'Something else (notes)'], rec: 'Automatic + visitor picks facing' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q5', kicker: 'Knick-knacks', title: '5 · Seasonal and secret pieces',
+    q: 'Seasonal pieces on the tray only in their season (they stay once placed), and a secret one like the garter snake?',
+    fields: [
+      { id: 'season', type: 'chips', req: true, options: ['Both', 'Seasonal only', 'Secret only', 'Neither'] },
+      { id: 'notes', type: 'text', label: 'Notes (other seasons, other secrets?)' } ] },
+  { id: 'q6', kicker: 'Knick-knacks', title: '6 · Motion and light',
+    q: 'A few pieces move (flag, windmill, kite, pinwheel) and a few glow at night (lantern, candle, owl, CRT), all in the shader so the frame budget stays flat.',
+    rec: 'Both.',
+    fields: [
+      { id: 'motion', type: 'chips', req: true, options: ['Both', 'Light only', 'Motion only', 'Keep them still'], rec: 'Both' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q7', kicker: 'The section round', title: '7 · How the round runs',
+    q: 'One loop at a time, like the pop-ups?',
+    rec: 'Guestbook alone first (biggest; the API depends on it), then About + Contact, then Colophon + 404, Friends last.',
+    fields: [
+      { id: 'order', type: 'chips', req: true, options: ['Claude’s order', 'All sections at once', 'A different order (notes)'], rec: 'Claude’s order' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q8', kicker: 'The section round', title: '8 · How many concepts',
+    q: 'Guestbook 3, About 3, Contact 3, Colophon 2, 404 2, Friends 2: 15 in all.',
+    rec: '15, as listed.',
+    fields: [
+      { id: 'count', type: 'chips', req: true, options: ['15, as listed', 'Change some counts (notes)'], rec: '15, as listed' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q9', kicker: 'The section round', title: '9 · Pop-up or diorama, and the Guestbook’s directions',
+    q: 'For About and Contact: at least one pop-up concept and one diorama you can turn in each set (a diorama workbench next to the pop-up one, built on r3-07’s code). Then rate the three Guestbook directions.',
+    rec: 'At least one of each, per section.',
+    fields: [
+      { id: 'frame', type: 'chips', req: true, label: 'About and Contact', options: ['At least one of each', 'Pop-ups only', 'Dioramas only', 'Something else (notes)'], rec: 'At least one of each' },
+      { id: 'gb-a', type: 'rate', req: true, label: '(a) The front desk', desc: 'A diorama of the inn’s desk with the pen, the tray and the ledger; the ledger’s pages turn like r1-05’s, without pop-ups.' },
+      { id: 'gb-b', type: 'rate', req: true, label: '(b) The pop-up visitors’ book', desc: 'r1-05’s mechanic: each spread’s pop-up is that page’s guests’ own knick-knacks standing up.' },
+      { id: 'gb-c', type: 'rate', req: true, label: '(c) In the world', desc: 'The camera glides to the inn, the lectern’s book opens in place, the real knick-knacks all around.' },
+      { id: 'notes', type: 'text', label: 'Notes (other directions, mixes of these)' } ] },
+  { id: 'q10a', kicker: 'Your notes', title: '10 · About',
+    q: 'Notes for Claude, never site copy. Answer now, or leave them for when the About loop starts.',
+    any: ['when', 'pets', 'setting', 'eggs'],
+    fields: [
+      { id: 'when', type: 'chips', options: ['Here now', 'Later, when the About loop starts'] },
+      { id: 'pets', type: 'text', label: 'Pepper and the cats: names, coats, personalities', rows: 3 },
+      { id: 'setting', type: 'text', label: 'Where the scene takes place (home, garden, study…?)' },
+      { id: 'eggs', type: 'text', label: 'Things about you that could hide as easter eggs', rows: 3 } ] },
+  { id: 'q10b', kicker: 'Your notes', title: '10 · Contact',
+    q: 'The 2023 page lists email, Twitter, texts for friends and Discord.',
+    rec: 'No form: show the address only when someone interacts (lifts the mailbox flag), so it’s never plain text in the HTML.',
+    fields: [
+      { id: 'channels', type: 'multi', req: true, label: 'Channels that are current now', options: ['Email', 'Texts for friends', 'Discord', 'Twitter / X', 'Bluesky', 'Mastodon', 'GitHub', 'Other (notes)'] },
+      { id: 'copy', type: 'chips', req: true, label: 'The 2023 contact copy', options: ['Reuse it word for word', 'Reuse it, edited (I’ll send the text)', 'I’ll write new copy'] },
+      { id: 'letter', type: 'chips', req: true, label: 'Letters', options: ['Reveal the address only', 'A letter form too (ntfy to me)', 'Not sure yet'], rec: 'Reveal the address only' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+  { id: 'q10c', kicker: 'Your notes', title: '10 · Colophon',
+    q: 'What the archive index should feel like, and which “best viewed in” badges you’d like. Now or later.',
+    any: ['when', 'feel', 'badges'],
+    fields: [
+      { id: 'when', type: 'chips', options: ['Here now', 'Later, when the Colophon loop starts'] },
+      { id: 'feel', type: 'text', label: 'The archive index’s feel (a cutting mat of cut-out cards? a plan chest, a drawer per round?)' },
+      { id: 'badges', type: 'text', label: 'Badges you’d like' } ] },
+  { id: 'q11', kicker: 'The section round', title: '11 · Friends',
+    q: 'Design it in this round or after launch? Is the 2023 list still right (tasshin.com, bungoman.com, strangestloop.io, briandavidhall.com, phils-web-site.net, tautologer.com, forthright.space, polymathematics.net, ja3k.com, brundolf.zone, chercher.ai)? And cottages, or keep today’s campsite (a tent per friend, campfire lit when they’ve posted recently)?',
+    fields: [
+      { id: 'when', type: 'chips', req: true, label: 'When', options: ['This round', 'After launch'] },
+      { id: 'list', type: 'chips', req: true, label: 'The list', options: ['Still right', 'Changed (notes)', 'Check which sites are alive first'] },
+      { id: 'shape', type: 'chips', req: true, label: 'Cottages or tents', options: ['Cottages', 'The campsite’s tents', 'Concepts for both'] },
+      { id: 'notes', type: 'text', label: 'Notes (additions, removals)' } ] },
+  { id: 'q12', kicker: 'The section round', title: '12 · The hit counter',
+    q: 'Where does it live?',
+    rec: 'A paper odometer at the inn, so the Guestbook concepts include it.',
+    fields: [
+      { id: 'where', type: 'chips', req: true, options: ['At the inn', 'In the Colophon', 'Somewhere else (notes)'], rec: 'At the inn' },
+      { id: 'notes', type: 'text', label: 'Notes' } ] },
+];
+
+// ---------- state ----------
+const KEY = 'br-step6-reply-v1';
+let S = { kk: {}, gnote: {}, own: '', q: {}, general: '' };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+let saveT;
+function save() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }, 250);
+  refresh();
+}
+const qv = (q, f) => (S.q[q] ||= {})[f];
+const setq = (q, f, v) => { (S.q[q] ||= {})[f] = v; save(); };
+
+// ---------- DOM helpers ----------
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c);
+  return e;
+}
+function autosize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function textarea(value, onInput, rows = 2, ph = '') {
+  const t = el('textarea', { rows, placeholder: ph });
+  t.value = value || '';
+  t.addEventListener('input', () => { onInput(t.value); autosize(t); });
+  requestAnimationFrame(() => autosize(t));
+  return t;
+}
+
+// ---------- build: knick-knacks ----------
+const main = document.getElementById('main');
+const kkCard = el('section', { class: 'card', id: 'kk' },
+  el('div', { class: 'kicker', text: 'Knick-knacks' }),
+  el('h2', { text: 'The brainstorm: mark each one' }),
+  el('p', { class: 'q', text: 'Tap a mark for each piece. Tap it again to clear it. “note” adds a comment on that piece (a different customization, a rename, a merge…).' }),
+  el('p', { class: 'legend', text: '★ love · ✓ keep · ? maybe · ✗ cut. “Claude’s 16” marks the suggested starter set.' }));
+const markBtns = {};
+function setMark(id, m) {
+  const cur = (S.kk[id] ||= {});
+  cur.mark = cur.mark === m ? undefined : m;
+  paintMarks(id); save();
+}
+function paintMarks(id) {
+  for (const b of markBtns[id]) b.setAttribute('aria-pressed', String((S.kk[id] || {}).mark === b.dataset.m));
+}
+for (const grp of KK) {
+  const g = el('div', { class: 'group' }, el('h3', { text: grp.g }));
+  for (const [id, name, custom] of grp.items) {
+    const row = el('div', { class: 'kk' });
+    const noteBtn = el('button', { class: 'notebtn', type: 'button', text: 'note' });
+    const note = el('div', { class: 'note' }, textarea((S.kk[id] || {}).note, (v) => { (S.kk[id] ||= {}).note = v; noteBtn.classList.toggle('has', !!v.trim()); save(); }, 1, 'Your note on the ' + name.toLowerCase()));
+    noteBtn.addEventListener('click', () => { row.classList.toggle('open'); if (row.classList.contains('open')) note.querySelector('textarea').focus(); });
+    if ((S.kk[id] || {}).note?.trim()) { noteBtn.classList.add('has'); row.classList.add('open'); }
+    markBtns[id] = MARKS.map(([m, sym, label]) => el('button', { class: 'mark', type: 'button', 'data-m': m, 'aria-label': label + ': ' + name, title: label, text: sym, onclick: () => setMark(id, m) }));
+    row.append(
+      el('div', {}, el('span', { class: 'name', text: name }), PICKS.has(id) ? el('span', { class: 'tag', text: 'Claude’s 16' }) : null),
+      el('div', { class: 'marks' }, markBtns[id], noteBtn),
+      el('div', { class: 'custom', text: custom }),
+      note);
+    g.append(row);
+    paintMarks(id);
+  }
+  g.append(el('div', { class: 'field' }, el('label', { text: 'Notes on this group (optional)' }),
+    textarea(S.gnote[grp.g], (v) => { S.gnote[grp.g] = v; save(); }, 1)));
+  kkCard.append(g);
+}
+kkCard.append(
+  el('div', { class: 'tools' },
+    el('button', { class: 'ghost', type: 'button', text: 'Mark Claude’s 16 ✓ (unmarked ones only)', onclick: () => { for (const id of PICKS) { const c = (S.kk[id] ||= {}); if (!c.mark) { c.mark = 'keep'; paintMarks(id); } } save(); } }),
+    el('button', { class: 'ghost', type: 'button', text: 'Mark everything still unmarked ✗', onclick: () => { for (const g of KK) for (const [id] of g.items) { const c = (S.kk[id] ||= {}); if (!c.mark) { c.mark = 'cut'; paintMarks(id); } } save(); } })),
+  el('div', { class: 'field' }, el('label', { text: 'Knick-knack ideas of your own' }),
+    textarea(S.own, (v) => { S.own = v; save(); }, 3, 'Anything missing from the list')));
+main.append(kkCard);
+
+// ---------- build: questions ----------
+function chipField(q, f) {
+  const wrap = el('div', { class: 'chips' });
+  const multi = f.type === 'multi';
+  const btns = f.options.map((o) => {
+    const b = el('button', { class: 'chip', type: 'button' }, o, f.rec === o ? el('span', { class: 'r', text: '· Claude' }) : null);
+    b.addEventListener('click', () => {
+      if (multi) {
+        const cur = new Set(qv(q.id, f.id) || []);
+        cur.has(o) ? cur.delete(o) : cur.add(o);
+        setq(q.id, f.id, [...cur]);
+      } else setq(q.id, f.id, qv(q.id, f.id) === o ? undefined : o);
+      paint();
+    });
+    return b;
+  });
+  function paint() {
+    const v = qv(q.id, f.id);
+    btns.forEach((b, i) => b.setAttribute('aria-pressed', String(multi ? (v || []).includes(f.options[i]) : v === f.options[i])));
+  }
+  paint();
+  wrap.append(...btns);
+  return wrap;
+}
+function rateField(q, f) {
+  const btns = MARKS.map(([m, sym, label]) => el('button', { class: 'mark', type: 'button', 'data-m': m, title: label, 'aria-label': label + ': ' + f.label, text: sym }));
+  const paint = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(qv(q.id, f.id) === b.dataset.m)));
+  btns.forEach((b) => b.addEventListener('click', () => { setq(q.id, f.id, qv(q.id, f.id) === b.dataset.m ? undefined : b.dataset.m); paint(); }));
+  paint();
+  return el('div', { class: 'rate' },
+    el('div', {}, el('div', { class: 'flabel', text: f.label }), el('div', { class: 'desc', text: f.desc })),
+    el('div', { class: 'marks' }, btns));
+}
+const cards = {};
+for (const q of QS) {
+  const c = el('section', { class: 'card', id: q.id },
+    el('div', { class: 'kicker', text: q.kicker }),
+    el('h2', { text: q.title }),
+    el('p', { class: 'q', text: q.q }),
+    q.rec ? el('p', { class: 'rec', text: q.rec }) : null);
+  for (const f of q.fields) {
+    if (f.type === 'rate') { c.append(rateField(q, f)); continue; }
+    const body = f.type === 'text' ? textarea(qv(q.id, f.id), (v) => setq(q.id, f.id, v), f.rows || 2) : chipField(q, f);
+    c.append(el('div', { class: 'field' }, f.label ? el('label', { text: f.label }) : null, body));
+  }
+  cards[q.id] = c;
+  main.append(c);
+}
+main.append(el('section', { class: 'card', id: 'general' },
+  el('div', { class: 'kicker', text: 'Anything else' }),
+  el('h2', { text: 'Other thoughts' }),
+  el('p', { class: 'q', text: 'Sections, the 404 page (“lost at sea”), the badges, anything the questions missed.' }),
+  textarea(S.general, (v) => { S.general = v; save(); }, 4)));
+
+// ---------- finish ----------
+const gaps = el('div', { class: 'gaps' });
+const out = el('textarea', { id: 'out', readonly: '' });
+const outmsg = el('span', { id: 'outmsg' });
+main.append(el('section', { class: 'card', id: 'finish' },
+  el('div', { class: 'kicker', text: 'Finish' }),
+  el('h2', { text: 'Build your reply' }),
+  gaps,
+  el('div', { class: 'row' },
+    el('button', { class: 'primary', type: 'button', text: 'Build reply', onclick: build }),
+    el('button', { class: 'ghost', type: 'button', text: 'Copy', onclick: copy }),
+    outmsg),
+  el('div', { class: 'field' }, out),
+  el('div', { class: 'row' },
+    el('button', { class: 'ghost', type: 'button', text: 'Clear the whole draft', onclick: () => { if (confirm('Clear every answer on this page?')) { localStorage.removeItem(KEY); location.reload(); } } }),
+    el('span', { class: 'saved', text: 'Draft saved in this browser.' }))));
+
+// ---------- coverage ----------
+const filled = (v) => Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim() !== '' : v != null;
+function status(q) {
+  if (q.any) return q.any.some((f) => filled(qv(q.id, f))) ? 'done' : 'none';
+  const req = q.fields.filter((f) => f.req);
+  const n = req.filter((f) => filled(qv(q.id, f.id))).length;
+  return n === req.length ? 'done' : n > 0 || filled(qv(q.id, 'notes')) ? 'part' : 'none';
+}
+const allKK = KK.flatMap((g) => g.items.map(([id]) => id));
+const nav = document.getElementById('nav');
+const navLinks = {};
+navLinks.kk = el('a', { href: '#kk', text: 'Knick-knacks' });
+nav.append(navLinks.kk);
+for (const q of QS) { navLinks[q.id] = el('a', { href: '#' + q.id, text: q.title.split(' · ')[0] + (q.id.startsWith('q10') ? ' ' + q.title.split(' · ')[1] : '') }); nav.append(navLinks[q.id]); }
+nav.append(el('a', { href: '#general', text: 'Other' }), el('a', { href: '#finish', text: 'Finish' }));
+
+function refresh() {
+  const marked = allKK.filter((id) => S.kk[id]?.mark).length;
+  navLinks.kk.className = marked === allKK.length ? 'done' : marked ? 'part' : '';
+  kkCard.classList.toggle('done', marked === allKK.length);
+  let done = 0;
+  const missing = [];
+  for (const q of QS) {
+    const s = status(q);
+    navLinks[q.id].className = s === 'none' ? '' : s;
+    cards[q.id].classList.toggle('done', s === 'done');
+    if (s === 'done') done++; else missing.push(q);
+  }
+  document.getElementById('tally').innerHTML = `Questions <b>${done}/${QS.length}</b> · Knick-knacks <b>${marked}/${allKK.length}</b> marked`;
+  gaps.replaceChildren();
+  if (!missing.length && marked === allKK.length) { gaps.className = 'gaps ok'; gaps.textContent = 'Everything is covered.'; }
+  else {
+    gaps.className = 'gaps';
+    gaps.append('Still open: ');
+    const items = [];
+    if (marked < allKK.length) items.push(el('a', { href: '#kk', text: `${allKK.length - marked} unmarked knick-knacks` }));
+    for (const q of missing) items.push(el('a', { href: '#' + q.id, text: q.title }));
+    items.forEach((a, i) => { if (i) gaps.append(' · '); gaps.append(a); });
+    gaps.append(el('br'), 'You can still build the reply; gaps are listed in it.');
+  }
+}
+
+// ---------- the reply ----------
+function build() {
+  const L = ['# Step 6: my answers to the knick-knack brainstorm and the section questions', ''];
+  L.push('## Knick-knacks', '');
+  const byMark = { love: [], keep: [], maybe: [], cut: [], none: [] };
+  for (const g of KK) for (const [id, name] of g.items) {
+    const k = S.kk[id] || {};
+    byMark[k.mark || 'none'].push(name + (PICKS.has(id) ? ' (Claude’s 16)' : '') + (k.note?.trim() ? ` — ${k.note.trim()}` : ''));
+  }
+  for (const [m, label] of [['love', '★ Love'], ['keep', '✓ Keep'], ['maybe', '? Maybe'], ['cut', '✗ Cut'], ['none', 'Unmarked']]) {
+    if (!byMark[m].length) continue;
+    L.push(`**${label} (${byMark[m].length}):**`, ...byMark[m].map((x) => '- ' + x), '');
+  }
+  const gn = KK.filter((g) => S.gnote[g.g]?.trim());
+  if (gn.length) { L.push('**Group notes:**', ...gn.map((g) => `- ${g.g}: ${S.gnote[g.g].trim()}`), ''); }
+  if (S.own?.trim()) L.push('**Ideas of my own:**', S.own.trim(), '');
+  for (const q of QS) {
+    L.push(`## ${q.kicker === 'Your notes' ? '10 · ' + q.title.split(' · ')[1] + ' notes' : q.title}`, '');
+    for (const f of q.fields) {
+      const v = qv(q.id, f.id);
+      const label = f.label || (f.type === 'text' ? 'Notes' : 'Answer');
+      if (f.type === 'rate') { const m = MARKS.find((x) => x[0] === v); L.push(`- ${f.label}: ${m ? m[1] + ' ' + m[2] : '(not rated)'}`); }
+      else if (f.type === 'text') { if (filled(v)) L.push(`- ${label}: ${v.trim().replace(/\n/g, '\n  ')}`); }
+      else if (f.type === 'multi') L.push(`- ${label}: ${filled(v) ? v.join(', ') : '(not answered)'}`);
+      else if (filled(v) || f.req) L.push(`- ${label}: ${filled(v) ? v + (f.rec === v ? ' (Claude’s pick)' : '') : '(not answered)'}`);
+    }
+    if (status(q) === 'none' && q.any) L.push('- (nothing yet)');
+    L.push('');
+  }
+  if (S.general?.trim()) L.push('## Anything else', '', S.general.trim(), '');
+  out.value = L.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  autosize(out);
+  outmsg.textContent = 'Built. Copy it and paste it to Claude.';
+}
+async function copy() {
+  if (!out.value) build();
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(out.value); ok = true; } } catch {}
+  if (!ok) { out.removeAttribute('readonly'); out.focus(); out.select(); try { ok = document.execCommand('copy'); } catch {} out.setAttribute('readonly', ''); }
+  outmsg.textContent = ok ? 'Copied to clipboard. Paste it to Claude.' : 'Select all the text below and copy it.';
+}
+refresh();
+</script>
+</body>
+</html>
