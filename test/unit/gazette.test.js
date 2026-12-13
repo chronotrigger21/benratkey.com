@@ -127,8 +127,12 @@ describe('the pages', () => {
     expect(page(prod, '/writing/')).not.toContain('copy-slot');
     expect(page(prod, '/writing/')).toContain('action="https://buttondown.com/api/emails/embed-subscribe/benratkey"');
   });
-  it('disables the sign-up until there is a Buttondown username', () => {
-    expect(page(pages, '/writing/')).toMatch(/<button[^>]*disabled[^>]*>Subscribe<\/button>/);
+  it('disables the sign-up until there is a Buttondown username, then posts to it', () => {
+    const none = site({ ...real, gazette: { ...real.gazette, signup: { ...real.gazette.signup, buttondown: '' } } });
+    expect(page(none, '/writing/')).toMatch(/<button[^>]*disabled[^>]*>Subscribe<\/button>/);
+    const html = page(pages, '/writing/');
+    expect(html).toContain(`action="https://buttondown.com/api/emails/embed-subscribe/${real.gazette.signup.buttondown}"`);
+    expect(html).not.toMatch(/<button[^>]*disabled[^>]*>Subscribe<\/button>/);
   });
 });
 

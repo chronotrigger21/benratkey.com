@@ -16,10 +16,10 @@ wire:
 signup:
   heading: ""   # required · A few words heading the email sign-up box
   line: ""   # required · One line in the sign-up box: what subscribers get, and how often
-  # Ben's Buttondown username. The form posts to
-  # https://buttondown.com/api/emails/embed-subscribe/<username>. Empty: the
-  # form shows but can't send (staging marks it).
-  buttondown: ""
+  # The Buttondown newsletter's username (Settings › Basics; also its archive,
+  # buttondown.com/<username>). The form posts to .../api/emails/embed-subscribe/<username>.
+  # Change it here if the newsletter is renamed there. Empty: the form can't send.
+  buttondown: chronotrigger21
 
 # The series. Names and kinds are labels; the key is what a post's `series:` names.
 series:
