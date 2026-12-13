@@ -149,6 +149,44 @@ where the book and the tray live:
 - **Nothing is saved:** the real API comes after the winner.
 - Phone and desktop, reduced motion, dev mode, and the lite tier.
 
+### Phase 2, built (2026-12-13)
+
+All six concepts are built on the real world code, each a page of its own:
+http://masamune:8472/sections/guestbook/concepts/ (the index), with cards in the gallery's
+**Sections · Guestbook** group. Sources are `sketches/sections/guestbook/<nn-name>/`
+(`concept.js`, `concept.css`, `notes.md`); `npm run guestbook` (`tools/guestbook.mjs`) builds them
+into `sketches/sections/guestbook/concepts/`. Every page opens on the world; tap the Guestbook.
+The folded **Prototype** panel (top left) switches the fill (0, 8, 40, 150), the inn, light and
+dev mode, jumps between the six, and forgets your pending entry.
+
+**Shared layer** (`sketches/sections/guestbook/_shared/`): invented visitors (`demo.js`; No. 1 is
+Ben, a copy slot; the snake turns up about one time in 30), the island refit (`island.js`: the
+pieces laid out from the entries, the inn and its anchors), the book (`book.js`: one entry per
+page, a spread on wide screens, page turns, swipe and arrow keys), the signer (`signer.js`: the
+tray, the turntable whose angle is the facing, colour and choice chips, the fields, the place
+step; the snake unlocks with the Konami code or five taps on the tray), the pencil overlay, the
+paper odometer by the door, and the pending ghost (kept in `localStorage`, so it survives a
+reload).
+
+**The world's dev hook:** `window.__world` (`site/world/main.js`, off in production) lets a
+concept own an island's landing (`own(group, {enter, leave})`), frame any box, read screen
+positions that ride the island's bob, take taps and frames, and rebuild the world.
+
+**How each one handles filling up** (Ben left this to phase 2):
+
+| Concept | The idea | When the island fills |
+|---|---|---|
+| 01 The book on the sea | The book surfaces over the sea, tipped back; the pages on show are ringed on the island, and a tapped piece turns to its page | The island holds the newest 60; older guests are **pressed** in the book (a flat drawing on their page) |
+| 02 At the lectern | The book lies open on a reading stand in the world, mapped onto the desk every frame; it lifts to read and goes back down | The island **widens** as entries come |
+| 03 Linked, side by side | A register beside the island (a bottom sheet on phones); hover draws a leader line, chips filter by piece | **Annex islets** of 50 each, with a signpost, moor beside the island |
+| 04 The front desk | The door opens into a paper room: a key rack of numbered pigeonholes, the book on the counter, a bell to sign | The newest 40 stand **outside**; everyone has a pigeonhole on the **rack** |
+| 05 The pop-up visitors' book | One guest per spread, their piece standing up as a pop-up, with a printed map of where it stands | **Seasons**: the island shows this season and the last; ribbon tabs page through the rest |
+| 06 The dollhouse inn | The roof lifts off a bigger inn: six rooms, each with the newest guests' pieces | A **room queue**: signing takes the oldest room, and its guest walks out of the door to a spot on the island |
+
+**Prototype shortcuts:** nothing is saved (the real API comes with the winner); 06 rebuilds the
+world when a guest moves out, which hitches; 03 reloads after signing when annexes exist; real
+performance with 150 pieces still needs Ben's Pixel.
+
 ## Ben's answers to the plan (2026-12-12)
 
 Summary:
