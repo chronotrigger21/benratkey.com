@@ -239,7 +239,7 @@ the weekly version updates do. At launch, drop both `target-branch` lines.
   `if ($benratkey_redirect) { return 301 $benratkey_redirect; }` and
   `location ~ ^/content/images/size/w\d+/(?<rest>.+)$ { return 301 /content/images/$rest; }`.
   `tools/serve-dist.mjs` applies the same file, so the smoke test checks it.
-- **The email sign-up** (step 5, waiting for Ben's OK): the form posts to Buttondown, which the CSP
-  blocks until `form-action 'self'` becomes `form-action 'self' https://buttondown.com` in
-  `benratkey-security-headers.conf` (staging and production share it). Change the repo copy, copy it
-  to `/etc/nginx/snippets/`, `sudo nginx -t`, reload.
+- **The email sign-up** (step 5): done on 2026-12-12 with Ben's OK. The CSP's `form-action` allows
+  `https://buttondown.com` (`benratkey-security-headers.conf`, which production will share), so the
+  Gazette's plain HTML form can post there. The previous snippet is kept on the VPS as
+  `/etc/nginx/snippets/benratkey-security-headers.conf.bak-2026-12-12`.

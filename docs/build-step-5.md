@@ -217,8 +217,7 @@ parsed by the browser. 138 unit tests and 162 smoke tests pass.
   sign-up heading and line, and optionally the tagline under the masthead.
 - Make the Buttondown account and put its username in `content/gazette.yaml`
   (`signup.buttondown`). A production build refuses to run without it.
-- **The CSP needs `form-action 'self' https://buttondown.com`** for the sign-up to post. It's in
-  `deploy/benratkey-security-headers.conf` on the VPS, so it waits for his OK (staging now, or at
-  launch).
+- ~~The CSP needs `form-action 'self' https://buttondown.com`~~: done 2026-12-12 with Ben's OK
+  (`deploy/benratkey-security-headers.conf`, live on the VPS).
 - At launch: include `deploy/redirects-benratkey.conf` in the production site (deploy/DEPLOY.md).
 - Try the hand-off on the Pixel and say what to change: timings, the rise, the return.
