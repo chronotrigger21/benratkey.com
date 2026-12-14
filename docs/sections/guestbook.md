@@ -362,3 +362,73 @@ His reply, verbatim:
 - Answer: Straight to the six concepts (Claude’s pick)
 - Notes: Straight to concepts; we have a solid list of knick-knack pieces now, and only a few need fixes/revisions.
 ```
+
+## Ben's ratings of the six concepts (2026-12-13)
+
+Summary:
+- **04 The front desk ✓, the strongest**, with refinement: tap the island and see every piece
+  without the book on screen, then *enter the inn* to the front desk to browse and sign. The
+  pigeonhole rack is cluttered and repeats the island; the book should take centre stage, larger,
+  perhaps with more entries per page. The bell to sign is very good, but needs a label or a clear
+  call to action.
+- **05 The pop-up book ✓** for its printed map of where each piece lives; one spread per entry is
+  too slow to page through.
+- **Cut:** 01 the book on the sea, 02 at the lectern (solid, but the desk inside the inn wins),
+  03 side by side (strong UX, but no physical book), 06 the dollhouse.
+- **Next: another round of three front-desk variants.** Ideas to mix: no rack and a bigger book;
+  a more detailed front-desk scene behind it; the book closed on the desk until tapped open;
+  clearer signs that the bell signs; a more substantial book; more entries per page; the printed
+  map with each entry; and on the island, tapping a piece enters the inn, opens the book and turns
+  to that entry.
+- **Filling up:** pressed in the book, annex islets or the island widening. He wants screenshots
+  at 40, 80, 120, 160 and 200 guests of (a) the island growing lobes and (b) annex islets, then
+  he'll pick one, or cap the pieces on the island and keep the rest in the book.
+- **The inn: 03, the tall timber inn** ("the clear winner"). Dev glow: soft. Motion on the Pixel:
+  a steady 60 fps at 150 and at 0. The decal fixes: right now.
+
+His reply, verbatim:
+
+```
+# Step 6: my ratings of the six Guestbook concepts
+
+## Mark each concept
+
+**✓ Keep (2):**
+- The front desk — This is the strongest concept, but still needs a bit of refinement. I like the idea of selecting the Guestbook island, having the camera zoom/pan there, and being able to view all the existing knick-knacks without also having the guestbook itself on screen. Then I like the flow of "entering" the inn to visit the front desk for browsing and signing the guestbook. The pigeonhole rack feels a little cluttered, and duplicates the island exterior overhead view as a way to look at all of the existing knick-knacks. I would prefer to have a more detailed "front desk" scene where the guestbook itself takes center stage. And if the guestbook itself is larger, I wonder if it could become possible to include more entries per page without making the book feel cramped. Having the bell to the side, always present as a way to jump to the signing flow, is very good; but it needs a label or some kind of UI CTA indicating that that's what the bell does.
+- The pop-up visitors' book — From this prototype, I like the inclusion of the printed map showing where a given knick-knack lives on the island. Having a full two-page spread for every entry is too much, though. It's tedious to flip through so many pages one at a time.
+
+**✗ Cut (4):**
+- The book on the sea
+- At the lectern — This is a solid concept, but I prefer the guestbook appearing at the front desk inside the inn.
+- Linked, side by side — This is a strong UX, but it's missing the tactile/physical element of the actual guestbook itself.
+- The dollhouse inn — Clever, but not the direction I want to go. Cut this one.
+
+## 1 · Then what?
+
+- Answer: Another round of concepts
+- Which, and what to change: Let's do another round of 3 prototypes, all of which are variants on the concept of entering the inn to visit the front desk and browse & sign the guestbook there. Possibilities I'm interested in exploring (use your judgment to mix and match to present three strong variation prototypes): Eliminate the pigeonhole cubby rack, enlarging the book itself. Add more detail to the surrounding "inn front desk" scene that serves as the backdrop behind the book. Book is sitting (closed?) on front desk when user enters the inn; must tap/click on book to open and browse it. Clearer UI/UX signals that the bell is a shortcut to the guestbook signing flow. Add more detail/depth to the book itself to make it feel like a more substantial physical object. Fit more entries on each book page. Include printed map with each entry showing where that knick-knack lives. When Guestbook island exterior is in focus, tapping/clicking a knick-knack is shortcut to enter the inn, open the book, and jump to that entry.
+
+## 2 · When the island fills up
+
+- Answer: Pressed in the book (01), Annex islets (03), The island widens (02)
+- Notes: I'd like you to show me some screenshots of what the island looks like with 40, 80, 120, 160, and 200 guests with (a) the island growing additional lobes to house more guests, and (b) annexing islets to add more space for guests. I'll review how those look, and either choose one, or go with the option of capping the number of recent knick-knacks shown on the island and have the rest simply live in the book history.
+
+## 3 · Which inn?
+
+- Answer: 03 the tall timber inn
+- Notes: Tall timber inn is the clear winner here. Really like the look and feel of that one. You did an excellent job on the design. Let's go with that one.
+
+## 4 · The pieces in dev mode
+
+- Answer: Soft (Claude’s pick)
+
+## 5 · Motion on your Pixel
+
+- Answer: Smooth at 150
+- fps at 150 and at 0, and anything that stuttered: stays smooth and steady at 60fps for both
+
+## 6 · The decal fixes
+
+- Answer: They look right now
+- Notes: Fixed! Great work solving that.
+```
