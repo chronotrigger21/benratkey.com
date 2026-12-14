@@ -712,6 +712,6 @@ export function buildIsland(def, cx, cy) {
     foam: (def.foam || []).filter(Boolean).map((poly) => poly.map(W)),
     boatPath: def.boatPath ? def.boatPath.map(W) : null,
     rise: def.rise ? (x, y) => def.rise(x - cx, y - cy) : null,
-  } : { roads };
+  } : { roads, concave: !!def.concave }; // a hand-made island may be concave too (its tiers as polys)
   return { id: def.id, group: def.group || def.id, name: def.name, sub: def.sub, deco: !!def.deco, center: [cx, cy], r: def.r, height, tiers, props, wires: wireSpans, ...extra };
 }

@@ -28,14 +28,15 @@ export const CONCEPTS = [
   ['06-dollhouse', 'The dollhouse inn'],
 ];
 
-export function startConcept({ id, name, max = Infinity, grow = true, setup, panelNote = '', defs = null, select = null, inn = null, innFacing }) {
+export function startConcept({ id, name, max = Infinity, grow = true, growth = null, setup, panelNote = '', panelRows = '', defs = null, select = null, inn = null, innFacing, innDefault = null, fills = FILLS, fillDefault = 40, round = null }) {
   const q = new URLSearchParams(location.search);
-  const fill = fillOf(q);
+  const fill = fillOf(q, fills, fillDefault);
   const seed = Math.abs(Math.round(+q.get('seed'))) || 1;
-  const innId = q.get('inn') || null;
+  const innId = q.get('inn') || innDefault;
+  const innHome = innDefault || INNS[0].id; // the inn a link without ?inn= shows
   const entries = demoEntries(fill, seed);
   defs?.({ entries, fill, seed });
-  const isl = refit({ entries: select ? select(entries) : entries, innId, inn, innFacing, max, grow, seed }); // select: which of them stand on the main island
+  const isl = refit({ entries: select ? select(entries) : entries, innId, inn, innFacing, max, grow, growth, seed }); // select: which of them stand on the main island
   const where = new Map(isl.placed.map((p) => [p.entry.no, p.kind]));
   const ctx = {
     q, fill, seed, entries, isl, name,
@@ -82,14 +83,15 @@ export function startConcept({ id, name, max = Infinity, grow = true, setup, pan
   panel.className = `kb-panel gb-panel${dev ? ' kb-dark' : ''}`;
   panel.innerHTML = `
     <p class="kb-title">${esc(name)} <small>Guestbook concept ${id.slice(0, 2)}</small></p>
-    <p class="kb-row"><span>Fill</span>${FILLS.map((f) => `<a href="${link({ fill: f === 40 ? null : f })}"${f === fill ? ' aria-current="true"' : ''}>${f === 0 ? 'empty' : f}</a>`).join('')}</p>
-    <p class="kb-row"><span>Inn</span>${[...INNS.map((m) => [m.id, m.name.replace(/^The /, '')]), ['today', 'today’s house']].map(([v, l]) => `<a href="${link({ inn: v === INNS[0].id ? null : v })}"${(isl.innModel ? isl.innModel.id : 'today') === v ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</p>
+    <p class="kb-row"><span>Fill</span>${fills.map((f) => `<a href="${link({ fill: f === fillDefault ? null : f })}"${f === fill ? ' aria-current="true"' : ''}>${f === 0 ? 'empty' : f}</a>`).join('')}</p>
+    <p class="kb-row"><span>Inn</span>${[...INNS.map((m) => [m.id, m.name.replace(/^The /, '')]), ['today', 'today’s house']].map(([v, l]) => `<a href="${link({ inn: v === innHome ? null : v })}"${(isl.innModel ? isl.innModel.id : 'today') === v ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</p>
     <p class="kb-row"><span>Light</span>${[['noon', 'Day'], ['golden', 'Golden'], ['night', 'Night'], [null, 'Clock']].map(([a, l]) => `<a href="${link({ amb: a })}"${a === amb ? ' aria-current="true"' : ''}>${l}</a>`).join('')}
       <a href="${link({ mode: dev ? 'paper' : 'dev' })}"${dev ? ' aria-current="true"' : ''}>Dev mode</a></p>
-    <p class="kb-row"><span>Next</span>${CONCEPTS.map(([cid, cn]) => `<a href="${conceptsRoot}${cid}/guestbook/${location.search}" title="${esc(cn)}"${cid === id ? ' aria-current="true"' : ''}>${cid.slice(0, 2)}</a>`).join('')}
+    ${panelRows}
+    <p class="kb-row"><span>Next</span>${(round || CONCEPTS).map(([cid, cn]) => `<a href="${conceptsRoot}${cid}/guestbook/${location.search}" title="${esc(cn)}"${cid === id ? ' aria-current="true"' : ''}>${cid.slice(0, 2)}</a>`).join('')}
       <button type="button" class="kb-hide gb-clear"${pending ? '' : ' hidden'}>Forget my entry</button></p>
     <p class="kb-note">${fill ? `${fill} invented visitors (demo only)` : 'No one has signed'}${isl.placed.length < fill ? `; the newest ${isl.placed.length} stand on the island` : ''}. Island radius ${isl.r}.${panelNote ? ' ' + panelNote : ''}</p>
-    <p class="kb-row"><a href="${conceptsRoot}">All six</a><button type="button" class="kb-hide">Hide</button></p>`;
+    <p class="kb-row"><a href="${conceptsRoot}">All concepts</a><button type="button" class="kb-hide">Hide</button></p>`;
   const hide = panel.querySelector('.kb-hide:not(.gb-clear)');
   const fold = (min) => { panel.classList.toggle('kb-min', min); hide.textContent = min ? 'Prototype ▴' : 'Hide'; };
   hide.addEventListener('click', () => fold(!panel.classList.contains('kb-min')));

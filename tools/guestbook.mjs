@@ -18,7 +18,7 @@ import { routes } from './prerender/routes.mjs';
 const root = join(import.meta.dirname, '..');
 const src = join(root, 'sketches', 'sections', 'guestbook');
 const pages = join(root, 'tools', 'guestbook', 'pages');
-const concepts = readdirSync(src).filter((d) => /^\d\d-/.test(d) && existsSync(join(src, d, 'concept.js'))).sort();
+const concepts = readdirSync(src).filter((d) => /^(\d\d-|[a-z]+-study$)/.test(d) && existsSync(join(src, d, 'concept.js'))).sort();
 if (!concepts.length) { console.error('no concepts in sketches/sections/guestbook/'); process.exit(1); }
 
 const content = loadContent(join(root, 'content'));

@@ -91,7 +91,7 @@ export function entries(n, seed = 1) {
 
 /** ?fill= for the concepts: 0, 8, 40 (the default) or 150. */
 export const FILLS = [0, 8, 40, 150];
-export function fillOf(q) {
+export function fillOf(q, fills = FILLS, dflt = 40) {
   const f = +q.get('fill');
-  return FILLS.includes(f) && q.get('fill') !== null ? f : 40;
+  return fills.includes(f) && q.get('fill') !== null ? f : dflt;
 }

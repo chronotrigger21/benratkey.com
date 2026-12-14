@@ -594,6 +594,9 @@ function landsFor(seed, nLands) {
  *              can rise out of the sea (main.js animates it)
  *   buildSlug  the project just added: its pad and props carry a "build" weight (it pops up)
  */
+// for other islands that grow lobes (the Guestbook's fill study): the field, its shapes and outlines
+export { Field, ellipse, capsule, outline };
+
 export function growMainland(list, { seed = 1, riseFrom = null, buildSlug = null } = {}) {
   // 1. simulate: every project takes an empty plot (by its name's hash), lobes arrive as vacancy runs low
   let nLands = 1;
