@@ -1,0 +1,57 @@
+/* Variant 08: the paper lobby. The room is a canvas (lobby.js, painted in the world's paper);
+   the book's hit box, the bell and their tags are pinned over it. */
+.c8-room { position: fixed; inset: 0; z-index: 30; overflow: hidden; background: #2a241d; font-family: var(--font); color: var(--gb-ink); }
+.c8-room[hidden] { display: none; }
+.c8-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fd-reading .c8-scene { filter: brightness(0.55) saturate(0.8) blur(1px); transition: filter 0.5s; }
+.c8-scene { transition: filter 0.5s; }
+
+/* the closed book on the desk: tap it */
+.c8-bookhit { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+.c8-bookhit[hidden] { display: none; }
+.c8-bookhit:hover, .c8-bookhit:focus-visible { outline: 2px dashed rgba(245, 196, 109, 0.9); outline-offset: 2px; }
+.c8-tag {
+  position: absolute; left: 50%; bottom: calc(100% + 18px); translate: -50% 0; white-space: nowrap;
+  display: flex; flex-direction: column; align-items: center; padding: 5px 11px 6px; border-radius: 3px;
+  background: #fbf6ea; border: 1px solid #c9a978; box-shadow: 0 4px 10px rgba(20, 12, 4, 0.35);
+  font: 600 0.82rem/1.15 var(--font); color: var(--gb-ink);
+}
+.c8-tag small { font: italic 0.72rem var(--gb-serif); color: var(--gb-mute); }
+.c8-tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 16px; background: #c9a978; }
+
+/* the bell: its button sits on the drawn bell; a paper tag hangs beside it */
+.c8-bell { position: absolute; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.c8-ring { position: absolute; left: -22px; top: -26px; width: 44px; height: 40px; border-radius: 50%; }
+.c8-bell:hover .c8-ring, .c8-bell:focus-visible .c8-ring { box-shadow: 0 0 0 2px rgba(245, 196, 109, 0.9); }
+.c8-bell:focus-visible { outline: none; }
+.c8-belltag {
+  position: absolute; left: 30px; top: -64px; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap;
+  padding: 6px 12px 7px; border-radius: 2px 12px 12px 2px; background: #fbf6ea; border: 1px solid #c9a978; rotate: 4deg;
+  box-shadow: 0 4px 10px rgba(20, 12, 4, 0.35); font: 600 0.9rem/1.1 var(--font); color: #6e2a24; text-align: left;
+}
+.c8-belltag small { font: italic 0.72rem var(--gb-serif); color: var(--gb-mute); }
+.c8-belltag::before { content: ""; position: absolute; left: -22px; top: 50%; width: 22px; height: 1px; background: #8a7a5a; rotate: 30deg; transform-origin: right; }
+.fd-reading .c8-bell { left: auto !important; top: auto !important; right: 190px; bottom: 74px; }
+.fd-reading .c8-ring { display: none; }
+.fd-reading .c8-belltag { position: fixed; left: auto; top: auto; right: 18px; bottom: 18px; rotate: 0deg; z-index: 13; }
+.fd-reading .c8-belltag::before { display: none; }
+.fd-reading .c8-belltag::after { content: ""; position: absolute; left: -38px; bottom: 2px; width: 30px; height: 26px; border-radius: 15px 15px 2px 2px; background: radial-gradient(circle at 35% 30%, #fff3c8, #d4a640 55%, #8c6a1c); box-shadow: 0 4px 0 -1px #2b2a2e; }
+.fd-reading .c8-belltag { padding-left: 14px; margin-left: 40px; }
+
+/* the register, lifted off the desk */
+.c8-reader { position: absolute; left: 50%; top: 50%; translate: -50% -54%; z-index: 10; }
+.c8-reader[hidden] { display: none; }
+.c8-book { --gl-w: min(1080px, 94vw); --gl-h: min(560px, calc(100vh - 210px)); --gl-cloth: #3f4f3a; --gl-cloth2: #2f3d2b; }
+.c8-book .gl-cover-front { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, rgba(0, 0, 0, 0.05) 2px 4px), linear-gradient(160deg, #50624a, var(--gl-cloth) 45%, var(--gl-cloth2)); }
+
+body.dev .c8-tag, body.dev .c8-belltag { background: rgba(10, 17, 12, 0.94); border-color: #4f6440; color: #f5a84e; font-family: var(--gb-mono); }
+body.dev .c8-tag small, body.dev .c8-belltag small { color: #8fa47e; }
+
+@media (max-width: 640px) {
+  .c8-book { --gl-w: 94vw; --gl-h: calc(100dvh - 200px); }
+  .c8-reader { translate: -50% -56%; }
+  .c8-belltag { left: 18px; top: -70px; font-size: 0.8rem; }
+  .c8-tag { bottom: calc(100% + 12px); font-size: 0.76rem; }
+  .fd-reading .c8-belltag { right: 10px; bottom: 12px; padding: 5px 9px 6px 12px; font-size: 0.8rem; }
+  .fd-reading .c8-belltag small { display: none; }
+}

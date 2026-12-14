@@ -215,10 +215,24 @@ for (const c of existsSync(conceptsFile) ? JSON.parse(readFileSync(conceptsFile,
   }
   data.push(entry);
 }
-// Section concepts (build step 6): the Guestbook's six, each the real world with the island taken over
+// Section concepts (build step 6): the Guestbook's, each the real world with the island taken over
 // (npm run guestbook builds them into sections/guestbook/concepts/). Shot landed on the island.
 const secDir = join(root, "sections", "guestbook");
 const para = (md, label) => (md.match(new RegExp(`\\*\\*${label}\\.\\*\\*\\s*([\\s\\S]*?)(?=\\n\\n)`)) || [])[1]?.trim() || "";
+// Ben's verdicts on the concepts, from his pasted reply in docs/sections/guestbook.md ("**✓ Keep (2):**"
+// then "- Title — note" lines, after "## Ben's ratings of the six concepts"), matched by title.
+const SEC_VERDICT = {};
+{
+  const f = join(root, "..", "docs", "sections", "guestbook.md");
+  const md = existsSync(f) ? readFileSync(f, "utf8") : "";
+  const at = md.indexOf("## Ben's ratings of the six concepts");
+  let mark = null;
+  if (at >= 0) for (const line of md.slice(at).split("\n")) {
+    const h = line.match(/^\*\*(★|✓|✗|\?) /); if (h) { mark = MARKS[h[1]] || "maybe"; continue; }
+    if (/^## \d/.test(line)) break;
+    const m = mark && line.match(/^- (.+?)(?: — (.*))?$/); if (m) SEC_VERDICT[m[1].trim()] = { r: mark, n: (m[2] || "").trim() };
+  }
+}
 for (const id of existsSync(secDir) ? readdirSync(secDir).filter((d) => /^\d\d-/.test(d) && existsSync(join(secDir, d, "notes.md"))).sort() : []) {
   const notes = readFileSync(join(secDir, id, "notes.md"), "utf8");
   const key = `guestbook/${id}`, slug = `sec-guestbook-${id}`;
@@ -228,6 +242,7 @@ for (const id of existsSync(secDir) ? readdirSync(secDir).filter((d) => /^\d\d-/
     concept: para(notes, "The idea"), judge: para(notes, "Open questions"), tryIt: para(notes, "Signing") || para(notes, "Signing is checking in"), shortcuts: para(notes, "Filling up") || para(notes, "Filling up: annexes") || para(notes, "Filling up: seasons"), pages: "",
     verdict: VERDICT[key] || null, shots: null,
   };
+  entry.verdict ||= SEC_VERDICT[entry.title] || null;
   const out = (n) => join(shotsDir, `${slug}-${n}.jpg`);
   if (browser && entry.built && (!only || only.includes(key))) {
     for (const [name, viewport, mobile] of [["desktop", { width: 1440, height: 900 }, false], ["phone", { width: 412, height: 915 }, true]]) {
@@ -236,6 +251,8 @@ for (const id of existsSync(secDir) ? readdirSync(secDir).filter((d) => /^\d\d-/
       page.on("pageerror", (e) => console.log(`  ERROR ${key} ${name}: ${e.message}`));
       await page.goto(`http://100.121.146.27:8472/${entry.href}`, { waitUntil: "load" });
       await page.waitForTimeout(9000);
+      // the front-desk variants (round 2): shoot the inside, where the book waits on the desk
+      if (await page.evaluate(() => { const d = document.querySelector(".fd-door"); d?.click(); return !!d; })) await page.waitForTimeout(5000);
       await page.screenshot({ path: out(name), type: "jpeg", quality: 78 });
       await ctx.close();
       console.log(`shot ${key} ${name}`);

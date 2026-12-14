@@ -7,8 +7,9 @@ The first loop of step 6's section round (`docs/build-step-6.md`). Ben's seeds a
 **Status: approved by Ben on 2026-12-12** through the reply form
 (`sketches/_forms/step-6-guestbook-plan.html`); his answers are under "Ben's answers to the plan".
 Phase 1: the 37 models and the bench were built 2026-12-12 and rated 2026-12-13 (a tray of 19,
-fixes and three inns since). Phase 2: the six concepts are built (2026-12-13), waiting for Ben's
-ratings.
+fixes and three inns since). Phase 2: the six concepts were built and rated 2026-12-13 (04 and 05
+kept); round 2, three front-desk variants (07–09), and the fill study are built (2026-12-13),
+waiting for Ben's ratings.
 
 ## What's already settled
 
@@ -187,6 +188,44 @@ positions that ride the island's bob, take taps and frames, and rebuild the worl
 **Prototype shortcuts:** nothing is saved (the real API comes with the winner); 06 rebuilds the
 world when a guest moves out, which hitches; 03 reloads after signing when annexes exist; real
 performance with 150 pieces still needs Ben's Pixel.
+
+### Phase 2, round 2: going in to the front desk (built 2026-12-13)
+
+Ben's verdict on round 1 (below) asked for three variants of 04's idea: go in to the inn's front
+desk to read and sign, with no pigeonhole rack, a bigger and more substantial book (closed on the
+desk until tapped), more entries a page, 05's printed map with each entry, a bell that clearly
+says it signs, and on the island, a tapped knick-knack as a shortcut into the book at its entry.
+All three do every one of those; they differ in the room, the book and the page.
+
+| Variant | The room | The book | A page |
+|---|---|---|---|
+| 07 The reception | Straight on at the counter, painted in CSS: the timber frame, a leaded window, lantern, stair, clock, cork board, the chart of the islands | Lies closed on the counter, tilted toward you; stands up and opens | Three large entries, each with its knick-knack, words (clipped, "Read on ›") and printed map |
+| 08 The paper lobby | Drawn with the world's kit (`lobby.js`), a three-quarter view into the lobby: fire, stair, clock, bench, lamp light | The register lifts off the desk and grows into the open book | A ruled register: eight rows (number, piece, name, words, a small map); a row opens its slip |
+| 09 The book up close | Looking down at the desk: oak boards, the lamp's pool, ink and quill, postcards | Fills the screen: thick, brass corners, ribbon, month tabs cut into the fore-edge | Entries run on as many as fit (four to six), words in full, with the map |
+
+The bell in each: a tent card "Ring to sign / the guestbook" (07), a paper tag (08), a big brass
+bell with a plate that glows once (09). Signing is 04's: ring, the signer, the place step outside
+in pencil, then back in, the book open at your entry. Each island grows lobes as it fills, and
+opens with the tall timber inn.
+
+**Shared layer, new** (`sketches/sections/guestbook/_shared/`): `frontdesk.js` (the door tag
+outside, the circle reveal in and out, the piece-tap shortcut, "See it on the island", the bell
+and its ding, signing), `ledger.js` and `ledger.css` (the physical book: boards, page block,
+headband, cover, ribbon, month tabs, three layouts, the slip, pagination that measures the flow
+layout), and `map.js` (the engraved iso chart of the island with the guest's spot ringed). The
+island refit (`island.js`) also returns its outlines and the inn's footprint for the map, and
+grows lobes (`growth: 'lobes'`).
+
+**The fill study** (`sketches/sections/guestbook/fill-study/`, its page under the same index):
+40, 80, 120, 160 and 200 guests, three ways, on a contact sheet
+(http://masamune:8472/sections/guestbook/fill-study/fill-study.jpg). The island itself holds about
+90 in all three.
+- **Lobes:** the island's own field (`site/world/grow.js`, now exported) smooth-unions a rounded
+  lobe onto the nearest coast once 55% of the dry spots are taken: none at 40 or 80, 2 at 120, 3
+  at 160, 5 at 200. Land is only added; nothing moves.
+- **Annex islets:** the first 90 on the island, then an islet with a signpost per 40 more (1, 2
+  and 3 islets at 120, 160 and 200).
+- **Cap:** the newest 90 on the island; the rest only in the book.
 
 ## Ben's answers to the plan (2026-12-12)
 

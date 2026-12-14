@@ -1,4 +1,4 @@
-import{N as e,O as t,c as n,d as r,i,n as a,o,r as s,s as c,u as l}from"./pick-UuTVHGpY.js";import{t as u}from"./book-B2YSXnnA.js";import{n as d,t as f}from"./signer-PC1H_oET.js";var p=40;i({id:`04-front-desk`,name:`The front desk`,max:p,grow:!1,panelNote:`The newest ${p} stand outside; the rack behind the desk keeps everyone.`,setup:m});function m(i){let{W:p}=i,m=()=>i.world(i.isl.innAnchor(`door`)),h=c(`<section class="c4-room" aria-label="The front desk" hidden>
+import{N as e,O as t,c as n,d as r,i,n as a,o,r as s,s as c,u as l}from"./pick-DrRrrTmT.js";import{t as u}from"./book-gYWsfiui.js";import{n as d,t as f}from"./signer-CGlWwLBU.js";var p=40;i({id:`04-front-desk`,name:`The front desk`,max:p,grow:!1,panelNote:`The newest ${p} stand outside; the rack behind the desk keeps everyone.`,setup:m});function m(i){let{W:p}=i,m=()=>i.world(i.isl.innAnchor(`door`)),h=c(`<section class="c4-room" aria-label="The front desk" hidden>
     <div class="c4-wall">
       <p class="c4-plaque">Guests</p>
       <div class="c4-rack-wrap"><ol class="c4-rack"></ol></div>

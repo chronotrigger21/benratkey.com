@@ -238,6 +238,10 @@ export function refit({ entries = [], innId = null, inn = null, innFacing = INN_
   }
   function api(s, placed, free, tierZ) { return {
     r: s.d.r, placed, free, tierZ, innModel, house: s.house,
+    /** The island's outlines (sand, sheet, meadow), relative to its centre: for printed maps. */
+    polys: s.isl.tiers.map((t) => t.poly),
+    /** The inn's footprint on the island (relative), for printed maps. */
+    innFoot: innHull ? innHull.map(([x, y]) => [x + s.house.at[0], y + s.house.at[1]]) : null,
     /** The next free spot for a new piece that can stand on `where` (a list), or null. */
     next(where = ['land']) {
       const kind = where.slice().sort((a, b) => free[b].length - free[a].length).find((k) => free[k].length);

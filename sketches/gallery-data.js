@@ -1662,7 +1662,10 @@ window.GALLERY = [
   "tryIt": "1. The book sinks and the tray rises in its place: Pick → Make it yours → Write.\n2. The last step, \"Where it will stand\", glides the camera to the free spot and draws your piece there in pencil. It updates live if you go back and turn it.\n3. Sign, and the book comes back up, open at your page, also in pencil.",
   "shortcuts": "The island holds only the newest 60 pieces. Older entries are **pressed between the pages**: their page shows the piece flattened and faded, like a flower kept in a book. The island never grows. The book is the archive.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": ""
+  },
   "shots": {
    "desktop": "_shots/sec-guestbook-01-book-on-the-sea-desktop.jpg?v=1797197332",
    "phone": "_shots/sec-guestbook-01-book-on-the-sea-phone.jpg?v=1797197332"
@@ -1680,7 +1683,10 @@ window.GALLERY = [
   "tryIt": "The book goes down and the tray comes up out of the stand: the signer grows from the desk the same way. The last step glides to the spot and draws your piece in pencil. After signing, the camera returns to the stand and the book lifts open at your pencil page.",
   "shortcuts": "The island widens as people sign (the bench's rule), so the stand and the inn stay where they are and the meadow grows around them. At 150 the island is about radius 150.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": "This is a solid concept, but I prefer the guestbook appearing at the front desk inside the inn."
+  },
   "shots": {
    "desktop": "_shots/sec-guestbook-02-at-the-lectern-desktop.jpg?v=1797197378",
    "phone": "_shots/sec-guestbook-02-at-the-lectern-phone.jpg?v=1797197378"
@@ -1698,7 +1704,10 @@ window.GALLERY = [
   "tryIt": "The signer takes the register's place. The last step frames the spot (on a phone, the sheet drops low), with your piece in pencil. Signed, your row sits at the top of the register in pencil.",
   "shortcuts": "The main island holds the first 50 signatures. Each 50 after that start a new islet chained off it (annex 2 at 51, annex 3 at 101…), each with a signpost. The Guestbook becomes a small archipelago whose shape shows its own history, and the register says which annex a piece is on. The islands move together as one group, so they keep clear of the mainland. Try `?fill=150`: three islands.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": "This is a strong UX, but it's missing the tactile/physical element of the actual guestbook itself."
+  },
   "shots": {
    "desktop": "_shots/sec-guestbook-03-side-by-side-desktop.jpg?v=1797197428",
    "phone": "_shots/sec-guestbook-03-side-by-side-phone.jpg?v=1797197428"
@@ -1716,7 +1725,10 @@ window.GALLERY = [
   "tryIt": "Ring the bell and the tray slides out of the desk. The last step steps you outside to see the spot, with your piece drawn in pencil. Signed, you're back inside: your pigeonhole sits at the end of the rack in pencil hatching.",
   "shortcuts": "The island outside shows only the newest 40. The rack keeps everyone: it grows a cell at a time and scrolls (on a phone, two rows scrolling sideways). It only draws the pigeonholes in view, so it copes with hundreds.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "yes",
+   "n": "This is the strongest concept, but still needs a bit of refinement. I like the idea of selecting the Guestbook island, having the camera zoom/pan there, and being able to view all the existing knick-knacks without also having the guestbook itself on screen. Then I like the flow of \"entering\" the inn to visit the front desk for browsing and signing the guestbook. The pigeonhole rack feels a little cluttered, and duplicates the island exterior overhead view as a way to look at all of the existing knick-knacks. I would prefer to have a more detailed \"front desk\" scene where the guestbook itself takes center stage. And if the guestbook itself is larger, I wonder if it could become possible to include more entries per page without making the book feel cramped. Having the bell to the side, always present as a way to jump to the signing flow, is very good; but it needs a label or some kind of UI CTA indicating that that's what the bell does."
+  },
   "shots": {
    "desktop": "_shots/sec-guestbook-04-front-desk-desktop.jpg?v=1797197475",
    "phone": "_shots/sec-guestbook-04-front-desk-phone.jpg?v=1797197475"
@@ -1734,7 +1746,10 @@ window.GALLERY = [
   "tryIt": "The blank page at the back of the book: the signer opens inside the book's covers. The last step lowers the book to the bottom of the screen and shows the spot in pencil. Your page then pops up in pencil grey.",
   "shortcuts": "The island holds this season's guests and last season's. Older pieces leave the island but keep their page, and the map space says \"stood on the island in Autumn 2026\". Ribbon tabs down the book's edge jump to each season's first guest. It's a slow, natural turnover: the island stays lively, and the book is the record.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "yes",
+   "n": "From this prototype, I like the inclusion of the printed map showing where a given knick-knack lives on the island. Having a full two-page spread for every entry is too much, though. It's tedious to flip through so many pages one at a time."
+  },
   "shots": {
    "desktop": "_shots/sec-guestbook-05-popup-book-desktop.jpg?v=1797197526",
    "phone": "_shots/sec-guestbook-05-popup-book-phone.jpg?v=1797197526"
@@ -1752,10 +1767,67 @@ window.GALLERY = [
   "tryIt": "1. \"Check in (sign)\": the usual steps. The last one frames the room you'll take, the room of whoever has stayed longest, and says who checks out.\n2. Sign: your piece appears in that room in pencil.\n3. Then the moment: the departing guest's knick-knack hops out of the door and across the meadow to its spot on the island, and the camera follows it. It stays there for good.",
   "shortcuts": "The rooms are a queue. Six guests stay at a time, and everyone before them stands on the island, which widens as it fills (the bench's rule). The inn shows who's new; the island shows everyone who came before.",
   "pages": "",
-  "verdict": null,
+  "verdict": {
+   "r": "no",
+   "n": "Clever, but not the direction I want to go. Cut this one."
+  },
   "shots": {
    "desktop": "_shots/sec-guestbook-06-dollhouse-desktop.jpg?v=1797197574",
    "phone": "_shots/sec-guestbook-06-dollhouse-phone.jpg?v=1797197574"
+  }
+ },
+ {
+  "id": "guestbook/07-reception",
+  "folder": "sections/guestbook/07-reception",
+  "href": "sections/guestbook/concepts/07-reception/guestbook/",
+  "title": "The reception",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "04 without the pigeonholes. You step through the inn's door into the reception, seen straight on as if you stood at the counter: the timber frame, a leaded window onto the sea, the lantern, the stair, the clock, a cork board of postcards, the chart of the islands, a shelf, coat hooks. The book lies closed on the counter, tilted toward you, next to the lamp, the ink and the bell.",
+  "judge": "",
+  "tryIt": "The bell has a folded tent card beside it: \"Ring to sign / the guestbook\". Ring it and the signer comes up; the last step goes outside to show the spot in pencil, and once signed you're back at the counter with the book open at your entry.",
+  "shortcuts": "The island grows lobes as it fills (see the fill study). The book holds everyone.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-07-reception-desktop.jpg?v=1797232743",
+   "phone": "_shots/sec-guestbook-07-reception-phone.jpg?v=1797232743"
+  }
+ },
+ {
+  "id": "guestbook/08-paper-lobby",
+  "folder": "sections/guestbook/08-paper-lobby",
+  "href": "sections/guestbook/concepts/08-paper-lobby/guestbook/",
+  "title": "The paper lobby",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "The lobby drawn with the same kit as the knick-knacks and the world (`lobby.js`, a model like any piece), so going in feels like the island's own world, only closer. It looks like round 1's dollhouse, but you stand inside it, looking at the desk: floor boards and a rug, the timber walls with a leaded window, the chart of the islands and the visitors counter, an inglenook fire, the stair, a long-case clock, a lantern, a bench and a plant. On the desk: the closed register, the bell, a lamp (its pool of light drawn on the floor and desk), the ink and pen.",
+  "judge": "",
+  "tryIt": "The bell carries a paper tag: \"Ring to sign / the guestbook\". The rest is as in 07.",
+  "shortcuts": "The island grows lobes; the register holds everyone, eight to a page, so 200 guests are 25 pages.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-08-paper-lobby-desktop.jpg?v=1797232790",
+   "phone": "_shots/sec-guestbook-08-paper-lobby-phone.jpg?v=1797232790"
+  }
+ },
+ {
+  "id": "guestbook/09-up-close",
+  "folder": "sections/guestbook/09-up-close",
+  "href": "sections/guestbook/concepts/09-up-close/guestbook/",
+  "title": "The book up close",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "The book is the room. Going in, you look straight down at the desk, and the book fills the screen: a thick closed volume in dark cloth with brass corners, gilt \"Visitors\" on the cover, a ribbon, and month tabs on its fore-edge. Around it, oak boards in a pool of lamplight, the lamp, the ink and a quill, a brass counter of visitors, postcards and a vase. The bell is big and brass, with a plate: \"Ring to sign\". The first time, it glows once.",
+  "judge": "",
+  "tryIt": "As in 07: ring, sign, see the spot outside, come back to your entry.",
+  "shortcuts": "The island grows lobes; the tabs keep a long book quick to cross.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-09-up-close-desktop.jpg?v=1797232838",
+   "phone": "_shots/sec-guestbook-09-up-close-phone.jpg?v=1797232838"
   }
  }
 ];

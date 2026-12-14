@@ -1,0 +1,146 @@
+/* Variant 07: the reception. The tall timber inn's front desk in paper and CSS. */
+.c7-room {
+  position: fixed; inset: 0; z-index: 30; overflow: hidden;
+  background: #efe4c8; font-family: var(--font); color: var(--gb-ink);
+}
+.c7-room[hidden] { display: none; }
+
+/* the wall: limewash panels between black timbers (the inn's own outside, from inside) */
+.c7-wall {
+  position: absolute; inset: 0 0 26% 0;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 7px), #2b2a2e calc(50% - 7px) calc(50% + 7px), transparent calc(50% + 7px)),
+    linear-gradient(90deg, transparent 18%, #2b2a2e 18% calc(18% + 12px), transparent calc(18% + 12px) calc(82% - 12px), #2b2a2e calc(82% - 12px) 82%, transparent 82%),
+    linear-gradient(transparent 31%, #2b2a2e 31% calc(31% + 11px), transparent calc(31% + 11px)),
+    radial-gradient(ellipse at 50% 30%, #f6ecd2, #ebdcb8 70%);
+}
+.c7-wall::before, .c7-wall::after { /* braces in the side bays */
+  content: ""; position: absolute; top: calc(31% + 11px); bottom: 0; width: 10px; background: #2b2a2e; transform-origin: top;
+}
+.c7-wall::before { left: 9%; transform: skewX(-24deg); }
+.c7-wall::after { right: 9%; transform: skewX(24deg); }
+.c7-beam { position: absolute; left: 0; right: 0; top: 0; height: 34px; background: linear-gradient(#1f1e22, #2b2a2e 70%, #3a383d); box-shadow: 0 6px 12px rgba(30, 20, 10, 0.35); }
+
+.c7-window {
+  position: absolute; left: 3.5%; top: 12%; width: 11%; min-width: 92px; height: 34%; border: 10px solid #2b2a2e; border-radius: 3px;
+  box-shadow: inset 0 0 0 3px #4a463f, 0 4px 0 #1f1e22; overflow: hidden;
+}
+.c7-sea { position: absolute; inset: 0; background: linear-gradient(#cfdbd8 0 52%, #8fb0b4 52% 60%, #7aa0a6 60%); }
+.c7-sea::after { content: ""; position: absolute; left: -10%; right: 30%; top: 44%; height: 12%; background: #a9b88f; border-radius: 50% 60% 0 0; }
+.c7-lead { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent 0 15px, rgba(43, 42, 46, 0.7) 15px 16.5px), repeating-linear-gradient(-45deg, transparent 0 15px, rgba(43, 42, 46, 0.7) 15px 16.5px), linear-gradient(120deg, rgba(255, 255, 255, 0.35), transparent 40%); }
+
+.c7-counter { /* the visitors' counter, on the wall where the rack was */
+  position: absolute; left: 50%; top: 9%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 14px 9px; background: #f8f0dc; border: 1px solid #b99a66; border-radius: 3px; box-shadow: 0 6px 14px rgba(40, 30, 10, 0.25);
+  font: 600 0.6rem var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gb-mute);
+}
+.c7-counter b { font: 600 1.05rem var(--gb-mono); letter-spacing: 0.25em; color: #f4ead2; background: #2b2a2e; padding: 3px 4px 3px 8px; border-radius: 2px; }
+.c7-lantern { position: absolute; left: 28%; top: 34px; width: 2px; height: 60px; background: #2b2a2e; }
+.c7-lantern i { position: absolute; left: -14px; top: 58px; width: 30px; height: 40px; border-radius: 4px 4px 8px 8px; background: radial-gradient(circle at 50% 55%, #fff0c2, #f0a24a 55%, #b26a24); box-shadow: 0 0 0 3px #2b2a2e, 0 0 60px 30px rgba(255, 196, 110, 0.35); }
+.c7-stair { position: absolute; right: 0; bottom: 0; width: 15%; min-width: 110px; height: 70%; }
+.c7-stair::before { content: ""; position: absolute; inset: 0; background: #5b4128; clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 86%, 14% 86%, 14% 72%, 28% 72%, 28% 58%, 42% 58%, 42% 44%, 56% 44%, 56% 30%, 70% 30%, 70% 16%, 84% 16%, 84% 2%, 100% 2%); }
+.c7-stair i { position: absolute; left: -6%; right: 0; top: 6%; height: 7px; background: #2b2a2e; transform: rotate(-44deg); transform-origin: right; }
+.c7-clock { position: absolute; right: 21%; top: 12%; width: 54px; height: 54px; border-radius: 50%; background: #f8f0dc; box-shadow: 0 0 0 5px #5b4128, 0 5px 12px rgba(40, 30, 10, 0.3); }
+.c7-clock i::before, .c7-clock i::after { content: ""; position: absolute; left: 26px; bottom: 27px; width: 2px; background: #2b2a2e; transform-origin: bottom; }
+.c7-clock i::before { height: 16px; transform: rotate(-60deg); }
+.c7-clock i::after { height: 21px; transform: rotate(70deg); }
+
+/* the desk across the front */
+.c7-desk { position: absolute; left: -2%; right: -2%; bottom: 0; height: 26%; }
+.c7-top { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: linear-gradient(#8a5c33, #6e4826); box-shadow: 0 -2px 0 #a0703f, 0 8px 14px rgba(30, 20, 10, 0.35); }
+.c7-front { position: absolute; left: 0; right: 0; top: 22px; bottom: 0; background: repeating-linear-gradient(90deg, #5b4128 0 2px, #6b4c2e 2px 160px), #6b4c2e; box-shadow: inset 0 14px 18px rgba(0, 0, 0, 0.3); }
+.c7-front::after { content: ""; position: absolute; inset: 22px 6% 18px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 10px), rgba(0, 0, 0, 0.22) calc(25% - 10px) 25%); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18); }
+.c7-props { position: absolute; left: 0; right: 0; bottom: 26%; height: 0; }
+.c7-lamp { position: absolute; left: 10%; bottom: 0; width: 60px; height: 76px; }
+.c7-lamp::before { content: ""; position: absolute; left: 27px; bottom: 6px; width: 6px; height: 48px; background: #a3843f; }
+.c7-lamp::after { content: ""; position: absolute; left: 0; top: 0; width: 60px; height: 24px; border-radius: 30px 30px 4px 4px; background: linear-gradient(#3e5a3c, #2b4029); box-shadow: 0 22px 40px 6px rgba(255, 210, 130, 0.45); }
+.c7-ink { position: absolute; left: 24%; bottom: 0; width: 26px; height: 20px; border-radius: 4px 4px 6px 6px; background: #20242a; }
+.c7-ink i { position: absolute; left: 12px; bottom: 14px; width: 3px; height: 52px; background: linear-gradient(#f4ead2, #d7c79c); transform: rotate(18deg); transform-origin: bottom; border-radius: 2px; }
+.c7-plant { position: absolute; right: 18%; bottom: 0; width: 40px; height: 34px; border-radius: 0 0 8px 8px; background: #a35a3c; }
+.c7-plant i { position: absolute; left: -16px; bottom: 28px; width: 72px; height: 56px; background: radial-gradient(circle at 30% 60%, #6f8a52 0 22%, transparent 23%), radial-gradient(circle at 70% 55%, #5d7a45 0 24%, transparent 25%), radial-gradient(circle at 50% 30%, #7d9a5c 0 24%, transparent 25%); }
+
+/* the book: closed, it lies on the desk; open, it stands up at centre stage */
+.c7-bookwrap {
+  position: absolute; left: 50%; bottom: calc(26% - 4px); z-index: 4;
+  transform: translateX(-50%) perspective(2400px) rotateX(60deg) scale(0.56); transform-origin: 50% 100%;
+  transition: transform 0.9s cubic-bezier(0.5, 0, 0.25, 1), bottom 0.9s cubic-bezier(0.5, 0, 0.25, 1);
+}
+.c7-book { --gl-w: min(1040px, 92vw); --gl-h: min(600px, calc(100vh - 190px)); }
+.fd-reading .c7-bookwrap { bottom: 74px; transform: translateX(-50%); }
+.fd-reading .c7-wall, .fd-reading .c7-props { filter: brightness(0.82) saturate(0.85); transition: filter 0.9s; }
+.c7-room .c7-wall, .c7-room .c7-props { transition: filter 0.9s; }
+
+/* the bell, on its card: the way to sign, always in reach */
+.c7-bell {
+  position: absolute; right: max(18px, calc(50% - 560px)); bottom: calc(26% - 2px); z-index: 6;
+  display: flex; align-items: flex-end; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer;
+  transition: bottom 0.9s cubic-bezier(0.5, 0, 0.25, 1), right 0.9s;
+}
+.c7-dome { position: relative; width: 58px; height: 46px; transform-origin: 50% 100%; }
+.c7-dome::before { content: ""; position: absolute; left: 6px; right: 6px; bottom: 8px; height: 30px; border-radius: 30px 30px 3px 3px; background: radial-gradient(circle at 35% 30%, #fff3c8, #d4a640 55%, #8c6a1c); }
+.c7-dome::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; border-radius: 2px; background: #2b2a2e; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); }
+.c7-card {
+  display: flex; flex-direction: column; align-items: flex-start; padding: 7px 11px 8px; margin-bottom: 2px;
+  background: #fbf6ea; border: 1px solid #c9a978; border-radius: 2px; transform: rotate(-3deg); box-shadow: 2px 4px 0 #e4d6b4, 0 6px 12px rgba(40, 30, 10, 0.25);
+  font: 600 0.92rem/1.1 var(--font); color: var(--gl-cloth, #6e2a24); text-align: left;
+}
+.c7-card small { font: italic 0.74rem var(--gb-serif); color: var(--gb-mute); }
+.c7-bell:hover .c7-card, .c7-bell:focus-visible .c7-card { background: #fff; }
+.c7-bell:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; border-radius: 6px; }
+.fd-reading .c7-bell { bottom: 92px; right: max(12px, calc(50% - 600px)); }
+
+/* dev mode: the room is a plan in night moss */
+body.dev .c7-room { background: #0a110c; }
+body.dev .c7-wall { background: linear-gradient(rgba(79, 100, 64, 0.18) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(79, 100, 64, 0.18) 1px, transparent 1px) 0 0 / 24px 24px; }
+body.dev .c7-wall::before, body.dev .c7-wall::after, body.dev .c7-beam, body.dev .c7-stair::before, body.dev .c7-stair i { background: #2c3a27; }
+body.dev .c7-top { background: transparent; box-shadow: inset 0 0 0 1px #aebf8f; }
+body.dev .c7-front { background: transparent; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c7-counter, body.dev .c7-card { background: rgba(10, 17, 12, 0.94); border-color: #4f6440; color: #f5a84e; box-shadow: none; }
+body.dev .c7-lantern i, body.dev .c7-lamp::after { box-shadow: 0 0 0 1px #f5a84e; background: transparent; }
+
+@media (max-width: 640px) {
+  .c7-wall { bottom: 30%; }
+  .c7-desk { height: 30%; }
+  .c7-props, .c7-bookwrap { bottom: calc(30% - 4px); }
+  .c7-props { bottom: 30%; }
+  .c7-window { left: 4%; width: 26%; top: 14%; height: 24%; }
+  .c7-stair, .c7-clock, .c7-plant { display: none; }
+  .c7-counter { top: auto; bottom: 8%; }
+  .c7-lantern { left: 74%; }
+  .c7-bookwrap { transform: translateX(-50%) perspective(1600px) rotateX(56deg) scale(0.56); }
+  .c7-board, .c7-chart, .c7-shelf, .c7-hooks { display: none; }
+  .c7-tip { bottom: calc(30% + 120px); }
+  .c7-book { --gl-w: 94vw; --gl-h: calc(100dvh - 210px); }
+  .fd-reading .c7-bookwrap { bottom: 88px; }
+  .c7-bell { right: 10px; bottom: calc(30% - 2px); flex-direction: column-reverse; align-items: flex-end; gap: 4px; }
+  .c7-dome { width: 46px; height: 38px; }
+  .c7-card { font-size: 0.8rem; padding: 5px 8px 6px; }
+  .fd-reading .c7-bell { bottom: 10px; right: 10px; }
+  .fd-reading .c7-card small { display: none; }
+}
+
+/* more of the lobby: a board of postcards, a chart of the islands, a shelf, the coat hooks */
+.c7-board { position: absolute; left: 20.5%; top: 40%; width: 18%; height: 30%; background: #b98d5c; border: 8px solid #5b4128; border-radius: 2px; box-shadow: 0 6px 12px rgba(40, 30, 10, 0.3);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1.5px); background-size: 6px 6px; }
+.c7-board i { position: absolute; width: 34%; height: 30%; background: var(--c, #f4ead2); box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3); }
+.c7-board i::after { content: ""; position: absolute; left: 50%; top: 4px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #a2392f; }
+.c7-board i:nth-child(1) { left: 8%; top: 9%; --c: #e9d6a8; rotate: -6deg; }
+.c7-board i:nth-child(2) { left: 52%; top: 6%; --c: #b9cbd0; rotate: 4deg; }
+.c7-board i:nth-child(3) { left: 14%; top: 52%; --c: #f3e7cc; rotate: 3deg; }
+.c7-board i:nth-child(4) { left: 56%; top: 50%; --c: #d9b8a2; rotate: -4deg; }
+.c7-chart { position: absolute; right: 20.5%; top: 41%; width: 15%; height: 22%; background: #efe3c1; border: 7px solid #2b2a2e; box-shadow: inset 0 0 0 4px #c9a978, 0 6px 12px rgba(40, 30, 10, 0.3);
+  background-image: radial-gradient(ellipse 30% 22% at 30% 45%, #a9b88f 60%, #d9c898 62% 72%, transparent 74%), radial-gradient(ellipse 16% 13% at 72% 62%, #a9b88f 60%, #d9c898 62% 74%, transparent 76%), repeating-linear-gradient(transparent 0 4px, rgba(59, 53, 40, 0.12) 4px 5px); }
+.c7-chart::after { content: "Chart of the islands"; position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: italic 0.55rem var(--gb-serif); color: #5d5440; }
+.c7-shelf { position: absolute; right: 2%; top: 46%; width: 12%; height: 10px; background: #5b4128; box-shadow: 0 4px 6px rgba(40, 30, 10, 0.3); }
+.c7-shelf i { position: absolute; bottom: 10px; width: 9px; height: var(--h, 34px); background: var(--c, #6e2a24); border-radius: 1px; }
+.c7-shelf i:nth-child(1) { left: 6%; --c: #6e2a24; --h: 36px; } .c7-shelf i:nth-child(2) { left: 14%; --c: #2f4a5a; --h: 31px; }
+.c7-shelf i:nth-child(3) { left: 22%; --c: #a3843f; --h: 38px; } .c7-shelf i:nth-child(4) { left: 30%; --c: #3e5a3c; --h: 33px; rotate: 14deg; transform-origin: bottom left; }
+.c7-shelf i:nth-child(5) { left: 62%; width: 20px; --h: 24px; --c: #cfdbd8; border-radius: 4px 4px 2px 2px; }
+.c7-hooks { position: absolute; left: 41%; top: 40%; width: 7%; height: 8px; background: #5b4128; }
+.c7-hooks i { position: absolute; top: 6px; left: 10%; width: 46px; height: 22px; border-radius: 24px 24px 4px 4px; background: #3a4a5c; box-shadow: 0 6px 0 -2px #2b3a4a; }
+.c7-hooks b { position: absolute; top: 6px; left: 64%; width: 10px; height: 70px; background: repeating-linear-gradient(#a2392f 0 8px, #e9d6a8 8px 14px); border-radius: 2px; }
+.c7-tip { position: absolute; z-index: 5; left: 50%; bottom: calc(26% + 190px); transform: translateX(-50%); margin: 0; padding: 4px 12px; border-radius: 99px; background: rgba(251, 246, 234, 0.92); box-shadow: 0 2px 6px rgba(40, 30, 10, 0.2); font: 600 0.8rem var(--font); color: var(--gb-mute); pointer-events: none; transition: opacity 0.4s; }
+.fd-reading .c7-tip, .c7-room.fd-signing .c7-tip { opacity: 0; }
+body.dev .c7-board, body.dev .c7-chart, body.dev .c7-shelf, body.dev .c7-hooks { background: transparent; border-color: #4f6440; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c7-board i, body.dev .c7-shelf i, body.dev .c7-hooks i, body.dev .c7-hooks b { background: transparent; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c7-tip { background: rgba(10, 17, 12, 0.92); color: #8fa47e; }

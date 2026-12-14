@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply form</title>
+<!--
+  Ben's reply form: a self-contained page for answering many questions at once (see ~/.claude/CLAUDE.md,
+  "Asking Ben many questions"). Copy this file, edit only the FORM config in the first <script>, serve it
+  where Ben can reach it (tailnet), and ask him to paste the built reply back into the chat.
+  Self-contained on purpose: no external fonts, scripts or styles, so it works from any folder.
+-->
+<style>
+  :root {
+    --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --paper: #efe6d2; --paper-deep: #e2d5b8; --card: #f7f1e3; --line: #ebe1cb;
+    --sage: #a3ae8a; --olive: #6f7446; --forest: #2f3b26; --oxblood: #7a2e28; --ink: #2a2a22;
+    --kraft-light: #dcc199; --kraft-dark: #a68456; --lamp: #e8963c; --shadow: rgba(40, 30, 15, 0.28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font); line-height: 1.45; background: var(--paper); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--paper-deep); border-bottom: 1px solid var(--kraft-dark); padding: 10px 16px 8px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.05rem; margin: 0; font-weight: 600; color: var(--forest); }
+  .tally { font-size: 0.85rem; color: var(--olive); }
+  .tally b { color: var(--forest); }
+  nav { max-width: 860px; margin: 8px auto 0; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  nav a { flex: none; font-size: 0.78rem; text-decoration: none; color: var(--forest); border: 1px solid var(--kraft-dark); border-radius: 99px; padding: 3px 9px; background: var(--paper); }
+  nav a.done { background: var(--sage); border-color: var(--olive); }
+  nav a.part { background: linear-gradient(90deg, var(--sage) 50%, var(--paper) 50%); }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 120px; }
+  .intro { color: var(--olive); font-size: 0.92rem; margin: 14px 0 4px; white-space: pre-line; }
+  section.card { background: var(--card); border: 1px solid var(--kraft-light); border-radius: 10px; padding: 14px 16px 16px; margin: 18px 0; box-shadow: 0 2px 0 var(--shadow); scroll-margin-top: 110px; }
+  section.card.done { border-color: var(--sage); }
+  .kicker { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--olive); font-weight: 600; }
+  h2 { font-size: 1.08rem; margin: 2px 0 6px; color: var(--forest); }
+  h3 { font-size: 0.95rem; margin: 22px 0 6px; color: var(--forest); border-bottom: 1px dashed var(--kraft-dark); padding-bottom: 4px; }
+  .q { margin: 0 0 8px; white-space: pre-line; }
+  .rec { font-size: 0.88rem; color: var(--olive); margin: 0 0 10px; }
+  .rec::before { content: "Claude's pick: "; font-weight: 600; }
+  .field { margin: 10px 0 0; }
+  .field > label, .flabel { display: block; font-size: 0.85rem; font-weight: 600; color: var(--forest); margin-bottom: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: inherit; cursor: pointer; }
+  .chip { font-size: 0.85rem; border: 1px solid var(--kraft-dark); background: var(--paper); color: var(--ink); border-radius: 99px; padding: 5px 11px; transition: transform 90ms; }
+  .chip:active { transform: translateY(1px); }
+  .chip[aria-pressed="true"] { background: var(--forest); color: var(--paper); border-color: var(--forest); }
+  .chip .r { font-size: 0.7rem; opacity: 0.75; margin-left: 4px; }
+  textarea, input[type=text] { width: 100%; font: inherit; font-size: 0.92rem; border: 1px solid var(--kraft-dark); border-radius: 6px; background: #fffaf0; padding: 7px 9px; color: var(--ink); }
+  textarea { resize: vertical; min-height: 2.6em; }
+  textarea:focus, input:focus { outline: 2px solid var(--olive); outline-offset: 0; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .item .name { font-weight: 600; font-size: 0.93rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+  .links a { padding: 4px 12px; border: 1px solid #c9a978; border-radius: 99px; color: inherit; text-decoration: none; background: #fbf6ea; font-weight: 600; font-size: 0.88rem; }
+  .item a.name { color: inherit; text-decoration-color: #c9a978; text-underline-offset: 2px; }
+  .item .desc { font-size: 0.82rem; color: #5d5a48; grid-column: 1; }
+  .tag { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: var(--kraft-light); color: var(--forest); padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
+  .marks { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 4px; align-items: center; }
+  .mark { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--kraft-dark); background: var(--paper); font-size: 1rem; line-height: 1; color: var(--forest); }
+  .mark[aria-pressed="true"][data-m="love"] { background: var(--lamp); border-color: #b86d22; color: #fff; }
+  .mark[aria-pressed="true"][data-m="keep"] { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  .mark[aria-pressed="true"][data-m="maybe"] { background: var(--sage); border-color: var(--olive); }
+  .mark[aria-pressed="true"][data-m="cut"] { background: var(--oxblood); border-color: var(--oxblood); color: var(--paper); }
+  .notebtn { border: 0; background: none; color: var(--olive); font-size: 0.8rem; padding: 2px 4px; text-decoration: underline dotted; }
+  .notebtn.has { color: var(--oxblood); font-weight: 600; }
+  .item .note { grid-column: 1 / -1; display: none; margin-top: 4px; }
+  .item.open .note { display: block; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .ghost { font-size: 0.8rem; border: 1px dashed var(--kraft-dark); background: none; color: var(--forest); border-radius: 6px; padding: 4px 9px; }
+  .legend { font-size: 0.82rem; color: var(--olive); margin: 6px 0 0; }
+  .rate { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rate .desc { font-size: 0.85rem; color: #5d5a48; }
+  .gaps { font-size: 0.9rem; margin: 6px 0 12px; }
+  .gaps a { color: var(--oxblood); }
+  .gaps.ok { color: var(--forest); font-weight: 600; }
+  #out { font-family: ui-monospace, monospace; font-size: 0.8rem; min-height: 14em; }
+  .primary { background: var(--forest); color: var(--paper); border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  #outmsg { font-size: 0.85rem; color: var(--olive); }
+  .saved { font-size: 0.75rem; color: var(--olive); }
+  @media (max-width: 520px) {
+    .mark { width: 38px; height: 38px; }
+    .item { grid-template-columns: 1fr; }
+    .marks { grid-row: auto; grid-column: 1; margin-top: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><h1 id="title"></h1><span class="tally" id="tally"></span></div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"><p class="intro" id="intro"></p></main>
+
+<script>
+/* ======================= CONFIG: edit only this block ======================= */
+const FORM = {
+  "title": "Step 6 · Guestbook · round 2: the front desk, and filling up",
+  "key": "br-step6-guestbook-round2-v1",
+  "replyTitle": "Step 6: my ratings of the Guestbook's round 2",
+  "intro": "Three variants of the front desk, all with the tall timber inn: tap the Guestbook island, then the tag at the inn's door (or any knick-knack, which takes you straight to its entry). Each has the book closed on the desk, a printed map with every entry, a labelled bell, and no pigeonholes; they differ in the room, the book and how much fits on a page. Signing works as before (nothing is saved). Then the fill study: 40 to 200 guests grown with lobes, with annex islets, or capped. Your draft saves as you go; Build reply makes one message to paste back.",
+  "links": [
+    [
+      "All concepts",
+      "../sections/guestbook/concepts/"
+    ],
+    [
+      "The fill study's contact sheet",
+      "../sections/guestbook/fill-study/fill-study.jpg"
+    ],
+    [
+      "Lobes at 200",
+      "../sections/guestbook/concepts/fill-study/guestbook/?grow=lobes&fill=200"
+    ],
+    [
+      "Islets at 200",
+      "../sections/guestbook/concepts/fill-study/guestbook/?grow=annex&fill=200"
+    ],
+    [
+      "Cap at 200",
+      "../sections/guestbook/concepts/fill-study/guestbook/?grow=cap&fill=200"
+    ]
+  ],
+  "triage": [
+    {
+      "id": "variants",
+      "nav": "Variants",
+      "kicker": "Round 2",
+      "title": "Mark each variant",
+      "intro": "★ love it · ✓ keep · ? maybe · ✗ cut. Notes per variant are welcome: what to keep from it for a mix, what felt clumsy. Each name opens it.",
+      "own": "A mix you'd like to see, or a fourth idea",
+      "groups": [
+        {
+          "g": "Going in to the front desk",
+          "items": [
+            [
+              "07",
+              "The reception",
+              "Straight on at the counter, a CSS-painted room (window, lantern, cork board, chart, stair). The book lies closed and tilted; it stands up and opens to three large entries a page.",
+              "../sections/guestbook/concepts/07-reception/guestbook/"
+            ],
+            [
+              "08",
+              "The paper lobby",
+              "The lobby drawn with the world's own kit (fire, stair, clock, lamp light). The register lifts off the desk into a ruled page of eight rows; a row opens its slip.",
+              "../sections/guestbook/concepts/08-paper-lobby/guestbook/"
+            ],
+            [
+              "09",
+              "The book up close",
+              "Looking down at the desk, the book fills the screen: thick, brass corners, month tabs on the fore-edge. Entries run on, as many as fit (four to six).",
+              "../sections/guestbook/concepts/09-up-close/guestbook/"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "next",
+      "nav": "Next",
+      "kicker": "Round 2",
+      "title": "1 · Then what?",
+      "q": "Is one of the three the Guestbook as it is, should I build a mix, or do another round?",
+      "rec": "A mix: 08's lobby (it belongs to the world) with 09's book and its run-on pages. Then I build it for real, on the API and an admin tab.",
+      "fields": [
+        {
+          "id": "answer",
+          "type": "chips",
+          "req": true,
+          "options": [
+            "Take one forward as it is (notes)",
+            "Build a mix (notes)",
+            "Another round (notes)",
+            "Something else (notes)"
+          ],
+          "rec": "Build a mix (notes)"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "label": "Which, and what to change",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "nav": "Page",
+      "kicker": "Round 2",
+      "title": "2 · How much on a page?",
+      "q": "Three ways to fit more on a page, each with the printed map: three large entries (07), a ruled register of eight rows that open a slip (08), or entries running on, as many as fit (09).",
+      "rec": "Running on (09): it reads like a real guestbook and shows every word, and the month tabs keep a long book quick.",
+      "fields": [
+        {
+          "id": "answer",
+          "type": "chips",
+          "req": true,
+          "options": [
+            "Three large (07)",
+            "A register of eight (08)",
+            "Running on (09)",
+            "Something else (notes)"
+          ],
+          "rec": "Running on (09)"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "label": "Notes"
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "nav": "Bell",
+      "kicker": "Round 2",
+      "title": "3 · Does the bell say it signs?",
+      "q": "Each labels the bell its own way: a folded tent card (07), a paper tag like the world's (08), a brass plate and a glow the first time you go in (09). Which reads best?",
+      "rec": "The plate and the first-time glow (09): it's part of the object, and the glow catches the eye once without nagging.",
+      "fields": [
+        {
+          "id": "answer",
+          "type": "chips",
+          "req": true,
+          "options": [
+            "Tent card (07)",
+            "Paper tag (08)",
+            "Plate and glow (09)",
+            "Still unclear (notes)"
+          ],
+          "rec": "Plate and glow (09)"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "label": "Notes"
+        }
+      ]
+    },
+    {
+      "id": "shortcut",
+      "nav": "Shortcut",
+      "kicker": "Round 2",
+      "title": "4 · Tapping a knick-knack outside",
+      "q": "On the island, tapping a knick-knack goes in through the door and opens the book at its entry, in all three. How does it feel?",
+      "rec": "Keep it as it is.",
+      "fields": [
+        {
+          "id": "answer",
+          "type": "chips",
+          "req": true,
+          "options": [
+            "Keep it as it is",
+            "Too abrupt (notes)",
+            "Show a small card first, then go in",
+            "Something else (notes)"
+          ],
+          "rec": "Keep it as it is"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "label": "Notes"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "nav": "Filling up",
+      "kicker": "The fill study",
+      "title": "5 · When the island fills up",
+      "q": "The contact sheet shows 40, 80, 120, 160 and 200 guests three ways; the links above open each at 200 (the panel's Fill row switches the count). In all three the island holds about 90 before anything changes. Lobes: land grows onto the coast (2 lobes at 120, 5 at 200). Islets: an islet with a signpost per 40 more. Cap: the newest 90 stand outside, the rest only in the book.",
+      "rec": "A mix: lobes up to about 160 guests (three lobes still read as one island), then the cap.",
+      "fields": [
+        {
+          "id": "answer",
+          "type": "chips",
+          "req": true,
+          "options": [
+            "Lobes",
+            "Annex islets",
+            "Cap",
+            "A mix (notes)",
+            "Something else (notes)"
+          ],
+          "rec": "A mix (notes)"
+        },
+        {
+          "id": "notes",
+          "type": "text",
+          "label": "Notes"
+        }
+      ]
+    }
+  ],
+  "general": {
+    "title": "Anything else",
+    "prompt": "Anything the questions missed."
+  }
+};
+/* ===================== end of CONFIG ===================== */
+</script>
+
+<script>
+const MARKS = [['love', '★', 'Love'], ['keep', '✓', 'Keep'], ['maybe', '?', 'Maybe'], ['cut', '✗', 'Cut']];
+const TRIAGE = FORM.triage || [], QS = FORM.questions || [];
+document.title = FORM.title;
+document.getElementById('title').textContent = FORM.title;
+document.getElementById('intro').textContent = FORM.intro || '';
+// optional: links to open alongside the form (what's being rated), as [label, href] pairs
+if (FORM.links?.length) document.getElementById('intro').after(el('p', { class: 'links' }, FORM.links.map(([label, href]) => el('a', { href, target: '_blank', rel: 'noopener', text: label + ' ↗' }))));
+
+// ---------- state ----------
+let S = { t: {}, gnote: {}, own: {}, q: {}, general: '' };
+try { Object.assign(S, JSON.parse(localStorage.getItem(FORM.key) || '{}')); } catch {}
+let saveT;
+function save() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { localStorage.setItem(FORM.key, JSON.stringify(S)); } catch {} }, 250);
+  refresh();
+}
+const qv = (q, f) => (S.q[q] ||= {})[f];
+const setq = (q, f, v) => { (S.q[q] ||= {})[f] = v; save(); };
+const tv = (list, id) => ((S.t[list] ||= {})[id] ||= {});
+
+// ---------- DOM helpers ----------
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c);
+  return e;
+}
+function autosize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function textarea(value, onInput, rows = 2, ph = '') {
+  const t = el('textarea', { rows, placeholder: ph });
+  t.value = value || '';
+  t.addEventListener('input', () => { onInput(t.value); autosize(t); });
+  requestAnimationFrame(() => autosize(t));
+  return t;
+}
+const main = document.getElementById('main');
+const nav = document.getElementById('nav');
+const navLinks = {}, cards = {};
+
+// ---------- triage lists ----------
+const markBtns = {};
+for (const L of TRIAGE) {
+  const tagged = new Set(L.tag?.ids || []);
+  const card = el('section', { class: 'card', id: L.id },
+    el('div', { class: 'kicker', text: L.kicker || '' }), el('h2', { text: L.title }),
+    L.intro ? el('p', { class: 'q', text: L.intro }) : null,
+    el('p', { class: 'legend', text: '★ love · ✓ keep · ? maybe · ✗ cut' + (L.tag ? ` · “${L.tag.label}” marks Claude’s suggestions` : '') }));
+  const paint = (id) => markBtns[L.id + '/' + id].forEach((b) => b.setAttribute('aria-pressed', String(tv(L.id, id).mark === b.dataset.m)));
+  for (const grp of L.groups) {
+    card.append(el('h3', { text: grp.g }));
+    for (const [id, name, desc, href] of grp.items) {
+      const row = el('div', { class: 'item' });
+      const noteBtn = el('button', { class: 'notebtn', type: 'button', text: 'note' });
+      const cur = tv(L.id, id);
+      const note = el('div', { class: 'note' }, textarea(cur.note, (v) => { tv(L.id, id).note = v; noteBtn.classList.toggle('has', !!v.trim()); save(); }, 1, 'Your note on ' + name));
+      noteBtn.addEventListener('click', () => { row.classList.toggle('open'); if (row.classList.contains('open')) note.querySelector('textarea').focus(); });
+      if (cur.note?.trim()) { noteBtn.classList.add('has'); row.classList.add('open'); }
+      markBtns[L.id + '/' + id] = MARKS.map(([m, sym, label]) => el('button', {
+        class: 'mark', type: 'button', 'data-m': m, title: label, 'aria-label': label + ': ' + name, text: sym,
+        onclick: () => { const c = tv(L.id, id); c.mark = c.mark === m ? undefined : m; paint(id); save(); } }));
+      row.append(el('div', {}, href ? el('a', { class: 'name', href, target: '_blank', rel: 'noopener', text: name + ' ↗' }) : el('span', { class: 'name', text: name }), tagged.has(id) ? el('span', { class: 'tag', text: L.tag.label }) : null),
+        el('div', { class: 'marks' }, markBtns[L.id + '/' + id], noteBtn),
+        desc ? el('div', { class: 'desc', text: desc }) : null, note);
+      card.append(row);
+      paint(id);
+    }
+    card.append(el('div', { class: 'field' }, el('label', { text: 'Notes on this group (optional)' }),
+      textarea(S.gnote[L.id + '/' + grp.g], (v) => { S.gnote[L.id + '/' + grp.g] = v; save(); }, 1)));
+  }
+  const fill = (m, onlyTagged) => { for (const g of L.groups) for (const [id] of g.items) { if (onlyTagged && !tagged.has(id)) continue; const c = tv(L.id, id); if (!c.mark) { c.mark = m; paint(id); } } save(); };
+  card.append(el('div', { class: 'tools' },
+    L.tag ? el('button', { class: 'ghost', type: 'button', text: `Mark “${L.tag.label}” ✓ (unmarked only)`, onclick: () => fill('keep', true) }) : null,
+    el('button', { class: 'ghost', type: 'button', text: 'Mark everything still unmarked ✗', onclick: () => fill('cut', false) })));
+  if (L.own) card.append(el('div', { class: 'field' }, el('label', { text: L.own }), textarea(S.own[L.id], (v) => { S.own[L.id] = v; save(); }, 3)));
+  cards[L.id] = card;
+  navLinks[L.id] = el('a', { href: '#' + L.id, text: L.nav || L.title });
+  nav.append(navLinks[L.id]);
+  main.append(card);
+}
+
+// ---------- questions ----------
+function chipField(q, f) {
+  const multi = f.type === 'multi';
+  const btns = f.options.map((o) => el('button', { class: 'chip', type: 'button' }, o, f.rec === o ? el('span', { class: 'r', text: '· Claude' }) : null));
+  const paint = () => { const v = qv(q.id, f.id); btns.forEach((b, i) => b.setAttribute('aria-pressed', String(multi ? (v || []).includes(f.options[i]) : v === f.options[i]))); };
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    const o = f.options[i];
+    if (multi) { const cur = new Set(qv(q.id, f.id) || []); cur.has(o) ? cur.delete(o) : cur.add(o); setq(q.id, f.id, [...cur]); }
+    else setq(q.id, f.id, qv(q.id, f.id) === o ? undefined : o);
+    paint();
+  }));
+  paint();
+  return el('div', { class: 'chips' }, btns);
+}
+function rateField(q, f) {
+  const btns = MARKS.map(([m, sym, label]) => el('button', { class: 'mark', type: 'button', 'data-m': m, title: label, 'aria-label': label + ': ' + f.label, text: sym }));
+  const paint = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(qv(q.id, f.id) === b.dataset.m)));
+  btns.forEach((b) => b.addEventListener('click', () => { setq(q.id, f.id, qv(q.id, f.id) === b.dataset.m ? undefined : b.dataset.m); paint(); }));
+  paint();
+  return el('div', { class: 'rate' }, el('div', {}, el('div', { class: 'flabel', text: f.label }), f.desc ? el('div', { class: 'desc', text: f.desc }) : null), el('div', { class: 'marks' }, btns));
+}
+for (const q of QS) {
+  const c = el('section', { class: 'card', id: q.id },
+    el('div', { class: 'kicker', text: q.kicker || '' }), el('h2', { text: q.title }),
+    q.q ? el('p', { class: 'q', text: q.q }) : null, q.rec ? el('p', { class: 'rec', text: q.rec }) : null);
+  for (const f of q.fields) {
+    if (f.type === 'rate') { c.append(rateField(q, f)); continue; }
+    const body = f.type === 'text' ? textarea(qv(q.id, f.id), (v) => setq(q.id, f.id, v), f.rows || 2, f.placeholder || '') : chipField(q, f);
+    c.append(el('div', { class: 'field' }, f.label ? el('label', { text: f.label }) : null, body));
+  }
+  cards[q.id] = c;
+  navLinks[q.id] = el('a', { href: '#' + q.id, text: q.nav || q.title });
+  nav.append(navLinks[q.id]);
+  main.append(c);
+}
+const G = FORM.general || { title: 'Anything else', prompt: '' };
+main.append(el('section', { class: 'card', id: 'general' }, el('div', { class: 'kicker', text: 'Anything else' }), el('h2', { text: G.title }),
+  G.prompt ? el('p', { class: 'q', text: G.prompt }) : null, textarea(S.general, (v) => { S.general = v; save(); }, 4)));
+
+// ---------- finish ----------
+const gaps = el('div', { class: 'gaps' });
+const out = el('textarea', { id: 'out', readonly: '' });
+const outmsg = el('span', { id: 'outmsg' });
+main.append(el('section', { class: 'card', id: 'finish' },
+  el('div', { class: 'kicker', text: 'Finish' }), el('h2', { text: 'Build your reply' }), gaps,
+  el('div', { class: 'row' }, el('button', { class: 'primary', type: 'button', text: 'Build reply', onclick: build }),
+    el('button', { class: 'ghost', type: 'button', text: 'Copy', onclick: copy }), outmsg),
+  el('div', { class: 'field' }, out),
+  el('div', { class: 'row' },
+    el('button', { class: 'ghost', type: 'button', text: 'Clear the whole draft', onclick: () => { if (confirm('Clear every answer on this page?')) { localStorage.removeItem(FORM.key); location.reload(); } } }),
+    el('span', { class: 'saved', text: 'Draft saved in this browser.' }))));
+nav.append(el('a', { href: '#general', text: 'Other' }), el('a', { href: '#finish', text: 'Finish' }));
+
+// ---------- coverage ----------
+const filled = (v) => Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim() !== '' : v != null;
+function qStatus(q) {
+  if (q.any) return q.any.some((f) => filled(qv(q.id, f))) ? 'done' : 'none';
+  const req = q.fields.filter((f) => f.req);
+  const n = req.filter((f) => filled(qv(q.id, f.id))).length;
+  if (n === req.length && (req.length || q.fields.some((f) => filled(qv(q.id, f.id))))) return 'done';
+  return n > 0 || q.fields.some((f) => filled(qv(q.id, f.id))) ? 'part' : 'none';
+}
+const ids = (L) => L.groups.flatMap((g) => g.items.map(([id]) => id));
+function refresh() {
+  let done = 0, tMarked = 0, tAll = 0;
+  const missing = [];
+  for (const L of TRIAGE) {
+    const all = ids(L), m = all.filter((id) => tv(L.id, id).mark).length;
+    tMarked += m; tAll += all.length;
+    navLinks[L.id].className = m === all.length ? 'done' : m ? 'part' : '';
+    cards[L.id].classList.toggle('done', m === all.length);
+    if (m < all.length) missing.push([L.id, `${all.length - m} unmarked in “${L.title}”`]);
+  }
+  for (const q of QS) {
+    const s = qStatus(q);
+    navLinks[q.id].className = s === 'none' ? '' : s;
+    cards[q.id].classList.toggle('done', s === 'done');
+    if (s === 'done') done++; else missing.push([q.id, q.title]);
+  }
+  document.getElementById('tally').innerHTML = `Questions <b>${done}/${QS.length}</b>` + (tAll ? ` · Items <b>${tMarked}/${tAll}</b> marked` : '');
+  gaps.replaceChildren();
+  if (!missing.length) { gaps.className = 'gaps ok'; gaps.textContent = 'Everything is covered.'; return; }
+  gaps.className = 'gaps';
+  gaps.append('Still open: ');
+  missing.forEach(([id, label], i) => { if (i) gaps.append(' · '); gaps.append(el('a', { href: '#' + id, text: label })); });
+  gaps.append(el('br'), 'You can still build the reply; gaps are listed in it.');
+}
+
+// ---------- the reply ----------
+function build() {
+  const L = ['# ' + (FORM.replyTitle || FORM.title), ''];
+  for (const T of TRIAGE) {
+    L.push('## ' + T.title, '');
+    const tagged = new Set(T.tag?.ids || []);
+    const by = { love: [], keep: [], maybe: [], cut: [], none: [] };
+    for (const g of T.groups) for (const [id, name] of g.items) {
+      const k = tv(T.id, id);
+      by[k.mark || 'none'].push(name + (tagged.has(id) ? ` (${T.tag.label})` : '') + (k.note?.trim() ? ` — ${k.note.trim()}` : ''));
+    }
+    for (const [m, label] of [['love', '★ Love'], ['keep', '✓ Keep'], ['maybe', '? Maybe'], ['cut', '✗ Cut'], ['none', 'Unmarked']])
+      if (by[m].length) L.push(`**${label} (${by[m].length}):**`, ...by[m].map((x) => '- ' + x), '');
+    const gn = T.groups.filter((g) => S.gnote[T.id + '/' + g.g]?.trim());
+    if (gn.length) L.push('**Group notes:**', ...gn.map((g) => `- ${g.g}: ${S.gnote[T.id + '/' + g.g].trim()}`), '');
+    if (S.own[T.id]?.trim()) L.push(`**${T.own}:**`, S.own[T.id].trim(), '');
+  }
+  for (const q of QS) {
+    L.push('## ' + q.title, '');
+    for (const f of q.fields) {
+      const v = qv(q.id, f.id), label = f.label || (f.type === 'text' ? 'Notes' : 'Answer');
+      if (f.type === 'rate') { const m = MARKS.find((x) => x[0] === v); L.push(`- ${f.label}: ${m ? m[1] + ' ' + m[2] : '(not rated)'}`); }
+      else if (f.type === 'text') { if (filled(v)) L.push(`- ${label}: ${v.trim().replace(/\n/g, '\n  ')}`); }
+      else if (f.type === 'multi') { if (filled(v) || f.req) L.push(`- ${label}: ${filled(v) ? v.join(', ') : '(not answered)'}`); }
+      else if (filled(v) || f.req) L.push(`- ${label}: ${filled(v) ? v + (f.rec === v ? ' (Claude’s pick)' : '') : '(not answered)'}`);
+    }
+    if (qStatus(q) === 'none' && !q.fields.some((f) => f.req)) L.push('- (nothing yet)');
+    L.push('');
+  }
+  if (S.general?.trim()) L.push('## ' + G.title, '', S.general.trim(), '');
+  out.value = L.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  autosize(out);
+  outmsg.textContent = 'Built. Copy it and paste it to Claude.';
+}
+async function copy() {
+  if (!out.value) build();
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(out.value); ok = true; } } catch {}
+  if (!ok) { out.removeAttribute('readonly'); out.focus(); out.select(); try { ok = document.execCommand('copy'); } catch {} out.setAttribute('readonly', ''); }
+  outmsg.textContent = ok ? 'Copied to clipboard. Paste it to Claude.' : 'Select all the text below and copy it.';
+}
+refresh();
+</script>
+</body>
+</html>

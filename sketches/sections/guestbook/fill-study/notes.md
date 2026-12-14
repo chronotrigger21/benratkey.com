@@ -4,7 +4,7 @@ A study, not a concept: Ben asked to see the Guestbook at 40, 80, 120, 160 and 2
 
 **The idea.** Land on the Guestbook and the camera frames the whole group. The panel's Grow row switches the way, its Fill row the number of guests. Tap a piece for its guest.
 
-**Lobes** (`?grow=lobes`). Guests sign one at a time, each taking a free spot (seeded). When fewer than four spots are left on dry land, a lobe arrives: a rounded piece of land on the nearest stretch of coast, rarely straight behind the inn. Each layer (sand, the dark sheet, the meadow) is the old layer smooth-unioned with the lobe (the mainland's field, from `site/world/grow.js`), so land is only ever added and nothing on the island moves. Each lobe gets a tree. Its beach is even all round; the front beach stays the base island's.
+**Lobes** (`?grow=lobes`). Guests sign one at a time, each taking a free spot (seeded). Once 55% of the dry spots are taken, a lobe arrives: a rounded piece of land on the nearest stretch of coast, rarely straight behind the inn. Each layer (sand, the dark sheet, the meadow) is the old layer smooth-unioned with the lobe (the mainland's field, from `site/world/grow.js`), so land is only ever added and nothing on the island moves. Each lobe gets a tree. Its beach is even all round; the front beach stays the base island's.
 
 **Annex islets** (`?grow=annex`). The island keeps its size and holds the first 90; each further 40 start an islet with a signpost, in the same island group (so they move together, clear of the mainland).
 
