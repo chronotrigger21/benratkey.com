@@ -9,7 +9,7 @@ Approved by Ben on 2026-12-11, one question at a time, like the round 2 and roun
 | 1 | The site's overall structure | **Real paths** (no hash routes). **Every path is a prerendered HTML file** with its real text, title and link-preview card. The **world is one WebGL app** that takes over the world's paths. Without WebGL it falls back to a plain papercraft-styled HTML page. The **Gazette is a separate reading site at `/writing/`** with no WebGL. **One small API** handles the dynamic parts. |
 | 2 | Tooling | **Vite with no UI framework**, plus **our own prerender script** (Node, a few hundred lines). **Plain JavaScript** ported from the sketches. **three.js 0.187.0 from npm** (pinned). Same repo: `site/`, `content/`, `api/`, with `sketches/` frozen. Vitest for the pure logic, a Playwright smoke test of the built site, GitHub Actions CI and the standard Dependabot setup. |
 | 3 | Hosting | **The VPS's existing conventions: nginx, certbot, PM2.** Static files deploy the way Bit by Bit does (releases plus a `current` link). The API is Node + SQLite under PM2 behind nginx, with a nightly SQLite backup. **No Caddy. No Docker** unless a concrete reason appears. (The brief's "Docker + Caddy" was corrected on 2026-12-11.) |
-| 4 | Staging, `main`, DNS and Ghost | **Staging at `next.benratkey.com`** on the VPS, behind a password (HTTP basic auth) and hidden from search engines. Every push to `reboot` that passes tests deploys there. **`main` stays "what's live"**: `reboot` merges into it only at launch, and from then on a push to `main` that passes tests deploys production. The DNS switch happens at launch. Before the switch: the Ghost export, its images, and screenshots. Ghost's old URLs get 301 redirects. Ghost(Pro) keeps running for 2–4 weeks as a fallback. |
+| 4 | Staging, `main`, DNS and Ghost | **Staging at `next.benratkey.com`** on the VPS, behind a password (HTTP basic auth) and hidden from search engines. Every push to `reboot` that passes tests deploys there. **`main` stays "what's live"**: `reboot` merges into it only at launch, and from then on a push to `main` that passes tests deploys production. The DNS switch happens at launch. Before the switch: the Ghost export, its images, and screenshots. Ghost's old URLs get 301 redirects. Ghost(Pro) keeps running for 2–4 weeks as a fallback (Ben let it renew on 2026-12-15 and cancels before the next renewal). |
 | 5 | The mainland in production | **One island on every device** (growth no longer follows the screen's long axis). **Ben picks the seed** from a contact sheet. **Growth runs at build time.** A **`grow` console easter egg** previews future islands in dev mode. |
 | 6 | What launch needs | **Launch at "complete", then add pop-ups after launch.** Projects without a pop-up yet open the plain kraft folder, never "page coming". |
 | 7 | The project list | **10 projects:** Memex, Hard 17, Mosswick, Lumiere, Monoco, Time Travel, Unciv controller support, Bit by Bit, Lyra's World, Home server (including boxdash). **Cut:** the flight award tracker and the personal AI agent, which were only ideas. benratkey.com itself belongs in the Colophon. |
@@ -110,7 +110,7 @@ Every path is a prerendered HTML file. World paths boot the WebGL app, which gli
   - Ghost's `/<slug>/` → `/writing/<slug>/`
   - `/rss/` → the new feed
   - tag and author pages → `/writing/`
-- **Ghost(Pro)** keeps running for 2–4 weeks after the switch, then Ben cancels it.
+- **Ghost(Pro)** keeps running for 2–4 weeks after the switch, then Ben cancels it. Ben decided on 2026-12-14 to let it renew on 2026-12-15 and to cancel before the next renewal, by which time the new site should have launched.
 
 ## Content
 
@@ -307,7 +307,7 @@ Saved to revisit. Also filed in Monoco, Dev Projects › benratkey.com: #5379 (t
 
 - **The remaining pop-ups,** one at a time through the design loop: after Memex, Monoco, Mosswick and Hard 17 come Lumiere, Time Travel, Unciv controller support, Bit by Bit, Lyra's World and Home server, in Ben's order. Each could arrive with a telegram on the Wire.
 - **Friends**, if it didn't make launch.
-- **Cancel Ghost(Pro)** 2–4 weeks after the DNS switch, and only after the JSON export is saved; the images and screenshots are already in `archive/2026-ghost/` (Admin › Finances #5322).
+- **Cancel Ghost(Pro)** 2–4 weeks after the DNS switch, and before its next renewal (it renewed on 2026-12-15); the JSON export is saved outside the repo, and the images and screenshots are already in `archive/2026-ghost/` (Admin › Finances #5322).
 - **Following from Mastodon or Bluesky** through Bridgy Fed (the microformats are already in place).
 - **The Memex bookshelf:**
   - fed automatically from Memex at each build, showing only items Ben tags for the site;
