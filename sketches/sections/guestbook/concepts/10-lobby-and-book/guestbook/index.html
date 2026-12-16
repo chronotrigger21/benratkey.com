@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-base="/sections/guestbook/concepts/10-lobby-and-book/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The lobby and the book · Guestbook concept</title>
+<meta name="description" content="Ben Ratkey&#39;s home on the World Wide Web">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ben Ratkey">
+<meta property="og:title" content="Guestbook">
+<meta property="og:url" content="https://benratkey.com/guestbook/">
+<meta property="og:description" content="Ben Ratkey&#39;s home on the World Wide Web">
+<meta name="theme-color" content="#efe6d2">
+<script>
+// Runs in <head> before first paint, on the world's pages (a classic script, not a module, so it
+// blocks rendering for the moment it takes; the CSP allows no inline scripts, so it's a file).
+//   html.js        JavaScript runs
+//   html.world     the world will try to start (WebGL 2 exists, ?nogl isn't set): world.css shows
+//                  its shell and hides the plain page. If the world can't start after all, the
+//                  entry takes the class off again and the plain page shows.
+//   html.boot-dev  a dev-mode visit (?mode=dev, or this tab's last choice): paint the void, not
+//                  paper, so a dev reload never flashes (mirrors site/world/mode.js)
+//   html.from-gazette  back from the Gazette (its "← benratkey.com" left br:from): plain paper
+//                  covers the world until it has drawn, then slides away (site/world/handoff.js);
+//                  data-from names the island to start on
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    var q = location.search;
+    if (window.WebGL2RenderingContext && !/[?&]nogl\b/.test(q)) d.classList.add('world');
+    var from = sessionStorage.getItem('br:from');
+    if (from) {
+      sessionStorage.removeItem('br:from');
+      if (d.classList.contains('world') && location.pathname === '/' && /^[a-z]+$/.test(from)) {
+        d.classList.add('from-gazette');
+        d.setAttribute('data-from', from);
+      }
+    }
+    var m = (q.match(/[?&]mode=(dev|paper)\b/) || [])[1] || sessionStorage.getItem('brc:mode');
+    if (m === 'dev' && !/[?&]bench\b/.test(q) && d.classList.contains('world')) d.classList.add('boot-dev');
+  } catch (e) {}
+})();
+</script>
+  <script type="module" crossorigin src="../../assets/pick-DrRrrTmT.js"></script>
+  <script type="module" crossorigin src="../../assets/signer-CGlWwLBU.js"></script>
+  <script type="module" crossorigin src="../../assets/sound-IGFWs9dk.js"></script>
+  <script type="module" crossorigin src="../../assets/frontdesk-CfAMEXsI.js"></script>
+  <script type="module" crossorigin src="../../assets/entry-72KOkndZ.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/pick-Crbdwmde.css">
+  <link rel="stylesheet" crossorigin href="../../assets/frontdesk-nRqVEHBa.css">
+  <link rel="stylesheet" crossorigin href="../../assets/entry-Cyknswmm.css">
+</head>
+<body>
+<div class="world-shell">
+<div id="stage" role="application" aria-label="A sea of papercraft islands. Use the chart to visit each one.">
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<header class="slip chrome">
+  <p class="prompt dv-only" aria-hidden="true">~/benratkey.com <b>$</b> whoami</p>
+  <p class="slip-name">Ben Ratkey</p>
+  <div class="copy-slot slip-intro" data-slot="world.intro" data-required="true">One line under your name: who you are</div>
+  <p class="how"><span class="pv-only">Drag to drift · tap an island<span class="kb"><br><kbd>`</kbd> or the switch: look under</span></span><span class="dv-only">Drag · tap a node<span class="kb"> · <kbd>`</kbd> to surface · <kbd>~</kbd> console</span></span></p>
+  <p class="almanac" title="Today's light and weather"></p>
+</header>
+
+<nav class="chart chrome" aria-label="Islands">
+  <p class="chart-title"><span class="pv-only">Chart of the islands</span><span class="dv-only">index · 7 nodes</span></p>
+  <ul></ul>
+</nav>
+
+<button class="compass chrome" aria-label="Back to the whole chart" title="Back to the whole chart">
+  <svg viewBox="-30 -30 60 60" aria-hidden="true">
+    <circle r="26" class="c-sh" cx="1.5" cy="2.5"/>
+    <circle r="26" class="c-card"/>
+    <circle r="19" class="c-ring"/>
+    <path class="c-n" d="M0 -22 L5 0 L0 -3 Z"/><path class="c-n2" d="M0 -22 L-5 0 L0 -3 Z"/>
+    <path class="c-s" d="M0 22 L5 0 L0 3 Z"/><path class="c-s2" d="M0 22 L-5 0 L0 3 Z"/>
+    <path class="c-e" d="M22 0 L0 4 L3 0 Z M-22 0 L0 -4 L-3 0 Z"/>
+    <text y="-9.5" x="9" class="c-t">N</text>
+  </svg>
+</button>
+
+<div class="plate" id="plate">
+  <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+  <span class="eng top">Surface</span>
+  <button class="toggle" id="toggle" role="switch" aria-checked="false" aria-label="Dev mode: show the wireframe world underneath" title="Dev mode ( ` )">
+    <span class="collar"><span class="nut"></span><span class="hole"></span></span>
+    <span class="bat-shadow"></span>
+    <span class="bat"><span class="cap"></span></span>
+  </button>
+  <span class="eng bot">Under</span>
+  <span class="led-row"><i class="led"></i><span>Dev</span><button class="snd" id="snd" aria-label="Switch sound" aria-pressed="true" title="Switch sound"><i></i><i></i><i></i></button></span>
+</div>
+
+<button class="con-tab chrome" id="con-tab" type="button" aria-controls="con" aria-expanded="false" title="Console ( ~ )"><span class="ct-glyph" aria-hidden="true">&gt;_</span> console</button>
+
+<aside id="panel" aria-hidden="true" aria-labelledby="panel-title" role="dialog">
+  <div class="leaf head">
+    <p class="kicker"></p>
+    <h2 id="panel-title"></h2>
+    <p class="sub"></p>
+    <button class="close" aria-label="Back to the sea">×</button>
+  </div>
+  <div class="leaf body">
+    <p class="hint"></p>
+    <ul class="items"></ul>
+    <div class="leaf foot">
+      <div class="slot"></div>
+      <div class="row">
+        <a href="#" class="btn visit"></a>
+        <button class="btn ghost back">← Back to the sea</button>
+      </div>
+      <p class="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="term">
+    <div class="t-bar">
+      <span class="t-dots"><i></i><i></i><i></i></span>
+      <span class="t-path"></span>
+      <button class="close t-x" aria-label="Back to the map">esc</button>
+    </div>
+    <div class="t-body"></div>
+  </div>
+</aside>
+
+<div id="pages"></div>
+
+<section class="con" id="con" aria-label="Developer console" hidden>
+  <div class="cx-bar">
+    <span class="cx-title"><i class="cx-led"></i>console <span class="cx-host">benratkey.com · under</span></span>
+    <span class="cx-keys"><kbd>tab</kbd> completes · <kbd>esc</kbd> closes</span>
+    <button class="cx-x" type="button" aria-label="Close the console">×</button>
+  </div>
+  <div class="cx-log" role="log" aria-live="polite"></div>
+  <div class="cx-chips" aria-label="Suggestions"></div>
+  <form class="cx-line" autocomplete="off">
+    <label class="cx-prompt" for="cx-in"><span class="cx-host2">~/benratkey.com</span><span class="cx-tilde">~</span><span class="cx-cwd"></span> <b>$</b></label>
+    <div class="cx-field">
+      <input id="cx-in" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" enterkeyhint="go" aria-label="Command">
+      <div class="cx-mirror" aria-hidden="true"></div>
+    </div>
+    <button class="cx-run" type="submit">run</button>
+  </form>
+  <div class="cx-lip" aria-hidden="true"><span></span></div>
+</section>
+</div>
+<div id="plain" class="plain">
+<header class="plain-head">
+  <a class="plain-name" href="/">Ben Ratkey</a>
+  <div class="copy-slot plain-intro" data-slot="world.intro" data-required="true">One line under your name: who you are</div>
+</header>
+<nav class="plain-chart" aria-label="Islands">
+  <p class="plain-chart__title"><a href="/">Chart of the islands</a></p>
+  <ul><li><a href="/projects/">Projects</a></li><li><a href="/writing/">Writing</a></li><li><a href="/guestbook/" aria-current="page">Guestbook</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/friends/">Friends</a></li><li><a href="/colophon/">Colophon</a></li></ul>
+</nav>
+<main class="plain-main">
+<section class="plain-card">
+  <p class="plain-kicker">Island · the inn</p>
+  <h1>Guestbook</h1>
+  
+  <div class="copy-slot " data-slot="world.islands.guestbook.blurb" data-required="true">One line on the Guestbook card: an invitation to sign</div>
+  <ul class="plain-items"><li><span>Sign the book</span></li><li><span>Read the entries</span></li></ul>
+</section>
+</main>
+<footer class="plain-foot"><p>Plain view · the papercraft world needs JavaScript and WebGL 2</p><p class="build-stamp">staging · <span data-sha>guestbo</span> · <time datetime="2026-12-16T05:40:12.707Z">2026-12-16 05:40 UTC</time></p></footer>
+</div>
+</body>
+</html>

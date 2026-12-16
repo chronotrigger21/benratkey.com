@@ -1829,5 +1829,23 @@ window.GALLERY = [
    "desktop": "_shots/sec-guestbook-09-up-close-desktop.jpg?v=1797232838",
    "phone": "_shots/sec-guestbook-09-up-close-phone.jpg?v=1797232838"
   }
+ },
+ {
+  "id": "guestbook/10-lobby-and-book",
+  "folder": "sections/guestbook/10-lobby-and-book",
+  "href": "sections/guestbook/concepts/10-lobby-and-book/guestbook/",
+  "title": "The lobby and the book",
+  "group": "SEC:guestbook",
+  "built": true,
+  "concept": "08's paper lobby with 09's book. Go in through the inn's door and you're in the lobby drawn with the world's own kit: the timbers and limewash, the inglenook fire, the stair, the long-case clock, the chart and the visitors' counter, lamplight on the desk. On the desk lies 09's book, closed: thick, in dark cloth with brass corners, a gilt title, month tabs standing out of its fore-edge, and a ribbon. The bell beside it wears 08's paper tag: \"Ring to sign / the guestbook\".",
+  "judge": "",
+  "tryIt": "Ring the bell (its tag stays in the corner while you read). The signer comes up; the last step goes outside to show the spot in pencil; once signed you're back in the lobby with the book open at your entry.",
+  "shortcuts": "The island grows lobes as guests come, up to 160 guests (three lobes, as in the fill study). Past 160 the island stops growing and shows the newest 160; everyone is in the book. The panel's Fill row has 0, 8, 40, 120, 160 and 250.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-guestbook-10-lobby-and-book-desktop.jpg?v=1797399944",
+   "phone": "_shots/sec-guestbook-10-lobby-and-book-phone.jpg?v=1797399944"
+  }
  }
 ];

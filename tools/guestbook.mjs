@@ -53,7 +53,7 @@ writeFileSync(join(pages, 'index.html'), `<!doctype html>
 <link rel="stylesheet" href="./index.css"></head>
 <body><main><p class="k">benratkey.com · step 6 · the Guestbook, phase 2</p><h1>Guestbook concepts</h1>
 <p>Each is the real world with the Guestbook island taken over. Tap the island to start. The visitors are invented (demo only), and nothing you sign is saved: it stays in this browser as a pencil outline.</p>
-${[['Round 2: going in to the front desk', (c) => +c.slice(0, 2) >= 7], ['The fill study', (c) => /study$/.test(c)], ['Round 1 (rated 2026-12-13: 04 and 05 kept)', (c) => +c.slice(0, 2) <= 6]]
+${[['The mix: 08’s lobby with 09’s book (Ben’s pick, 2026-12-15)', (c) => +c.slice(0, 2) >= 10], ['Round 2: going in to the front desk (rated 2026-12-15)', (c) => +c.slice(0, 2) >= 7 && +c.slice(0, 2) <= 9], ['The fill study', (c) => /study$/.test(c)], ['Round 1 (rated 2026-12-13: 04 and 05 kept)', (c) => +c.slice(0, 2) <= 6]]
   .map(([h, f]) => [h, concepts.filter(f)]).filter(([, l]) => l.length)
   .map(([h, l]) => `<h2>${h}</h2><ol>${l.map((c) => `<li><a href="./${c}/guestbook/">${names[c]}</a> <small>${c}</small></li>`).join('')}</ol>`).join('\n')}
 <p class="s">Switches on every page: <code>?fill=0|8|40|150</code> · <code>?inn=</code> · <code>?amb=night</code> · <code>?mode=dev</code>. The <a href="../bench/">knick-knack bench</a>.</p></main></body></html>

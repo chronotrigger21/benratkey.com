@@ -8,8 +8,8 @@ The first loop of step 6's section round (`docs/build-step-6.md`). Ben's seeds a
 (`sketches/_forms/step-6-guestbook-plan.html`); his answers are under "Ben's answers to the plan".
 Phase 1: the 37 models and the bench were built 2026-12-12 and rated 2026-12-13 (a tray of 19,
 fixes and three inns since). Phase 2: the six concepts were built and rated 2026-12-13 (04 and 05
-kept); round 2, three front-desk variants (07–09), and the fill study are built (2026-12-13),
-waiting for Ben's ratings.
+kept); round 2, three front-desk variants (07–09), and the fill study were built 2026-12-13 and
+rated 2026-12-15; the mix Ben chose, 10 the lobby and the book, is built (2026-12-15).
 
 ## What's already settled
 
@@ -226,6 +226,24 @@ grows lobes (`growth: 'lobes'`).
 - **Annex islets:** the first 90 on the island, then an islet with a signpost per 40 more (1, 2
   and 3 islets at 120, 160 and 200).
 - **Cap:** the newest 90 on the island; the rest only in the book.
+
+### The mix: 10 the lobby and the book (built 2026-12-15)
+
+Ben's verdict on round 2 (below): 08's paper lobby with 09's book. Concept 10
+(`sketches/sections/guestbook/10-lobby-and-book/`) is that:
+- **The room:** 08's lobby, drawn with the world's kit. Its `lobby.js` is a copy, so 08 stays as it
+  was rated; the book on the desk is now 09's (thick, dark cloth, brass corners, gilt title, month
+  tabs standing out of the fore-edge, the ribbon).
+- **The book:** 09's ledger: entries running on, as many as fit, each with its printed map; month
+  tabs, the ribbon, the slider. Tapped on the desk, it lifts to the middle of the room still closed,
+  then opens; "Put it back" lays it down again.
+- **The bell:** 08's paper tag, "Ring to sign / the guestbook", kept in the corner while reading.
+- **Outside:** a tapped knick-knack goes in, open at its entry (unchanged).
+- **Filling up:** lobes up to 160 guests (`max: 160` with `growth: 'lobes'`), then the newest 160
+  stand outside and the rest are only in the book. Its Fill row: 0, 8, 40, 120, 160, 250.
+
+Next: building it for real (the API for entries and approval, and the admin app's tab), once Ben
+has seen 10.
 
 ## Ben's answers to the plan (2026-12-12)
 
