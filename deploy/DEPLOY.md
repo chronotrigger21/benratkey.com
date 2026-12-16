@@ -188,6 +188,11 @@ Each step changes the VPS or GitHub, so each one needs Ben's OK. Steps 1, 2 and 
    - Until then the API still runs: the login answers "isn't set up" without the hash, and the Copy
      tab says so without the token.
 
+   - **The Guestbook's push** (step 6, optional): `NTFY_TOPIC=<a long, unguessable topic>` in the
+     same file (a topic of its own, not boxdash's), then `pm2 restart benratkey-api-next`, and
+     subscribe to the topic in the ntfy app. Each new entry pushes its name, place, piece and
+     words; a tap opens `/admin/#guestbook/<id>`. Without the line, nothing is sent.
+
 4. **nginx**: the `location /api/` block in `deploy/nginx-benratkey-next.conf`. Re-copy the site file
    (staging step 4 above), keeping certbot's lines: easiest is to paste the block into
    `/etc/nginx/sites-available/benratkey-next` by hand (`sudo cp -p` it first), then

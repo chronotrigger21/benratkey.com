@@ -1,0 +1,11 @@
+# The Guestbook (build step 6; docs/sections/guestbook.md): the inn on the Guestbook island, its
+# lobby, the visitors' book and the signer. Entries themselves live in the API's database, not here.
+#
+# Copy slots: a field whose comment starts with "required ·" or "optional ·" is
+# a copy slot, and the rest of the comment is its prompt. Ben writes every word.
+
+invite: ""   # required · One or two lines inside the book's cover: the invitation to sign
+tray: ""   # required · One line over the tray of knick-knacks: what the knick-knack is for
+write: ""   # required · One line over the form: a prompt for what to write
+place: ""   # required · One line at the last step: what happens next (you read it, then it's inked in)
+signed: ""   # required · One line after signing: it's in pencil until you've read it

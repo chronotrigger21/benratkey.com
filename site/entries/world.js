@@ -14,6 +14,18 @@ const root = document.documentElement;
 function plain(why) {
   root.classList.remove('world', 'boot-dev', 'from-gazette');
   if (why) console.warn(`benratkey.com: ${why}; showing the plain page`);
+  plainSections();
+}
+
+/** The plain page's live parts: the Guestbook's book and signer (only when the plain page shows). */
+function plainSections() {
+  const gb = document.querySelector('[data-guestbook]');
+  if (gb && !gb.dataset.mounted) {
+    gb.dataset.mounted = '1';
+    import('../world/guestbook/plain.js')
+      .then((m) => m.mountPlain(gb))
+      .catch((e) => { console.error(e); gb.textContent = 'The guestbook couldn’t open. Try reloading the page.'; });
+  }
 }
 
 /** Can this browser actually make a WebGL 2 context? (The class in boot.js only checked it exists.) */
@@ -27,7 +39,8 @@ function webgl2() {
   }
 }
 
-if (root.classList.contains('world')) {
+if (!root.classList.contains('world')) plainSections();
+else {
   if (!webgl2()) plain('WebGL 2 is not available');
   else {
     import('../world/projects.js')

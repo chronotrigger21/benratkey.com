@@ -216,3 +216,33 @@ input[type="password"]:focus-visible, .adm textarea:focus-visible, .adm button:f
 .adm-broken h2 { margin: 0 0 0.3rem; font-size: 1.1rem; color: var(--oxblood); }
 .adm-bitem { padding: 0.6rem 0; border-top: 1px dashed var(--kraft-dark); }
 .adm-bitem p { margin: 0 0 0.3rem; overflow-wrap: anywhere; }
+
+/* ---------- the Guestbook tab ---------- */
+.adm-badge {
+  display: inline-block;
+  min-width: 1.3em;
+  margin-left: 0.4em;
+  padding: 0.05em 0.35em;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: var(--night-cream);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.adm-badge[hidden] { display: none; }
+.adm-gqueue, .adm-glist { display: grid; gap: 0.8rem; margin-top: 0.8rem; }
+.adm-gitem {
+  padding: 0.8rem;
+  border-radius: 4px;
+  background: var(--parchment);
+  box-shadow: inset 0 0 0 1px var(--kraft-dark);
+}
+.adm-gitem.is-focus { box-shadow: inset 0 0 0 2px var(--oxblood); }
+.adm-gtop { display: flex; gap: 0.8rem; align-items: flex-start; }
+.adm-gthumb { flex: 0 0 auto; width: 5.5rem; height: 5.5rem; }
+.adm-gitem.is-approved .adm-gthumb { width: 3.5rem; height: 3.5rem; }
+.adm-gwords { min-width: 0; flex: 1; }
+.adm-gwho, .adm-gno { margin: 0 0 0.3rem; overflow-wrap: anywhere; }
+.adm-gno { font-size: 0.8rem; font-weight: 600; color: var(--olive); }
+.adm-gmsg { margin: 0 0 0.4rem; white-space: pre-line; overflow-wrap: anywhere; }
+.adm-gmap { display: block; width: 100%; height: 9rem; margin: 0.2rem 0 0.4rem; background: var(--kraft-light); border-radius: 3px; }

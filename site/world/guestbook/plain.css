@@ -1,0 +1,15 @@
+/* The Guestbook on the plain page: the book lies open in the page; the signer is a sheet over it. */
+.plain-guestbook { margin-top: 1.2rem; }
+.gb-plain-book {
+  --gl-w: 100%;
+  --gl-h: clamp(420px, 70vh, 640px);
+  margin: 1.4rem 44px 2rem 10px; /* room for the boards and the month tabs */
+  width: auto;
+}
+.gb-plain-note { margin: 0.6rem 0 0; color: var(--olive, #6b6a3f); }
+.gb-plain-note:empty { display: none; }
+.gb-plain-signer {
+  position: fixed; z-index: 30; left: 50%; bottom: 12px; translate: -50% 0;
+  width: min(720px, calc(100vw - 16px)); max-height: min(86vh, 760px);
+}
+body.gb-plain-signing::after { content: ""; position: fixed; inset: 0; z-index: 29; background: rgba(30, 24, 12, 0.35); }

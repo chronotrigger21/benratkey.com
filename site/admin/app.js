@@ -3,7 +3,8 @@
 //              will read, and Save, which commits that one value (docs/build-plan.md).
 //   Telegram   writes a telegram with its live charge (200 words at most) and a preview of the slip;
 //              sending, editing and deleting are each one commit (docs/build-plan.md).
-//   Guestbook  with the Guestbook (step 6).
+//   Guestbook  the entries waiting (approve or delete) and those on the island (remove); see
+//              site/admin/guestbook.js. The tab shows how many are waiting.
 // Talks only to /api/admin/*. Builds every element with the DOM (no innerHTML), so nothing typed
 // here is ever parsed as HTML.
 
@@ -111,22 +112,37 @@ async function start() {
     })));
   const panel = h('div.adm-panel');
   const nav = h('nav.adm-tabs', { 'aria-label': 'Admin sections' }, TABS.map((t) => h('button.adm-tab', {
-    type: 'button', 'data-tab': t.id, text: t.label, onclick: () => show(t.id),
-  })));
+    type: 'button', 'data-tab': t.id, onclick: () => show(t.id),
+  }, t.label, t.id === 'guestbook' ? h('span.adm-badge', { hidden: true }) : null)));
+  const setCount = (n) => {
+    const b = nav.querySelector('.adm-badge');
+    b.hidden = !n;
+    b.textContent = String(n);
+    b.setAttribute('aria-label', `${n} waiting`);
+  };
   main.replaceChildren(nav, panel);
   let current = null;
-  const show = (id) => {
+  const show = (id, focus = null) => {
     if (id === current) return;
     if (dirty && !confirm('You have unsaved changes on this tab. Leave anyway?')) return;
     dirty = 0;
     current = id;
     for (const b of nav.children) b.setAttribute('aria-current', b.dataset.tab === id ? 'page' : 'false');
-    history.replaceState(null, '', `#${id}`);
+    history.replaceState(null, '', `#${id}${focus ? `/${focus}` : ''}`);
     if (id === 'copy') copyTab(panel);
     else if (id === 'telegram') telegramTab(panel);
-    else panel.replaceChildren(h('section.adm-card', {}, h('p.adm-note', { text: 'The Guestbook tab comes with the Guestbook (step 6).' })));
+    else {
+      panel.replaceChildren(h('p.adm-note', { text: 'Loading the guestbook…' }));
+      import('./guestbook.js')
+        .then((m) => m.guestbookTab(panel, { h, api, showError, setCount, focus, onLogin: () => showLogin('Your session ended. Log in again.') }))
+        .catch((err) => panel.replaceChildren(h('p.adm-error', { text: `The Guestbook tab didn’t load (${err.message}).` })));
+    }
   };
-  show(TABS.some((t) => `#${t.id}` === location.hash) ? location.hash.slice(1) : 'copy');
+  // #guestbook/<id> (the push for a new entry links there) opens the tab at that entry
+  const [tab, focus] = location.hash.slice(1).split('/');
+  show(TABS.some((t) => t.id === tab) ? tab : 'copy', tab === 'guestbook' && /^\d+$/.test(focus || '') ? Number(focus) : null);
+  // the number waiting, on the tab, whichever tab is open
+  if (tab !== 'guestbook') api('guestbook').then((d) => setCount(d.pending.length)).catch(() => {});
 }
 
 // ---------- the Copy tab ----------

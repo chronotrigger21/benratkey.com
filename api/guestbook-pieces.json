@@ -1,0 +1,425 @@
+{
+ "lantern": {
+  "where": [
+   "land",
+   "beach"
+  ],
+  "options": {
+   "frame": [
+    "charcoal",
+    "oxblood",
+    "forest",
+    "cobalt",
+    "mustard",
+    "kraftDark"
+   ],
+   "stand": [
+    "ground",
+    "post"
+   ],
+   "roof": [
+    "peak",
+    "dome"
+   ]
+  }
+ },
+ "flag": {
+  "where": [
+   "land",
+   "beach"
+  ],
+  "options": {
+   "field": [
+    "oxblood",
+    "scarlet",
+    "rose",
+    "pumpkin",
+    "mustard",
+    "cream",
+    "moss",
+    "forest",
+    "sky",
+    "cobalt",
+    "violet",
+    "charcoal"
+   ],
+   "band": [
+    "cream",
+    "mustard",
+    "oxblood",
+    "forest",
+    "cobalt",
+    "charcoal",
+    "rose",
+    "sky"
+   ],
+   "shape": [
+    "pennant",
+    "swallowtail",
+    "banner"
+   ]
+  }
+ },
+ "boat": {
+  "where": [
+   "water"
+  ],
+  "options": {
+   "paper": [
+    "parchment",
+    "sky",
+    "rose",
+    "mustard",
+    "meadow",
+    "kraft",
+    "pebble"
+   ],
+   "sail": [
+    "cream",
+    "oxblood",
+    "cobalt",
+    "mustard",
+    "forest",
+    "rose"
+   ]
+  }
+ },
+ "cairn": {
+  "where": [
+   "land",
+   "beach"
+  ],
+  "options": {
+   "build": [
+    "tower",
+    "leaning",
+    "pair",
+    "arch"
+   ],
+   "n": [
+    "4",
+    "3",
+    "5"
+   ],
+   "tone": [
+    "mixed",
+    "slate",
+    "pebble",
+    "sand"
+   ]
+  }
+ },
+ "umbrella": {
+  "where": [
+   "beach",
+   "land"
+  ],
+  "options": {
+   "colour": [
+    "oxblood",
+    "scarlet",
+    "rose",
+    "pumpkin",
+    "mustard",
+    "forest",
+    "sky",
+    "cobalt",
+    "violet"
+   ],
+   "stripes": [
+    "yes",
+    "no"
+   ]
+  }
+ },
+ "pumpkin": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "colour": [
+    "pumpkin",
+    "ivory",
+    "moss"
+   ],
+   "size": [
+    "big",
+    "two"
+   ]
+  }
+ },
+ "birdhouse": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "roof": [
+    "oxblood",
+    "forest",
+    "cobalt",
+    "mustard",
+    "charcoal",
+    "rose"
+   ],
+   "walls": [
+    "cream",
+    "sky",
+    "mustard",
+    "rose",
+    "meadow",
+    "kraft"
+   ],
+   "bird": [
+    "yes",
+    "no"
+   ]
+  }
+ },
+ "windmill": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "body": [
+    "cream",
+    "kraft",
+    "oxblood",
+    "sky",
+    "rose",
+    "charcoal"
+   ],
+   "sails": [
+    "cream",
+    "oxblood",
+    "mustard",
+    "forest",
+    "cobalt"
+   ],
+   "n": [
+    "4",
+    "6"
+   ]
+  }
+ },
+ "dovecote": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "roof": [
+    "oxblood",
+    "forest",
+    "cobalt",
+    "charcoal",
+    "mustard",
+    "rose"
+   ],
+   "walls": [
+    "cream",
+    "sky",
+    "kraft",
+    "meadow",
+    "rose"
+   ]
+  }
+ },
+ "duck": {
+  "where": [
+   "water"
+  ],
+  "options": {
+   "kind": [
+    "mallard",
+    "white",
+    "rubber"
+   ]
+  }
+ },
+ "crab": {
+  "where": [
+   "beach"
+  ],
+  "options": {
+   "shell": [
+    "scarlet",
+    "pumpkin",
+    "rose",
+    "oxblood",
+    "violet",
+    "sky"
+   ]
+  }
+ },
+ "crane": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "paper": [
+    "ivory",
+    "scarlet",
+    "rose",
+    "mustard",
+    "sky",
+    "cobalt",
+    "violet",
+    "forest"
+   ],
+   "wings": [
+    "same",
+    "cream",
+    "mustard",
+    "oxblood",
+    "cobalt"
+   ]
+  }
+ },
+ "hourglass": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "sand": [
+    "sand",
+    "mustard",
+    "rose",
+    "sky",
+    "ivory",
+    "scarlet"
+   ],
+   "wood": [
+    "kraftDark",
+    "kraft",
+    "charcoal"
+   ]
+  }
+ },
+ "pinwheel": {
+  "where": [
+   "land",
+   "beach"
+  ],
+  "options": {
+   "a": [
+    "scarlet",
+    "cobalt",
+    "mustard",
+    "rose",
+    "emerald",
+    "violet",
+    "sky"
+   ],
+   "b": [
+    "mustard",
+    "ivory",
+    "sky",
+    "scarlet",
+    "cobalt",
+    "rose"
+   ]
+  }
+ },
+ "candle": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "wax": [
+    "ivory",
+    "oxblood",
+    "sky",
+    "rose",
+    "mustard",
+    "forest"
+   ],
+   "n": [
+    "1",
+    "3"
+   ]
+  }
+ },
+ "snake": {
+  "where": [
+   "land",
+   "beach"
+  ],
+  "options": {
+   "kind": [
+    "common",
+    "red",
+    "blue"
+   ]
+  }
+ },
+ "picnic": {
+  "where": [
+   "land",
+   "beach"
+  ],
+  "options": {
+   "cloth": [
+    "oxblood",
+    "scarlet",
+    "rose",
+    "mustard",
+    "forest",
+    "sky",
+    "cobalt",
+    "violet"
+   ],
+   "pattern": [
+    "gingham",
+    "stripes",
+    "plain"
+   ]
+  }
+ },
+ "mushroom": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "cap": [
+    "scarlet",
+    "oxblood",
+    "pumpkin",
+    "mustard",
+    "kraft",
+    "cream",
+    "violet",
+    "sky",
+    "rose"
+   ],
+   "spots": [
+    "yes",
+    "no"
+   ],
+   "n": [
+    "1",
+    "2",
+    "3"
+   ]
+  }
+ },
+ "floppy": {
+  "where": [
+   "land"
+  ],
+  "options": {
+   "format": [
+    "35",
+    "525"
+   ],
+   "colour": [
+    "charcoal",
+    "cobalt",
+    "scarlet",
+    "mustard",
+    "ivory",
+    "violet",
+    "sky",
+    "emerald"
+   ]
+  }
+ }
+}

@@ -4,6 +4,11 @@ Step 6 of `docs/build-plan.md`: the knick-knack brainstorm, then the section des
 (Guestbook, About, Contact, Colophon, the 404 page, and Friends after launch), then building each
 winner. Started 2026-12-12.
 
+**The Guestbook** (loop: `docs/sections/guestbook.md`) was built for real on 2026-12-16: concept
+10, the lobby and the book, in `site/world/guestbook/`, with entries in the API, the admin app's
+Guestbook tab and an ntfy push. What went where is under "What was built" in that doc. Next:
+About and Contact.
+
 ## The knick-knack brainstorm (2026-12-12)
 
 Claude proposed 50 knick-knacks in seven groups (travellers and the inn, garden and growing,

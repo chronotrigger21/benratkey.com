@@ -1,10 +1,10 @@
 // The API's SQLite database. It holds only visitors' words and counters, and login sessions; Ben's
-// own words live in git (docs/build-plan.md). Step 4 needs sessions and login attempts; the
-// Guestbook and the hit counter add their tables in later schema versions.
+// own words live in git (docs/build-plan.md). Version 1: sessions and login attempts (step 4).
+// Version 2: the Guestbook (api/guestbook.js). The hit counter adds its tables later.
 
 import { DatabaseSync } from 'node:sqlite';
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 /** Open (creating or upgrading) the database. Use ':memory:' in tests. */
 export function openDb(path) {
@@ -30,6 +30,38 @@ export function openDb(path) {
         ok INTEGER NOT NULL
       );
       CREATE INDEX login_attempts_at ON login_attempts(at);
+    `);
+  }
+  if (version < 2) {
+    db.exec(`
+      -- Guestbook entries: pending until Ben approves them. Only approved ones are public.
+      -- spot: where its knick-knack stands ({ kind, at }, JSON), null when it isn't on the island.
+      -- token_hash: the visitor's browser keeps the token, to ask how its entry went.
+      -- ip_hash: salted, for the daily limit; blanked after two days.
+      CREATE TABLE guestbook (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at INTEGER NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('pending', 'approved')),
+        approved_at INTEGER,
+        name TEXT NOT NULL,
+        site TEXT NOT NULL DEFAULT '',
+        place TEXT NOT NULL DEFAULT '',
+        message TEXT NOT NULL,
+        piece TEXT NOT NULL,
+        choices TEXT NOT NULL,
+        facing REAL NOT NULL,
+        spot TEXT,
+        token_hash TEXT NOT NULL,
+        ip_hash TEXT NOT NULL DEFAULT ''
+      );
+      CREATE INDEX guestbook_status ON guestbook(status, id);
+      CREATE INDEX guestbook_ip ON guestbook(ip_hash, created_at);
+      CREATE UNIQUE INDEX guestbook_token ON guestbook(token_hash);
+      -- The island's lobes (JSON), and a version the admin app's approvals must match.
+      CREATE TABLE guestbook_island (id INTEGER PRIMARY KEY CHECK (id = 1), lobes TEXT NOT NULL, version INTEGER NOT NULL);
+      INSERT INTO guestbook_island (id, lobes, version) VALUES (1, '[]', 0);
+      -- Small server settings (the Guestbook's ticket secret).
+      CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);
     `);
   }
   db.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);

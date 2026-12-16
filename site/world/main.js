@@ -48,6 +48,7 @@ import { createPages } from './pages/index.js';
 import { FLIPS, initialStyle, initialSpeed, STYLE_KEY, SPEED_KEY, STYLE_NAMES } from './flip.js';
 import { registerScene, bench } from './benchmode.js';
 import { createHandoff } from './handoff.js';
+import { start as startGuestbook } from './guestbook/index.js';
 
 const stage = document.getElementById('stage');
 let canvas = document.getElementById('gl');
@@ -651,14 +652,14 @@ const world = {
 const pages = createPages(world);
 
 // ======================================================================
-//  SECTION CONCEPTS (a dev hook, off in production): a concept in sketches/sections/ drives the
-//  world through window.__world. It can take over an island's landing (enter/leave instead of the
+//  SECTIONS: the site's own sections (the Guestbook) and, outside production, the concepts in
+//  sketches/sections/ (through window.__world) drive the world through this hook. It can take over an island's landing (enter/leave instead of the
 //  card), take taps before the world does, draw over every frame, read the camera and frame a box.
 // ======================================================================
 const hook = { islands: {}, taps: [], frames: [] };
-if (HOOKS) {
+{
   const bobOf = (group) => bobs.find((b) => b.r.isl.group === group && b.r.isl.name) || bobs.find((b) => b.r.isl.group === group);
-  window.__world = {
+  const W = {
     /** island(group): its main island (center, tiers, props as built) and its bbox in projected space. */
     island: (group) => { const b = bobOf(group); return b && { isl: b.r.isl, bbox: b.r.bbox }; },
     /** Every island in a group (the Guestbook's annexes, Friends' two). */
@@ -682,6 +683,8 @@ if (HOOKS) {
     },
     overview,
     own(group, handlers) { hook.islands[group] = handlers; },
+    /** Run an owned island's landing again (a section that loaded after its landing began). */
+    landing(group, o = {}) { hook.islands[group]?.enter(o); },
     onTap(f) { hook.taps.push(f); },
     onFrame(f) { hook.frames.push(f); wake(); },
     selected: () => selected,
@@ -696,7 +699,11 @@ if (HOOKS) {
     /** Build the world again from ISLANDS (a concept changed a def's props). The camera stays put. */
     rebuild: () => { build(); applyCam(); wake(); },
   };
-  window.dispatchEvent(new Event('world:hook'));
+  // The site's own sections use it (the Guestbook: site/world/guestbook/); outside production, so do
+  // the section concepts in sketches/sections/ (as window.__world).
+  if (HOOKS) { window.__world = W; window.dispatchEvent(new Event('world:hook')); }
+  // (A page with data-base is a concept or a bench built from sketches/: it brings its own Guestbook.)
+  if (!document.documentElement.dataset.base) startGuestbook(W);
 }
 
 // ======================================================================

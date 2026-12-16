@@ -255,9 +255,11 @@ place, a message up to about 500 characters; no email; a hidden field, a minimum
 form, a per-address limit with hashed addresses, and `rel="nofollow ugc"` on website links.
 
 **Settled here (not Ben's call):**
-- **Spots are fixed at approval.** The server lays out the island with the same code as the world
-  (the refit, lobes and cap, from `_shared/island.js` moved into `site/world/guestbook/`) and stores
-  each approved entry's spot. Nothing on the island ever moves: removing an entry frees its spot
+- **Spots are fixed at approval.** The admin app lays out the island with the same code as the
+  world (the refit, lobes and cap, from `_shared/island.js`, made incremental in
+  `site/world/guestbook/layout.js`) and sends each approval's spot, lobes and moves; the API checks
+  the island's version (a stale tab gets a 409) and stores them. (The plan first had the server do
+  the layout; doing it in the browser keeps the API free of the world's code.) Nothing on the island ever moves: removing an entry frees its spot
   for a later guest; past 160 on the island, the oldest steps off (into the book only) and the new
   guest takes a free spot. Lobes are stored too, so the island's shape never shrinks.
 - **The pencil ghost** stays a guess shown only in the visitor's browser (the spot the island would
@@ -295,6 +297,31 @@ form, a per-address limit with hashed addresses, and `rel="nofollow ugc"` on web
 **Order of work, once answered:** the front end in `site/` (island, lobby, book, signer, plain
 page) on a local API; then the API and its tests; then the admin tab; then ntfy; then staging (the
 new settings in the API's `.env` on the VPS, with Ben's OK) and a pass on his Pixel.
+
+### What was built (2026-12-16)
+
+- **`site/world/guestbook/`**: `index.js` (`prepare()` before the world's first build: the entries
+  from `GET /api/guestbook`, or `?demo=N` outside production; `start(W)` once the world is up),
+  `layout.js` (the island's state `{ lobes, spots }`: `place`, `remove`, `apply`, `info`),
+  `section.js` (the odometer, the pencil ghost, "yours"), `lobby-room.js` (concept 10), the shared
+  pieces copied from the concepts' `_shared/` (`frontdesk`, `ledger`, `signer`, `map`, `overlay`,
+  `pick`, `turntable`), the 19 tray models in `pieces/`, the inn, `data.js` (the API calls and the
+  `gb-mine` token), `demo.js`, and `plain.js` (the plain page).
+- **Copy slots:** `content/guestbook.yaml` (the book's invitation, the line over the tray, the
+  write and place steps' lines, and the line after signing).
+- **The API:** `api/guestbook.js` (limits, checks, the ticket, the ntfy push) and schema version 2
+  (`guestbook`, `guestbook_island`, `kv`). `api/guestbook-pieces.json` is each piece's choices, for
+  the server's checks: `node tools/guestbook/pieces.mjs` rewrites it, and a unit test fails if it's
+  stale.
+- **The push:** set `NTFY_TOPIC` (and optionally `NTFY_SERVER`, `NTFY_TOKEN`, `SITE_URL`) in the
+  API's `.env`; without a topic, nothing is sent.
+- **The admin app:** `site/admin/guestbook.js` (loaded with the tab); `#guestbook/<id>` opens it
+  at that entry; the tab's badge counts the queue.
+- **The plain page:** `/guestbook/` without WebGL mounts the same book and signer
+  (`[data-guestbook]` in `site/pages/world.mjs`, mounted by `site/entries/world.js`).
+- **Tests:** `test/unit/guestbook-layout.test.js`, `test/unit/guestbook-api.test.js`, and smoke
+  tests for the island, the plain page (signing), and the admin tab; every smoke test gets an
+  empty mocked guestbook API.
 
 ## Ben's answers to the plan (2026-12-12)
 

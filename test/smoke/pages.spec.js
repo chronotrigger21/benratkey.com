@@ -28,6 +28,23 @@ function watch(page, { documentStatus404 = false } = {}) {
   return problems;
 }
 
+// The Guestbook reads its entries from the API at runtime; the smoke server has none, so every test
+// gets an empty guestbook (a test that wants entries routes it again: the newest route wins).
+const LANTERN = { piece: 'lantern', choices: { frame: 'charcoal', stand: 'ground', roof: 'peak' }, facing: 0.35 };
+const guest = (id, o = {}) => ({ id, created: '2026-12-14T10:00:00.000Z', name: `Guest ${id}`, site: '', place: 'Oaxaca', message: `Hello from guest ${id}.`, spot: null, ...LANTERN, ...o });
+async function guestbookApi(page, { entries = [], lobes = [], signed = [] } = {}) {
+  await page.route('**/api/guestbook**', async (route) => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    if (path === '/api/guestbook/ticket') return json(200, { ticket: '1.test' });
+    if (path === '/api/guestbook/mine') return json(200, { status: 'gone' });
+    if (req.method() === 'POST') { signed.push(req.postDataJSON()); return json(201, { id: 99, token: 'tok' }); }
+    return json(200, { entries, lobes });
+  });
+}
+test.beforeEach(({ page }) => guestbookApi(page));
+
 // /admin/ needs the API, so it gets its own test below, with the API mocked.
 for (const path of build.paths.filter((p) => p !== '/admin/')) {
   test(`${path} loads cleanly`, async ({ page }) => {
@@ -162,6 +179,7 @@ test('/admin/: logs in, lists the copy slots, saves one', async ({ page }) => {
     if (path === '/api/admin/copy' && route.request().method() === 'GET') {
       return json(200, { files: [{ file: 'content/site.yaml', title: 'Site-wide', sha: 'a1', slots: [{ id: 'site.description', key: ['description'], required: true, prompt: 'One sentence for link previews', value: '' }] }] });
     }
+    if (path === '/api/admin/guestbook') return json(200, { pending: [], approved: [], island: { lobes: [], version: 0 } });
     if (path === '/api/admin/copy') { saves.push(route.request().postDataJSON()); return json(200, { file: 'content/site.yaml', sha: 'b2', commit: 'abcdef123', slots: [{ id: 'site.description', value: 'Words.' }] }); }
     return json(404, { error: 'Not found.' });
   });
@@ -194,6 +212,7 @@ test('/admin/#telegram: writes within the charge, sends, edits, deletes', async 
     const path = new URL(req.url()).pathname;
     const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     if (path === '/api/admin/me') return json(200, { ok: true, env: 'staging', source: 'github:o/r@reboot', maxValue: 4000 });
+    if (path === '/api/admin/guestbook') return json(200, { pending: [], approved: [], island: { lobes: [], version: 0 } });
     if (path !== '/api/admin/wire') return json(404, { error: 'Not found.' });
     if (req.method() === 'GET') return json(200, { telegrams: [first], broken: [], maxWords: 200, maxChars: 2000, maxFrom: 80 });
     const body = req.postDataJSON();
@@ -304,6 +323,81 @@ test('the Writing island hands off to the Gazette, and back', async ({ page }) =
   await page.waitForURL((u) => u.pathname === '/', { timeout: 30000 });
   await page.waitForFunction(() => window.__ml?.()?.count > 0, null, { timeout: 30000 });
   await expect(page.locator('html')).not.toHaveClass(/from-gazette/, { timeout: 15000 });
+  expect(problems).toEqual([]);
+});
+
+// The Guestbook tab (step 6), with /api/admin/* mocked: the push's deep link, the queue with each
+// entry's spot worked out here, approve (sending the spot and the island's version), and remove.
+test('/admin/#guestbook/7: approves an entry with its spot, removes one', async ({ page }) => {
+  const problems = watch(page);
+  const calls = [];
+  const approved = [guest(3, { spot: { kind: 'land', at: [20, 12] } })];
+  await page.route('**/api/admin/**', async (route) => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    const json = (status, body) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    if (path === '/api/admin/me') return json(200, { ok: true, env: 'staging', source: 'github:o/r@reboot', maxValue: 4000 });
+    if (path === '/api/admin/guestbook') return json(200, { pending: [guest(8), guest(7, { message: 'Line one.\nLine two.' })], approved, island: { lobes: [], version: 4 } });
+    calls.push([req.method(), path, req.method() === 'POST' ? req.postDataJSON() : null]);
+    if (path.endsWith('/approve')) return json(200, { ok: true, version: 5 });
+    if (req.method() === 'DELETE') return json(200, { ok: true, version: 6 });
+    return json(404, { error: 'Not found.' });
+  });
+  page.on('dialog', (d) => d.accept());
+  await page.goto('/admin/#guestbook/7');
+  await expect(page.locator('.adm-tab[data-tab="guestbook"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.adm-badge')).toHaveText('2');
+  await expect(page.locator('.adm-gqueue .adm-gitem')).toHaveCount(2);
+  await expect(page.locator('#gb-7')).toHaveClass(/is-focus/);
+  await expect(page.locator('#gb-7 .adm-gmsg')).toHaveText('Line one.\nLine two.');
+  await expect(page.locator('#gb-7 canvas.adm-gmap')).toBeVisible();
+  await page.locator('#gb-7 .adm-btn').click();
+  await expect(page.locator('.adm-gqueue .adm-gitem')).toHaveCount(1);
+  await expect(page.locator('.adm-badge')).toHaveText('1');
+  const [, path, body] = calls[0];
+  expect(path).toBe('/api/admin/guestbook/7/approve');
+  expect(body.version).toBe(4);
+  expect(body.changes.find((c) => c.id === 7).spot).toMatchObject({ kind: expect.stringMatching(/^(land|beach)$/), at: [expect.any(Number), expect.any(Number)] });
+  await expect(page.locator('.adm-glist .adm-gitem')).toHaveCount(2);
+  await page.locator('.adm-glist #gb-3 .adm-danger').click();
+  await expect(page.locator('.adm-glist .adm-gitem')).toHaveCount(1);
+  expect(calls[1].slice(0, 2)).toEqual(['DELETE', '/api/admin/guestbook/3']);
+  expect(problems).toEqual([]);
+});
+
+// The Guestbook in the world: approved entries stand on the island; the door leads into the lobby.
+test('/guestbook/: the island shows the approved entries, the door opens the lobby', async ({ page }) => {
+  const problems = watch(page);
+  await guestbookApi(page, { entries: [guest(1, { spot: { kind: 'land', at: [20, 12] } }), guest(2, { spot: { kind: 'land', at: [-24, 30] } })] });
+  await page.goto('/guestbook/');
+  await page.waitForFunction(() => window.__world?.island('guestbook')?.isl.props.filter((p) => p.entry).length === 2, null, { timeout: 30000 });
+  await expect(page.locator('.gb-odo')).toContainText('visitors');
+  await page.locator('.fd-door').evaluate((b) => b.click());
+  await expect(page.locator('.c10-bookhit')).toBeVisible({ timeout: 10000 });
+  expect(problems).toEqual([]);
+});
+
+// The Guestbook on the plain page: the book from the API, and the signer without the place step.
+test('/guestbook/?nogl: reads the book and signs it', async ({ page }) => {
+  test.setTimeout(45000); // the signer waits out the API's few seconds between opening and sending
+  const problems = watch(page);
+  const signed = [];
+  await guestbookApi(page, { entries: [guest(1, { spot: { kind: 'land', at: [20, 12] } })], signed });
+  await page.goto('/guestbook/?nogl');
+  await expect(page.locator('.plain-guestbook .gl-total')).toHaveText('1 signature so far');
+  await page.locator('.plain-guestbook .gl-sign').click();
+  const signer = page.locator('.gb-plain-signer');
+  await expect(signer).toBeVisible();
+  await expect(signer.locator('.gb-steps li')).toHaveCount(3);
+  await signer.locator('.gb-pick').first().click();
+  await signer.locator('.gb-fwd').click();
+  await signer.locator('[name="name"]').fill('A smoke test');
+  await signer.locator('[name="message"]').fill('Hello.');
+  await signer.locator('.gb-do').click();
+  await expect(signer).toBeHidden({ timeout: 20000 });
+  expect(signed).toHaveLength(1);
+  expect(signed[0]).toMatchObject({ ticket: '1.test', name: 'A smoke test', message: 'Hello.', hp: '' });
+  await expect(page.locator('.plain-guestbook .gl-count')).toContainText('of 2');
   expect(problems).toEqual([]);
 });
 

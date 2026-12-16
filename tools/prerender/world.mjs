@@ -131,6 +131,8 @@ export function worldData(content, env) {
       ]),
     ),
     tabs: TABS,
+    // the Guestbook's copy (content/guestbook.yaml): the book's invitation and the signer's lines
+    guestbook: Object.fromEntries(['invite', 'tray', 'write', 'place', 'signed'].map((k) => [k, clientSlot(content, env, `guestbook.${k}`)])),
     // the top of the Gazette's front page, for the hand-off sheet (site/world/handoff.js)
     gazette: handoffHead({ content, env }),
     projects: list.map((p) => ({

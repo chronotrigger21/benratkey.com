@@ -92,8 +92,12 @@ export function setSeed(n) {
 export function resetSeed() { seed = BUILT_SEED; }
 
 /** Before the world's first build: apply ?n= and ?seed= (dev hooks), growing a preview if needed. */
-export async function prepare() {
+export async function prepare({ guestbook = true } = {}) {
   const n = HOOKS && params.get('n');
   if (n && /^\d+$/.test(n)) fillTo(+n);
-  if (extra.length || removed || seed !== BUILT_SEED) await regrow();
+  await Promise.all([
+    (extra.length || removed || seed !== BUILT_SEED) && regrow(),
+    // the Guestbook's approved entries and its island (from the API), before the first build
+    guestbook && !document.documentElement.dataset.base && import('./guestbook/index.js').then((m) => m.prepare({ hooks: HOOKS, copy: data.guestbook })),
+  ]);
 }

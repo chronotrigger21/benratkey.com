@@ -8,7 +8,7 @@
 //     one shows before first paint.
 
 import { html } from '../../tools/prerender/html.mjs';
-import { TABS, projectList } from '../../tools/prerender/world.mjs';
+import { TABS, clientSlot, projectList } from '../../tools/prerender/world.mjs';
 import { slot, slotText } from './slot.mjs';
 import { buildStamp } from './build-stamp.mjs';
 import { connectedTo } from './gazette.mjs';
@@ -161,8 +161,16 @@ function islandCard(ctx, id) {
   <h1>${c.title}</h1>
   ${c.sub && html`<p class="plain-sub">${c.sub}</p>`}
   ${slot(ctx, `world.islands.${id}.blurb`)}
-  ${id === 'projects' ? projectIndex(ctx) : itemList(c.items)}
+  ${id === 'projects' ? projectIndex(ctx) : id === 'guestbook' ? guestbookMount(ctx) : itemList(c.items)}
 </section>`;
+}
+
+/** Where site/world/guestbook/plain.js opens the book and the signer (site/entries/world.js). */
+function guestbookMount(ctx) {
+  const copy = JSON.stringify(Object.fromEntries(['invite', 'tray', 'write', 'signed'].map((k) => [k, clientSlot(ctx.content, ctx.env, `guestbook.${k}`)])));
+  return html`<div class="plain-guestbook" data-guestbook data-copy="${copy}">
+  <noscript><p>The guestbook needs JavaScript to read and sign.</p></noscript>
+</div>`;
 }
 
 function projectIndex(ctx) {

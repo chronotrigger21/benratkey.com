@@ -10,6 +10,13 @@
 //   POST /api/admin/wire      { text, from, projects, timeZone } -> commits a new telegram
 //   PUT  /api/admin/wire      { path, sha, text, from, projects, timeZone } -> commits an edit (409 if it changed)
 //   DELETE /api/admin/wire    { path, sha } -> commits its deletion (409 if it changed)
+//   GET  /api/guestbook          the approved entries (oldest first) and the island's lobes
+//   GET  /api/guestbook/ticket   a signed ticket for the signer (sending needs it, MIN_FILL later)
+//   POST /api/guestbook          { ticket, hp, name, site, place, message, piece, choices, facing } -> { id, token }
+//   GET  /api/guestbook/mine?token=   { status: pending | approved | gone, id }
+//   GET  /api/admin/guestbook    the queue, the approved, and the island (lobes, version)
+//   POST /api/admin/guestbook/:id/approve   { version, lobes, changes: [{ id, spot }] }
+//   DELETE /api/admin/guestbook/:id         delete a pending entry or remove an approved one
 //
 // State-changing requests must come from the site's own origin (with the SameSite=Strict cookie,
 // that rules out cross-site requests).
@@ -17,6 +24,7 @@
 import { sessions as makeSessions, sha256, verifyPassword } from './auth.js';
 import { fileName, findSlots, setSlot, MAX_VALUE } from './slots.js';
 import { Conflict, isContentFile, NotFound, NotSetUp } from './source.js';
+import { guestbook as makeGuestbook, GuestbookError, LIMITS as GB_LIMITS } from './guestbook.js';
 import {
   checkTelegram, formatTelegram, localStamp, MAX_CHARS, MAX_FROM, MAX_WORDS, numberTelegrams, parseTelegram,
   readTelegram, TelegramError, telegramPath, telegramSlug, validTimeZone,
@@ -90,8 +98,9 @@ const CHANGED = 'This telegram changed since you opened it (or it was deleted). 
  * deps: { db, source, config: { env, origins: [..], secureCookies, trustProxy, passwordHash, ipSalt },
  *         now?, log? }
  */
-export function createApp({ db, source, config, now = () => Date.now(), log = () => {} }) {
+export function createApp({ db, source, config, now = () => Date.now(), log = () => {}, notify = () => {} }) {
   const sessions = makeSessions(db, now);
+  const gb = makeGuestbook({ db, ipSalt: config.ipSalt, now, notify });
   const ipOf = (req) => (config.trustProxy && req.headers['x-real-ip']) || req.socket.remoteAddress || '';
   const loggedIn = (req) => sessions.valid(cookie(req, COOKIE));
   const sessionCookie = (token, maxAge) => [
@@ -126,6 +135,8 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
       sessions.end(cookie(req, COOKIE));
       return send(res, 200, { ok: true }, { 'Set-Cookie': sessionCookie('', 0) });
     }
+
+    if (path.startsWith('/api/guestbook')) return guestbookPublic(req, res, path, method, url);
 
     if (!path.startsWith('/api/admin/')) throw new HttpError(404, 'Not found.');
     if (!loggedIn(req)) throw loginFirst();
@@ -165,6 +176,33 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
 
     if (path === '/api/admin/wire') return wire(req, res, method);
 
+    if (path === '/api/admin/guestbook' && method === 'GET') return send(res, 200, { ...gb.admin(), limits: GB_LIMITS });
+    const m = /^\/api\/admin\/guestbook\/(\d+)(\/approve)?$/.exec(path);
+    if (m && m[2] && method === 'POST') {
+      const r = gb.approve(Number(m[1]), await readJson(req));
+      log(`guestbook approved ${m[1]}`);
+      return send(res, 200, r);
+    }
+    if (m && !m[2] && method === 'DELETE') {
+      const r = gb.remove(Number(m[1]));
+      log(`guestbook removed ${m[1]}`);
+      return send(res, 200, r);
+    }
+
+    throw new HttpError(404, 'Not found.');
+  }
+
+  // ---------- the Guestbook, for visitors ----------
+
+  async function guestbookPublic(req, res, path, method, url) {
+    if (path === '/api/guestbook' && method === 'GET') return send(res, 200, gb.list(), { 'Cache-Control': 'public, max-age=15' });
+    if (path === '/api/guestbook/ticket' && method === 'GET') return send(res, 200, { ticket: gb.ticket() });
+    if (path === '/api/guestbook/mine' && method === 'GET') return send(res, 200, gb.mine(url.searchParams.get('token')));
+    if (path === '/api/guestbook' && method === 'POST') {
+      const r = gb.sign(await readJson(req), ipOf(req));
+      if (!r.ignored) log(`guestbook signed ${r.id}`);
+      return send(res, 201, { id: r.id, token: r.token });
+    }
     throw new HttpError(404, 'Not found.');
   }
 
@@ -257,6 +295,7 @@ export function createApp({ db, source, config, now = () => Date.now(), log = ()
       await route(req, res);
     } catch (e) {
       if (e instanceof HttpError) return send(res, e.status, { error: e.message, ...e.extra });
+      if (e instanceof GuestbookError) return send(res, e.status, { error: e.message });
       if (e instanceof NotSetUp) return send(res, 503, { error: e.message });
       if (e instanceof NotFound) return send(res, 404, { error: 'That file doesn’t exist on this branch.' });
       log(`error: ${e.stack || e}`);

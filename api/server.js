@@ -12,11 +12,15 @@
 //   GITHUB_TOKEN         fine-grained token: this repo only, Contents read and write
 //   GITHUB_REPO          default chronotrigger21/benratkey.com
 //   COPY_BRANCH          where Copy and Telegram saves commit (default reboot until launch)
+//   NTFY_TOPIC           the Guestbook's push topic (no push when unset); NTFY_SERVER (default
+//                        https://ntfy.sh), NTFY_TOKEN (optional access token)
+//   SITE_URL             the site's address for the push's tap (default: the first of BR_ORIGINS)
 
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { createApp } from './app.js';
+import { ntfy } from './guestbook.js';
 import { openDb } from './db.js';
 import { githubSource, localSource, missingSource } from './source.js';
 
@@ -40,18 +44,21 @@ const source = env.CONTENT_SOURCE === 'local'
 // In dev, with no hash set, the password is "local-dev-password" (the API listens on 127.0.0.1 only).
 const passwordHash = env.ADMIN_PASSWORD_HASH || (dev ? await (await import('./auth.js')).hashPassword('local-dev-password') : '');
 
+const log = (msg) => console.log(`${new Date().toISOString()} ${msg}`);
+const origins = (env.BR_ORIGINS || (dev ? 'http://localhost:5173,http://masamune:5173,http://100.121.146.27:5173' : '')).split(',').map((s) => s.trim()).filter(Boolean);
 const app = createApp({
   db: openDb(env.BR_DB || 'benratkey.db'),
   source,
   config: {
     env: ENV,
-    origins: (env.BR_ORIGINS || (dev ? 'http://localhost:5173,http://masamune:5173,http://100.121.146.27:5173' : '')).split(',').map((s) => s.trim()).filter(Boolean),
+    origins,
     secureCookies: !dev,
     trustProxy: !dev,
     passwordHash,
     ipSalt: dev ? 'dev' : need('IP_SALT'),
   },
-  log: (msg) => console.log(`${new Date().toISOString()} ${msg}`),
+  log,
+  notify: ntfy({ server: env.NTFY_SERVER || 'https://ntfy.sh', topic: env.NTFY_TOPIC, token: env.NTFY_TOKEN, site: env.SITE_URL || origins[0] || 'http://masamune:5173' }, { log }),
 });
 
 const port = Number(env.PORT || 8787);
