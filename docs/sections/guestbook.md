@@ -471,3 +471,56 @@ His reply, verbatim:
 - Answer: They look right now
 - Notes: Fixed! Great work solving that.
 ```
+
+## Ben's ratings of round 2 (2026-12-15)
+
+Summary:
+- **Build a mix:** 08's 3D papercraft diorama lobby (entering the inn gives a sense of physical
+  place, and paper dioramas may come back on the other small islands) with 09's thick book, its
+  layout and month tabs. 07 the reception is cut.
+- **A page:** entries running on, as many as fit (09).
+- **The bell:** 08's paper tag, for a clear call to action.
+- **Tapping a knick-knack outside:** keep it as it is (in, open at its entry).
+- **Filling up:** the island grows lobes up to about 160 guests, then the cap (the newest stand
+  outside, the rest live only in the book).
+
+His reply, verbatim:
+
+```
+# Step 6: my ratings of the Guestbook's round 2
+
+## Mark each variant
+
+**✓ Keep (2):**
+- The paper lobby — Use the paper diorama lobby interior from this prototype. It's a good UX of entering the inn building and experiencing a sense of physical place. Plus, I suspect we may do something similar with paper diorama displays on the other small islands.
+- The book up close — Use the book from this prototype. I like the layout and the month tabs.
+
+**✗ Cut (1):**
+- The reception
+
+**A mix you'd like to see, or a fourth idea:**
+Use the 3d papercraft diorama lobby (from "The paper lobby") and the thick book with the month tabs from "The book up close".
+
+## 1 · Then what?
+
+- Answer: Build a mix (notes) (Claude’s pick)
+- Which, and what to change: Mix, as described above.
+
+## 2 · How much on a page?
+
+- Answer: Running on (09) (Claude’s pick)
+
+## 3 · Does the bell say it signs?
+
+- Answer: Paper tag (08)
+- Notes: I like having a paper tag for clear labeling of the CTA
+
+## 4 · Tapping a knick-knack outside
+
+- Answer: Keep it as it is (Claude’s pick)
+
+## 5 · When the island fills up
+
+- Answer: A mix (notes) (Claude’s pick)
+- Notes: Your recommendation is good. Island grows with lobes up to about 160 guests, then the cap.
+```
