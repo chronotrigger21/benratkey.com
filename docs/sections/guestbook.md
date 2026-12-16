@@ -281,13 +281,16 @@ form, a per-address limit with hashed addresses, and `rel="nofollow ugc"` on web
   frees a spot; the cap), the API routes and limits, the tab (smoke, with the API mocked), and the
   page with WebGL and without.
 
-**Ben's calls** (the reply form `sketches/_forms/step-6-guestbook-build.html`):
-1. Where approved entries come from: fetched from the API at runtime, or committed to git.
-2. The ntfy push: its own topic, or boxdash's; what a tap does.
-3. Editing visitors' words in the tab.
-4. The page without WebGL.
-5. Ben's own first entry.
-6. Demo entries on staging.
+**Ben's calls** (the reply form `sketches/_forms/step-6-guestbook-build.html`), answered
+2026-12-16, every one as recommended:
+1. **Approved entries come from the API at runtime**: the world fetches them and lays out the
+   island in the browser, so an approval shows at once and visitors' words never enter git.
+2. **The push:** its own ntfy topic; a tap opens the admin app's Guestbook tab at that entry.
+3. **No editing:** approve, delete, or remove.
+4. **Without WebGL:** the book and the signer on a plain page; the place step is skipped and the
+   island picks the spot.
+5. **No. 1:** Ben signs it himself on the live site right after launch, through the same queue.
+6. **Staging:** a `?demo` switch shows the invented visitors without touching the database.
 
 **Order of work, once answered:** the front end in `site/` (island, lobby, book, signer, plain
 page) on a local API; then the API and its tests; then the admin tab; then ntfy; then staging (the
@@ -589,4 +592,37 @@ Use the 3d papercraft diorama lobby (from "The paper lobby") and the thick book 
 
 - Answer: A mix (notes) (Claude’s pick)
 - Notes: Your recommendation is good. Island grows with lobes up to about 160 guests, then the cap.
+```
+
+## Ben's answers on the build (2026-12-16)
+
+His reply, verbatim:
+
+```
+# Step 6: the Guestbook build, my answers
+
+## 1 · Where do approved entries come from?
+
+- Answer: Runtime from the API (Claude’s pick)
+
+## 2 · The push for a new entry
+
+- Topic: Its own topic (Claude’s pick)
+- A tap: Opens the Guestbook tab (Claude’s pick)
+
+## 3 · Editing visitors' words
+
+- Answer: Approve, delete, remove only (Claude’s pick)
+
+## 4 · The Guestbook without WebGL
+
+- Answer: Book and signer, spot picked for them (Claude’s pick)
+
+## 5 · Your own first entry
+
+- Answer: Sign it myself after launch (Claude’s pick)
+
+## 6 · Demo entries on staging
+
+- Answer: A ?demo switch (Claude’s pick)
 ```
