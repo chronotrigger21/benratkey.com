@@ -245,6 +245,54 @@ Ben's verdict on round 2 (below): 08's paper lobby with 09's book. Concept 10
 Next: building it for real (the API for entries and approval, and the admin app's tab), once Ben
 has seen 10.
 
+## Phase 3: building it for real (plan, 2026-12-16)
+
+Ben approved concept 10 on 2026-12-16 ("This turned out excellent… proceed"). This phase turns it
+into the site's Guestbook: the real island and lobby in `site/`, entries stored by the API, the
+approval queue in the admin app, and an ntfy push for each new entry. Decision 12 of
+`docs/build-plan.md` still holds: entries wait for approval; name, optional website, optional
+place, a message up to about 500 characters; no email; a hidden field, a minimum time to fill the
+form, a per-address limit with hashed addresses, and `rel="nofollow ugc"` on website links.
+
+**Settled here (not Ben's call):**
+- **Spots are fixed at approval.** The server lays out the island with the same code as the world
+  (the refit, lobes and cap, from `_shared/island.js` moved into `site/world/guestbook/`) and stores
+  each approved entry's spot. Nothing on the island ever moves: removing an entry frees its spot
+  for a later guest; past 160 on the island, the oldest steps off (into the book only) and the new
+  guest takes a free spot. Lobes are stored too, so the island's shape never shrinks.
+- **The pencil ghost** stays a guess shown only in the visitor's browser (the spot the island would
+  give them now). The browser keeps a token for its entry; once the entry is approved or deleted,
+  the ghost goes, and an approved one is ringed once on the next visit ("Yours").
+- **What ships:** the 19 tray pieces (the snake still secret, still the Konami code or five taps),
+  the tall timber inn, the paper lobby, the book (flow layout, month tabs, ribbon, printed maps,
+  the slip), the signer with its four steps, the bell's paper tag and ding (muted with the site),
+  the odometer, the knick-knack shortcut. No demo entries ship.
+- **Spam and limits:** a honeypot field; at least 8 seconds from opening the signer to sending; 3
+  entries per address per day and 200 pending at most (past that the form says the book is full
+  for now); the server checks the piece, its choices and every length again.
+- **The API:** `GET /api/guestbook` (approved entries, public, cached briefly), `POST
+  /api/guestbook` (sign), `GET /api/guestbook/mine` (a pending entry's status, by its token), and
+  behind the login `GET /api/admin/guestbook`, `POST …/:id/approve`, `DELETE …/:id`. Schema version
+  2 adds the `guestbook` table. Staging and production keep separate databases, as now.
+- **The admin app's Guestbook tab:** the queue, newest first: the knick-knack on its turntable, the
+  words, the spot it would take on a small printed map; Approve or Delete. Below, the approved
+  entries with Remove. A badge counts pending entries.
+- **Tests:** layout (same approvals → same island; approving never moves a placed piece; removal
+  frees a spot; the cap), the API routes and limits, the tab (smoke, with the API mocked), and the
+  page with WebGL and without.
+
+**Ben's calls** (the reply form `sketches/_forms/step-6-guestbook-build.html`):
+1. Where approved entries come from: fetched from the API at runtime, or committed to git.
+2. The ntfy push: its own topic, or boxdash's; what a tap does.
+3. Editing visitors' words in the tab.
+4. The page without WebGL.
+5. Ben's own first entry.
+6. Demo entries on staging.
+
+**Order of work, once answered:** the front end in `site/` (island, lobby, book, signer, plain
+page) on a local API; then the API and its tests; then the admin tab; then ntfy; then staging (the
+new settings in the API's `.env` on the VPS, with Ben's OK) and a pass on his Pixel.
+
 ## Ben's answers to the plan (2026-12-12)
 
 Summary:
