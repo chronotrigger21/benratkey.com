@@ -262,8 +262,11 @@ form, a per-address limit with hashed addresses, and `rel="nofollow ugc"` on web
   the layout; doing it in the browser keeps the API free of the world's code.) Nothing on the island ever moves: removing an entry frees its spot
   for a later guest; past 160 on the island, the oldest steps off (into the book only) and the new
   guest takes a free spot. Lobes are stored too, so the island's shape never shrinks.
-- **The pencil ghost** stays a guess shown only in the visitor's browser (the spot the island would
-  give them now). The browser keeps a token for its entry; once the entry is approved or deleted,
+- **The pencil ghost** is shown only in the visitor's browser: the spot the island gives them now.
+  The browser sends that spot with the entry (`want`, schema version 3), and approval gives it to
+  them if it's still free, so the piece stands where they saw it. (Fixed 2026-12-17: the spot is
+  seeded by the entry's id, which doesn't exist while signing, so without `want` the piece always
+  landed somewhere else. Ben spotted it on staging.) The browser keeps a token for its entry; once the entry is approved or deleted,
   the ghost goes, and an approved one is ringed once on the next visit ("Yours").
 - **What ships:** the 19 tray pieces (the snake still secret, still the Konami code or five taps),
   the tall timber inn, the paper lobby, the book (flow layout, month tabs, ribbon, printed maps,

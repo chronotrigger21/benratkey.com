@@ -82,6 +82,7 @@ export async function guestbookTab(panel, { h, api, showError, onLogin, setCount
     const status = h('p.adm-status', { role: 'status' });
     const plan = layout.place(state, e);
     const notes = [];
+    if (e.want && plan.spot && Math.hypot(plan.spot.at[0] - e.want.at[0], plan.spot.at[1] - e.want.at[1]) > 0.5) notes.push('The spot they were shown while signing is taken now, so it goes to another free spot.');
     if (plan.state.lobes.length > state.lobes.length) notes.push('The island grows a lobe of land.');
     const off = plan.changes.filter((c) => c.id !== e.id && !c.spot).length;
     const moved = plan.changes.filter((c) => c.id !== e.id && c.spot).length;

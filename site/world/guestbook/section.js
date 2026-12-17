@@ -27,7 +27,7 @@ export function createSection(W, S) {
 
   // ---------- this browser's own entry: pencil until Ben approves it ----------
   const ghostOf = (m) => {
-    const s = spotFor(m.piece, m.id || 1e9);
+    const s = spotFor(m.piece, m.id || 1e9, m.want);
     return s ? { ...m, no: entries.length + 1, kind: s.kind, at: s.at, z: s.z, pending: true } : null;
   };
   ctx.pending = S.mine ? ghostOf(S.mine) : null;

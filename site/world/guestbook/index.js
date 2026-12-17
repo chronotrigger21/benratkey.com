@@ -76,9 +76,12 @@ export function start(W) {
     .catch((e) => console.error(e));
 }
 
-/** Where a new piece would stand now (relative to the island's centre), or null. */
-export function spotFor(piece, id = 1e9) {
-  const r = S.layout.place(S.state, { id, piece });
+/**
+ * Where a new piece would stand now (relative to the island's centre), or null. want: the spot this
+ * visitor was shown while signing (kept if it's still free), so their pencil outline stays put.
+ */
+export function spotFor(piece, id = 1e9, want = null) {
+  const r = S.layout.place(S.state, { id, piece, want });
   if (!r.spot) return null;
   const tz = S.layout.info(r.state).tierZ;
   return { kind: r.spot.kind, at: r.spot.at, z: tz[r.spot.kind] };

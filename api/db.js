@@ -1,10 +1,11 @@
 // The API's SQLite database. It holds only visitors' words and counters, and login sessions; Ben's
 // own words live in git (docs/build-plan.md). Version 1: sessions and login attempts (step 4).
-// Version 2: the Guestbook (api/guestbook.js). The hit counter adds its tables later.
+// Version 2: the Guestbook (api/guestbook.js). Version 3: each entry's wished-for spot (the one
+// the visitor was shown while signing). The hit counter adds its tables later.
 
 import { DatabaseSync } from 'node:sqlite';
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 /** Open (creating or upgrading) the database. Use ':memory:' in tests. */
 export function openDb(path) {
@@ -63,6 +64,11 @@ export function openDb(path) {
       -- Small server settings (the Guestbook's ticket secret).
       CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);
     `);
+  }
+  if (version < 3) {
+    // want: the spot the visitor was shown while signing ({ kind, at }, JSON); the admin app gives
+    // it to them at approval if it's still free.
+    db.exec('ALTER TABLE guestbook ADD COLUMN want TEXT');
   }
   db.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);
   return db;

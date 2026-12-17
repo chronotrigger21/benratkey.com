@@ -71,6 +71,10 @@ function checkSpot(s) {
   if (!s || !KINDS.has(s.kind) || !Array.isArray(s.at) || s.at.length !== 2 || !s.at.every((v) => Number.isFinite(v) && Math.abs(v) < 5000)) throw bad('A spot isn’t valid.');
   return { kind: s.kind, at: [Number(s.at[0]), Number(s.at[1])] };
 }
+/** The spot a visitor was shown while signing, as JSON, or null (a bad one is dropped, not refused). */
+function wantOf(w) {
+  try { return w ? JSON.stringify(checkSpot(w)) : null; } catch { return null; }
+}
 function checkLobes(lobes) {
   if (!Array.isArray(lobes) || lobes.length > 30) throw bad('The island’s lobes aren’t valid.');
   const json = JSON.stringify(lobes);
@@ -91,8 +95,8 @@ export function guestbook({ db, ipSalt, now = () => Date.now(), notify = () => {
   })();
   const mac = (s) => createHmac('sha256', secret).update(s).digest('base64url');
   const q = {
-    insert: db.prepare(`INSERT INTO guestbook (created_at, status, name, site, place, message, piece, choices, facing, token_hash, ip_hash)
-      VALUES (?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?)`),
+    insert: db.prepare(`INSERT INTO guestbook (created_at, status, name, site, place, message, piece, choices, facing, want, token_hash, ip_hash)
+      VALUES (?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`),
     byIp: db.prepare('SELECT COUNT(*) AS n FROM guestbook WHERE ip_hash = ? AND created_at > ?'),
     forgetIps: db.prepare("UPDATE guestbook SET ip_hash = '' WHERE ip_hash != '' AND created_at <= ?"),
     pendingCount: db.prepare("SELECT COUNT(*) AS n FROM guestbook WHERE status = 'pending'"),
@@ -112,6 +116,7 @@ export function guestbook({ db, ipSalt, now = () => Date.now(), notify = () => {
   const pub = (r) => ({
     id: r.id, created: new Date(r.created_at).toISOString(), name: r.name, site: r.site, place: r.place, message: r.message,
     piece: r.piece, choices: JSON.parse(r.choices), facing: r.facing, spot: r.spot ? JSON.parse(r.spot) : null,
+    ...(r.status === 'pending' ? { want: r.want ? JSON.parse(r.want) : null } : {}),
   });
   const tx = (fn) => {
     db.exec('BEGIN IMMEDIATE');
@@ -135,7 +140,7 @@ export function guestbook({ db, ipSalt, now = () => Date.now(), notify = () => {
       if (q.byIp.get(ipHash, now() - DAY).n >= PER_IP_DAY) throw new GuestbookError(429, 'You’ve signed a few times today already. Come back tomorrow.');
       if (q.pendingCount.get().n >= MAX_PENDING) throw new GuestbookError(503, 'The book is full for now. Come back in a few days.');
       const token = randomBytes(18).toString('base64url');
-      const { lastInsertRowid } = q.insert.run(now(), e.name, e.site, e.place, e.message, e.piece, JSON.stringify(e.choices), e.facing, sha256(token), ipHash);
+      const { lastInsertRowid } = q.insert.run(now(), e.name, e.site, e.place, e.message, e.piece, JSON.stringify(e.choices), e.facing, wantOf(body.want), sha256(token), ipHash);
       const id = Number(lastInsertRowid);
       try { notify({ id, ...e }); } catch { /* a push that fails never fails the signature */ }
       return { id, token };

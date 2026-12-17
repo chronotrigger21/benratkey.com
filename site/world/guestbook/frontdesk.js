@@ -164,8 +164,9 @@ export function frontDesk(ctx, { room, book, onState = () => {}, signerCls = '' 
       onCancel: () => endSigning(),
       onDone: async (e) => {
         const s = draftSpot, c = W.island('guestbook').isl.center;
-        await ctx.submit(e); // throws with a message the signer shows; the entry stays as it is
-        ctx.setPending({ ...e, no: ctx.entries.length + 1, kind: s.kind, at: [s.at[0] - c[0], s.at[1] - c[1]], z: s.at[2] });
+        const want = { kind: s.kind, at: [s.at[0] - c[0], s.at[1] - c[1]] }; // the spot they were shown: theirs at approval if still free
+        await ctx.submit({ ...e, want }); // throws with a message the signer shows; the entry stays as it is
+        ctx.setPending({ ...e, no: ctx.entries.length + 1, ...want, z: s.at[2] });
         book.setPending(ctx.pending);
         endSigning(true);
         goIn(800, { no: ctx.pending.no });

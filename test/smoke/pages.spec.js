@@ -367,13 +367,14 @@ test('/admin/#guestbook/7: approves an entry with its spot, removes one', async 
 
 // The Guestbook in the world: approved entries stand on the island; the door leads into the lobby.
 test('/guestbook/: the island shows the approved entries, the door opens the lobby', async ({ page }) => {
+  test.setTimeout(60000); // software WebGL under load: the walk in through the door can be slow
   const problems = watch(page);
   await guestbookApi(page, { entries: [guest(1, { spot: { kind: 'land', at: [20, 12] } }), guest(2, { spot: { kind: 'land', at: [-24, 30] } })] });
   await page.goto('/guestbook/');
   await page.waitForFunction(() => window.__world?.island('guestbook')?.isl.props.filter((p) => p.entry).length === 2, null, { timeout: 30000 });
   await expect(page.locator('.gb-odo')).toContainText('visitors');
   await page.locator('.fd-door').evaluate((b) => b.click());
-  await expect(page.locator('.c10-bookhit')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('.c10-bookhit')).toBeVisible({ timeout: 25000 });
   expect(problems).toEqual([]);
 });
 

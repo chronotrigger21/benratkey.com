@@ -43,8 +43,8 @@ export function signing({ demo = false } = {}) {
       if (!tk) throw new Error('The guestbook can’t be reached right now. Try again in a moment.');
       const wait = 8200 - (Date.now() - (at || Date.now()));
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-      const r = await api('/api/guestbook', { method: 'POST', body: { ticket: tk, hp: e.hp || '', name: e.name, site: e.site, place: e.place, message: e.message, piece: e.piece, choices: e.choices, facing: e.facing } });
-      localStorage.setItem(MINE, JSON.stringify({ token: r.token, id: r.id, piece: e.piece, choices: e.choices, facing: e.facing, name: e.name, site: e.site, place: e.place, message: e.message, date: e.date }));
+      const r = await api('/api/guestbook', { method: 'POST', body: { ticket: tk, hp: e.hp || '', name: e.name, site: e.site, place: e.place, message: e.message, piece: e.piece, choices: e.choices, facing: e.facing, want: e.want || null } });
+      localStorage.setItem(MINE, JSON.stringify({ token: r.token, id: r.id, want: e.want || null, piece: e.piece, choices: e.choices, facing: e.facing, name: e.name, site: e.site, place: e.place, message: e.message, date: e.date }));
       ticket = null;
       return r;
     },

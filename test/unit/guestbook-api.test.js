@@ -144,6 +144,21 @@ describe('the guestbook API', () => {
     expect((await (await call('/api/guestbook')).json()).entries.map((e) => e.id)).toEqual([1, 3, 4]);
     expect((await call('/api/admin/guestbook/2', { method: 'DELETE', cookie })).status).toBe(404);
   });
+
+  it('keeps the spot a visitor was shown, for the queue only', async () => {
+    const want = { kind: 'land', at: [12.5, -3] };
+    const res = await sign({ want }, '10.0.0.9');
+    const { id } = await res.json();
+    await login();
+    const q = await (await call('/api/admin/guestbook', { cookie })).json();
+    expect(q.pending.find((e) => e.id === id).want).toEqual(want);
+    // a bad one is dropped, not refused
+    const bad = await sign({ want: { kind: 'lava', at: [1, 2] } }, '10.0.0.10');
+    expect(bad.status).toBe(201);
+    const q2 = await (await call('/api/admin/guestbook', { cookie })).json();
+    expect(q2.pending.find((e) => e.id === (id + 1)).want).toBeNull();
+    for (const x of [id, id + 1]) await call(`/api/admin/guestbook/${x}`, { method: 'DELETE', cookie });
+  });
 });
 
 describe('the push', () => {

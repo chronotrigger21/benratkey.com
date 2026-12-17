@@ -20,6 +20,20 @@ function fill(layout, n, state = emptyState(), from = 1) {
 describe('guestbook layout', () => {
   const layout = createLayout();
 
+  it('gives a guest the spot they were shown while signing, if it is still free', () => {
+    const { state } = fill(layout, 30);
+    const g = guest(31);
+    const shown = layout.place(state, { ...g, id: 1e9 }).spot; // the preview: their id isn't known yet
+    expect(layout.place(state, { ...g, want: shown }).spot).toEqual(shown);
+    // taken meanwhile by someone else: another free spot, never on top of theirs
+    const other = layout.place(state, { id: 32, piece: g.piece, want: shown }).state;
+    const r = layout.place(other, { ...g, want: shown });
+    expect(r.spot.at).not.toEqual(shown.at);
+    // a spot that was never offered (or a piece that can't stand there) is ignored
+    const odd = layout.place(state, { ...g, want: { kind: 'land', at: [3.3, 4.4] } }).spot;
+    expect(odd).toEqual(layout.place(state, g).spot);
+  });
+
   it('gives the same island for the same approvals', () => {
     const a = fill(layout, 60).state, b = fill(createLayout(), 60).state;
     expect(b).toEqual(a);

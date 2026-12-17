@@ -183,7 +183,7 @@ export function createLayout(def = ISLANDS.find((d) => d.id === 'guestbook')) {
   const dryCount = (spots) => Object.values(spots).filter((p) => p.kind !== 'water').length;
 
   /**
-   * A new guest's spot. entry: { id, piece }. Returns { state, changes, spot }: the new state (the
+   * A new guest's spot. entry: { id, piece, want? } (want: the spot they were shown, taken if free). Returns { state, changes, spot }: the new state (the
    * old one is left alone), and each placed entry whose spot changed ({ id, spot }, null when it
    * stepped off the island), the new one included. spot is null if no spot is left (never, in
    * practice: the cap comes first).
@@ -214,10 +214,13 @@ export function createLayout(def = ISLANDS.find((d) => d.id === 'guestbook')) {
         free.water = free.water.filter((pt) => !near(at, pt));
       }
     }
-    const kind = where.slice().sort((a, b) => free[b].length - free[a].length).find((kd) => free[kd].length);
+    // the spot the visitor was shown while signing (entry.want), if it's still free; else one of
+    // the free spots, seeded by the entry's id
+    const w = entry.want, wished = w && where.includes(w.kind) && Array.isArray(w.at) ? free[w.kind]?.find((pt) => Math.hypot(pt[0] - w.at[0], pt[1] - w.at[1]) < 0.5) : null;
+    const kind = wished ? w.kind : where.slice().sort((a, b) => free[b].length - free[a].length).find((kd) => free[kd].length);
     let spot = null;
     if (kind) {
-      const at = free[kind][Math.floor(rng(entry.id * 7919 + 17)() * free[kind].length)];
+      const at = wished || free[kind][Math.floor(rng(entry.id * 7919 + 17)() * free[kind].length)];
       spot = { kind, at };
       spots[entry.id] = spot;
       changes.set(entry.id, spot);

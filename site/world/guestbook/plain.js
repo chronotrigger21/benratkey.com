@@ -25,7 +25,7 @@ export async function mountPlain(el) {
   const sign = signing();
 
   const ghostOf = (m) => {
-    const s = spotFor(m.piece, m.id || 1e9);
+    const s = spotFor(m.piece, m.id || 1e9, m.want);
     return { ...m, no: entries.length + 1, kind: s?.kind || 'land', at: s?.at || null };
   };
   let pending = S.mine ? ghostOf(S.mine) : null;
@@ -61,7 +61,8 @@ export async function mountPlain(el) {
       place: false,
       onCancel: close,
       onDone: async (e) => {
-        await sign.submit(e); // throws with a message the signer shows
+        const s = spotFor(e.piece); // the island picks the spot; it's kept for them at approval if still free
+        await sign.submit({ ...e, want: s ? { kind: s.kind, at: s.at } : null }); // throws with a message the signer shows
         pending = ghostOf(JSON.parse(localStorage.getItem('gb-mine') || '{}'));
         book.setPending(pending);
         close();
