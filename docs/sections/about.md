@@ -319,3 +319,29 @@ on into the skull and closes there; each leg starts well inside the body, closed
 too (it showed as a notch on Pepper's rump from behind); and the rump's end is rounded. Nothing
 else changed. The bench shows round 2 by default (`?r=r1` for round 1), and `?t=<s>` freezes the
 motion at a moment. Details in `r2/notes.md`. No reply form for this round: a short check by Ben.
+
+**Approved by Ben on 2026-12-18:** "You fixed the issues I noticed. Great work Claude. Let's proceed
+to the next step." Round 2 is the set the concepts use. Phase 1 is done.
+
+## Next: phase 2, the five About concepts (handoff, 2026-12-18)
+
+For a fresh session. Build all five directions (Ben ★'d every one): (a) the cutaway study,
+(b) the pop-up study, (c) walk in, (d) the tunnel book, (e) the lighthouse keeper's room. Use
+"After Ben's answers" above for what goes in (the 19 eggs, Claude appearing, Wisconsin only where
+it fits, the empty chair, the live touches, sound, words tried differently across concepts) and
+what stays out (private life, family, his home's location).
+- **Where things go:** `sketches/sections/about/<nn-name>/` (`concept.js`, `concept.css`,
+  `notes.md`), with a shared layer in `sketches/sections/about/_shared/`, built on the real world
+  code like the Guestbook's concepts: `tools/guestbook.mjs` and `sketches/sections/guestbook/` are
+  the pattern (a build step into a `concepts/` index, the world's dev hook `window.__world`, the
+  folded Prototype panel, gallery cards in a Sections group).
+- **The pets:** `sketches/sections/about/pets/r2/` (no imports; `build(k, o, t)`, rebuilt each
+  frame while they move). Copy them into the concepts' shared layer rather than importing across
+  rounds, so a concept stays as rated if the pets change later.
+- **Open questions to settle while building, not before:** how Claude appears (ask Ben, or offer
+  a few small options in the concepts); the bookshelf as the 2023 books or a Memex feed (a
+  stand-in is fine in prototypes); the zoomies' dash and the locked drawer, both to judge in a
+  prototype.
+- **Before launching builder subagents** (Ben's usual: parallel builders, then gallery cards and a
+  reply form to rate), update `sketches/_shared/BUILDER.md` with the new session's scratchpad path
+  (see its round 3 section).
