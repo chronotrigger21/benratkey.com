@@ -134,7 +134,7 @@ export function createPainter(cv, cam = ISO) {
       const RP = (p) => P(R(p));
       const key = `${version}|${turn.toFixed(4)}|${s.toFixed(4)}|${ox.toFixed(1)}|${oy.toFixed(1)}|${keepWalls}`;
       if (!cache || cache.key !== key) { culled = keepWalls ? new Set() : culledOf(scene.meshes, R); cache = { key, groups: groupsOf(scene.meshes, R, P, keepWalls) }; }
-      last = { RP, s };
+      last = { RP, s, D: (p) => cam.depth(R(p)) };
 
       // the paper (or the dev void)
       g.clearRect(0, 0, w, hh);
@@ -197,14 +197,21 @@ export function createPainter(cv, cam = ISO) {
     /** The hit under (x, y): the nearest-to-viewer box of projected points that contains it. */
     hit(x, y, extra = [], pad = 4) {
       if (!last) return null;
-      let best = null, bd = Infinity;
+      const cands = [];
       for (const hh of [...scene.hits, ...extra]) {
+        if (culled.has(hh.wall) || culled.has(hh.withWall)) continue; // on a wall that's lifted away
         const hull = hull2(hh.pts.map((p) => last.RP(p)));
         const d = outside(hull, x, y);
         if (d > pad) continue;
-        // the smallest outline that holds the tap wins (a book beats the shelf, the mushroom only on the mushroom)
-        const score = area(hull) + d * 400;
-        if (score < bd) { bd = score; best = hh; }
+        const ds = hh.pts.map(last.D);
+        cands.push({ hh, score: area(hull) + d * 400, near: Math.max(...ds), far: Math.min(...ds) });
+      }
+      // one wholly behind another under the finger is hidden by it (a book on the shelf behind the desk);
+      // of the rest, the smallest outline wins (a book beats the shelf, the mushroom only on the mushroom)
+      let best = null, bd = Infinity;
+      for (const c of cands) {
+        if (cands.some((o) => o !== c && c.near < o.far - 0.5)) continue;
+        if (c.score < bd) { bd = c.score; best = c.hh; }
       }
       return best;
     },

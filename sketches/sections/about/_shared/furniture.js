@@ -40,7 +40,7 @@ export function put(k, out, x, y, z = 0, rot = 0) {
   };
 }
 /** Hang a piece on a wall: it lifts away with the wall when a turning room leaves that wall out. */
-export const onWall = (out, side) => ({ ...out, meshes: (out.meshes || []).flat(Infinity).filter(Boolean).map((m) => ({ ...m, withWall: side })) });
+export const onWall = (out, side) => ({ ...out, meshes: (out.meshes || []).flat(Infinity).filter(Boolean).map((m) => ({ ...m, withWall: side })), hits: (out.hits || []).map((hh) => ({ withWall: side, ...hh })) });
 /** Merge several pieces' outputs into one. */
 export function merge(...parts) {
   const out = { meshes: [], lamps: [], anchors: {}, hits: [] };
@@ -161,46 +161,9 @@ export function fireplace(k, { x = -12, y1 = ROOM.y1, H = ROOM.H, seasonal = nul
   const anchors = { fire: [x, face, 5], hearth: [x, y1 - D - 3, 0.7], mantel: [x, my, top] };
   const hits = [{ id: 'fire', pts: corners(x - MW / 2, face - 1, 0, x + MW / 2, face, MH) }];
   const lamps = [];
-  // the mantel clock, in the middle: a little wooden case with an ivory face (a screen)
   {
-    const cx = x, cw = 4.2, cd = 2, ch = 5.4;
-    const cy = my;
-    const faceQ = scr(onLeft(k, cy - cd / 2 - 0.04, cx - 1.6, top + 1.2, cx + 1.6, top + 4.4, 'ivory'), 'clock');
-    meshes.push(k.decal(k.box(cx, cy, top, cw, cd, ch, 'kraftDark'), [faceQ]));
-    meshes.push(k.gable(cx, cy, top + ch, cw + 0.4, cd + 0.4, 1.2, 'kraftDark', true));
-    anchors.clock = [cx, cy - cd / 2, top + 2.8];
-    hits.push({ id: 'clock', pts: boxPts(cx, cy, top, cw + 1, cd + 1, ch + 1.4) });
-  }
-  // candlesticks either side
-  for (const dx of [-9.5, 9.5]) {
-    meshes.push(k.cyl(x + dx, my, top, 0.7, 0.4, 'gold', 6), k.cyl(x + dx, my, top + 0.4, 0.3, 3, 'gold', 6), k.cyl(x + dx, my, top + 3.4, 0.35, 2.4, 'ivory', 6));
-    if (seasonal === 'candles' || seasonal === 'greenery') { meshes.push(k.cls(k.cone(x + dx, my, top + 5.8, 0.3, 0.9, 'lamp', 5), 'flicker')); lamps.push([x + dx, my, top + 6.3]); }
-  }
-  // the seasonal touch, to the left of the clock
-  const sx = x - 5.5;
-  if (seasonal === 'pumpkin' || seasonal === 'gourds') {
-    meshes.push(...k.ball(sx, my, top, 1.8, 'pumpkin', 8, 3), k.cyl(sx, my, top + 3.4, 0.25, 0.8, 'forest', 5));
-    if (seasonal === 'gourds') meshes.push(...k.ball(sx + 2.6, my, top, 1, 'mustard', 7, 2), ...k.ball(sx - 2.4, my - 0.3, top, 0.9, 'moss', 7, 2));
-  } else if (seasonal === 'greenery') {
-    for (let i = -6; i <= 6; i++) meshes.push(...k.ball(x + i * 2.1, my - 1.3, top - 1.6 + Math.abs(i) * 0.12, 1.1, i % 2 ? 'forest' : 'moss', 6, 2));
-    meshes.push(...k.ball(x - 3.2, my - 1.9, top - 1.2, 0.45, 'scarlet', 5, 2), ...k.ball(x + 4.4, my - 1.9, top - 1.1, 0.45, 'scarlet', 5, 2));
-  } else if (seasonal === 'flowers') {
-    meshes.push(k.frustum(sx, my, top, 0.8, 1, 2.6, 'sky', 7));
-    for (const [dx, dz, c] of [[-0.6, 4.6, 'rose'], [0.5, 5.2, 'mustard'], [0.1, 4.2, 'ivory'], [0.9, 4.0, 'rose']]) {
-      meshes.push(k.rod([sx, my, top + 2.4], [sx + dx, my, top + dz - 0.4], 0.15, 'moss'));
-      meshes.push(...k.ball(sx + dx, my, top + dz - 0.6, 0.55, c, 6, 2));
-    }
-  } else if (seasonal === 'shell') {
-    meshes.push(k.frustum(sx, my, top, 1.6, 0.2, 1.6, 'peach', 7, 'peach', 0.3));
-  }
-  // to the right of the clock: Claude's postcard (one concept's form), or a small pile of books
-  if (claude === 'postcard') {
-    const px = x + 5.6, py = my;
-    meshes.push(k.card([[px - 1.8, py + 0.5, top], [px + 1.8, py + 0.5, top], [px + 1.8, py - 0.4, top + 4.6], [px - 1.8, py - 0.4, top + 4.6]], 'cream'));
-    anchors.claude = [px, py, top + 2.3];
-    hits.push({ id: 'claude', pts: boxPts(px, py, top, 4, 2, 5) });
-  } else {
-    meshes.push(k.box(x + 5.6, my, top, 3.2, 2.2, 0.8, 'harbor'), k.box(x + 5.5, my, top + 0.8, 3, 2, 0.7, 'oxblood'));
+    const mi = put(k, mantelItems(k, { top, seasonal, claude, spread: 9.5 }), x, my, 0, 0);
+    meshes.push(...mi.meshes); lamps.push(...mi.lamps); Object.assign(anchors, mi.anchors); hits.push(...mi.hits);
   }
   // the print above the mantel: a red barn under a big sky (Wisconsin, quietly), or a plain mirror
   if (barn) {
@@ -213,6 +176,78 @@ export function fireplace(k, { x = -12, y1 = ROOM.y1, H = ROOM.H, seasonal = nul
     hits.push({ id: 'barn', pts: corners(px - 6, face - 1, pz, px + 6, face, pz + 9) });
   }
   return { meshes, lamps, anchors, hits };
+}
+
+/** What stands on a mantel or a shelf: the clock in the middle (a screen), candlesticks, the seasonal
+ *  touch, and Claude's postcard or a pile of books. Along x, facing -y, the shelf's top at `top`. */
+export function mantelItems(k, { top = 0, seasonal = null, claude = null, spread = 9.5 } = {}) {
+  const meshes = [], lamps = [], anchors = {}, hits = [];
+  // the mantel clock, in the middle: a little wooden case with an ivory face (a screen)
+  {
+    const cx = 0, cw = 4.2, cd = 2, ch = 5.4;
+    const cy = 0;
+    const faceQ = scr(onLeft(k, cy - cd / 2 - 0.04, cx - 1.6, top + 1.2, cx + 1.6, top + 4.4, 'ivory'), 'clock');
+    meshes.push(k.decal(k.box(cx, cy, top, cw, cd, ch, 'kraftDark'), [faceQ]));
+    meshes.push(k.gable(cx, cy, top + ch, cw + 0.4, cd + 0.4, 1.2, 'kraftDark', true));
+    anchors.clock = [cx, cy - cd / 2, top + 2.8];
+    hits.push({ id: 'clock', pts: boxPts(cx, cy, top, cw + 1, cd + 1, ch + 1.4) });
+  }
+  // candlesticks either side
+  for (const dx of [-spread, spread]) {
+    meshes.push(k.cyl(dx, 0, top, 0.7, 0.4, 'gold', 6), k.cyl(dx, 0, top + 0.4, 0.3, 3, 'gold', 6), k.cyl(dx, 0, top + 3.4, 0.35, 2.4, 'ivory', 6));
+    if (seasonal === 'candles' || seasonal === 'greenery') { meshes.push(k.cls(k.cone(dx, 0, top + 5.8, 0.3, 0.9, 'lamp', 5), 'flicker')); lamps.push([dx, 0, top + 6.3]); }
+  }
+  // the seasonal touch, to the left of the clock
+  const sx = -5.5;
+  if (seasonal === 'pumpkin' || seasonal === 'gourds') {
+    meshes.push(...k.ball(sx, 0, top, 1.8, 'pumpkin', 8, 3), k.cyl(sx, 0, top + 3.4, 0.25, 0.8, 'forest', 5));
+    if (seasonal === 'gourds') meshes.push(...k.ball(sx + 2.6, 0, top, 1, 'mustard', 7, 2), ...k.ball(sx - 2.4, - 0.3, top, 0.9, 'moss', 7, 2));
+  } else if (seasonal === 'greenery') {
+    for (let i = -6; i <= 6; i++) meshes.push(...k.ball(i * 2.1, -1.3, top - 1.6 + Math.abs(i) * 0.12, 1.1, i % 2 ? 'forest' : 'moss', 6, 2));
+    meshes.push(...k.ball(-3.2, -1.9, top - 1.2, 0.45, 'scarlet', 5, 2), ...k.ball(4.4, -1.9, top - 1.1, 0.45, 'scarlet', 5, 2));
+  } else if (seasonal === 'flowers') {
+    meshes.push(k.frustum(sx, 0, top, 0.8, 1, 2.6, 'sky', 7));
+    for (const [dx, dz, c] of [[-0.6, 4.6, 'rose'], [0.5, 5.2, 'mustard'], [0.1, 4.2, 'ivory'], [0.9, 4.0, 'rose']]) {
+      meshes.push(k.rod([sx, 0, top + 2.4], [sdx, 0, top + dz - 0.4], 0.15, 'moss'));
+      meshes.push(...k.ball(sdx, 0, top + dz - 0.6, 0.55, c, 6, 2));
+    }
+  } else if (seasonal === 'shell') {
+    meshes.push(k.frustum(sx, 0, top, 1.6, 0.2, 1.6, 'peach', 7, 'peach', 0.3));
+  }
+  // to the right of the clock: Claude's postcard (one concept's form), or a small pile of books
+  if (claude === 'postcard') {
+    const px = 5.6, py = 0;
+    meshes.push(k.card([[px - 1.8, py + 0.5, top], [px + 1.8, py + 0.5, top], [px + 1.8, py - 0.4, top + 4.6], [px - 1.8, py - 0.4, top + 4.6]], 'cream'));
+    anchors.claude = [px, py, top + 2.3];
+    hits.push({ id: 'claude', pts: boxPts(px, py, top, 4, 2, 5) });
+  } else {
+    meshes.push(k.box(5.6, 0, top, 3.2, 2.2, 0.8, 'harbor'), k.box(5.5, 0, top + 0.8, 3, 2, 0.7, 'oxblood'));
+  }
+  return { meshes, lamps, anchors, hits };
+}
+
+/** A lighthouse keeper's stove: a round cast-iron body, a fire window (a screen) facing +x, a kettle,
+ *  and its pipe up to the ceiling (height H). Centred at the origin. */
+export function stove(k, { H = 46 } = {}) {
+  const n = 10, r = 5, rot = Math.PI / n, fx = r * Math.cos(Math.PI / n);
+  const win = scr(k.card([[fx + 0.04, 1.4, 10], [fx + 0.04, -1.4, 10], [fx + 0.04, -1.4, 5], [fx + 0.04, 1.4, 5]], 'onyx'), 'fire');
+  const frame = [k.card([[fx + 0.02, 1.7, 10.4], [fx + 0.02, -1.7, 10.4], [fx + 0.02, -1.7, 4.6], [fx + 0.02, 1.7, 4.6]], 'gold')];
+  const meshes = [k.decal(k.cyl(0, 0, 2, r, 10, 'onyx', n, 'charcoal', rot), frame, [win])];
+  for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2 + 0.5; meshes.push(k.rod([Math.cos(a) * 3.6, Math.sin(a) * 3.6, 2], [Math.cos(a) * 4.2, Math.sin(a) * 4.2, 0], 0.7, 'onyx')); }
+  meshes.push(k.cyl(0, 0, 12, 5.6, 0.8, 'charcoal', n, 'charcoal', rot));
+  meshes.push(k.frustum(1.8, 1.2, 12.8, 1.6, 1.0, 2.2, 'oxblood', 8), k.rod([3.2, 1.2, 14], [4.4, 1.2, 15], 0.4, 'oxblood'), k.cyl(1.8, 1.2, 15, 0.3, 0.6, 'charcoal', 5));
+  meshes.push(k.cyl(-1.6, -0.8, 12.8, 1, H - 12.8, 'charcoal', 8));
+  meshes.push(k.box(0, 0, 0, 13, 13, 0.6, 'slate'));
+  return { meshes, anchors: { fire: [fx, 0, 7.5] }, hits: [{ id: 'fire', pts: corners(fx - 1, -2, 4, fx + 0.5, 2, 11) }, { id: 'stove', pts: corners(-5, -5, 0, 5, 5, 13) }] };
+}
+
+/** A closed logbook lying on a surface at z (the keeper's log): oxblood boards, a cream page block. */
+export function logbook(k, z = 0) {
+  return {
+    meshes: [k.box(0, 0, z, 4.6, 6.4, 0.3, 'oxblood'), k.box(-0.1, 0, z + 0.3, 4.2, 6, 1.1, 'cream'), k.decal(k.box(0, 0, z + 1.4, 4.6, 6.4, 0.3, 'oxblood'), [k.flat([[-0.9, -1.8], [0.9, -1.8], [0.9, 1.8], [-0.9, 1.8]], z + 1.72, 'gold')])],
+    hits: [{ id: 'logbook', pts: boxPts(0, 0, z, 5.6, 7.4, 2.6) }],
+    anchors: { logbook: [0, 0, z + 1.8] },
+  };
 }
 
 // ======================================================================
@@ -379,7 +414,7 @@ export function desk(k, { lampOn = false, drawerOpen = false, claude = null, ser
     hits.push({ id: 'server', pts: boxPts(sx, sy, 0, 6.5, 6.5, 8.5) });
     if (claude === 'critter') {
       // the boxy little critter by the server: Claude, in paper boxes
-      const cx = sx + 5.5, cy = sy - 6, o = 'rust';
+      const cx = sx + 6, cy = sy + 5.6, o = 'rust';
       const eyes = [front(k, cx + 1.53, cy + 0.9, 2.6, cy + 0.4, 3.4, 'onyx'), front(k, cx + 1.53, cy - 0.4, 2.6, cy - 0.9, 3.4, 'onyx')];
       meshes.push(k.decal(k.box(cx, cy, 1, 3, 4.2, 3.2, o), eyes));
       for (const [lx, ly] of [[0.9, 1.4], [0.9, -1.4], [-0.9, 1.4], [-0.9, -1.4]]) meshes.push(k.box(cx + lx, cy + ly, 0, 0.7, 0.7, 1, o));
@@ -402,7 +437,7 @@ export function chair(k) {
   for (const [x, y] of [[3.2, 3.2], [3.2, -3.2], [-3.2, 3.2], [-3.2, -3.2]]) meshes.push(k.rod([x, y, 0], [x, y, S - 1], 0.8, mat));
   meshes.push(k.rod([-3.4, 3.2, S], [-3.8, 3.2, S + 10], 0.8, mat), k.rod([-3.4, -3.2, S], [-3.8, -3.2, S + 10], 0.8, mat));
   meshes.push(k.box(-3.7, 0, S + 5.4, 0.8, 7.2, 4.4, mat));
-  return { meshes, hits: [{ id: 'chair', pts: boxPts(0, 0, 0, 8.5, 8.5, S + 11) }] };
+  return { meshes };
 }
 
 /** A deep armchair by the fire, a folded throw over its arm. */
@@ -460,7 +495,7 @@ export function study(k, o = {}) {
   out.room = ROOM;
   out.anchors.window = [x0, (WY0 + WY1) / 2, (WZ0 + WZ1) / 2];
   out.anchors.windowQuad = [[x0, WY0, WZ1], [x0, WY1, WZ1], [x0, WY1, WZ0], [x0, WY0, WZ0]];
-  out.hits.push({ id: 'window', pts: [...out.anchors.windowQuad, [x0 + 1, WY0, WZ1], [x0 + 1, WY1, WZ0]] });
+  out.hits.push({ id: 'window', wall: 'back', pts: [...out.anchors.windowQuad, [x0 + 1, WY0, WZ1], [x0 + 1, WY1, WZ0]] });
   out.anchors.pepper = [2, 20, 0.1];        // asleep on the hearth rug
   out.anchors.bigboy = [16, -2, 0];         // watching from the middle of the floor
   out.anchors.bramble = out.anchors.top;    // the desk top (she can walk up there)

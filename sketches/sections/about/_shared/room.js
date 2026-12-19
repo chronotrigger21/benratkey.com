@@ -162,7 +162,7 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     const clockSpin = spinE < 1.6 ? smooth(spinE / 1.6) * Math.PI * 4 : 0;
     const halos = [];
     const A = scene.anchors;
-    if (A.fire && L.fire !== 'cold') halos.push({ wall: 'left', at: A.fire, r: L.fire === 'lit' ? 30 : L.fire === 'low' ? 20 : 11, a: L.fire === 'embers' ? 0.3 : 0.5 * (0.85 + 0.15 * Math.sin(t * 6)) });
+    if (A.fire && L.fire !== 'cold') halos.push({ wall: A.fireWall || 'left', at: A.fire, r: L.fire === 'lit' ? 30 : L.fire === 'low' ? 20 : 11, a: L.fire === 'embers' ? 0.3 : 0.5 * (0.85 + 0.15 * Math.sin(t * 6)) });
     if (state.lampOn && A.lampPool) halos.push({ at: A.lampPool, r: 22, a: 0.55 });
     if (A.monitor) halos.push({ at: A.monitor, r: 7, a: 0.25 });
     painter.draw({
@@ -292,7 +292,7 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     if (id === 'server') { sfx.whir(); tag(hit, T('server')); return true; }
     if (id === 'mushroom') { tag(hit, T('mushroom', { meta: visits > 1 ? `Your visit no. ${visits}: it grows each time` : 'Your first visit' })); return true; }
     if (id === 'window') { tag(hit, T('window', { meta: `${L.night ? 'Night' : 'Daylight'} · ${L.kind} · ${L.season}` })); return true; }
-    if (id === 'fire') { sfx.crackle(); tag(hit, T('fire', { meta: `${FIRE_WORD[L.fire]} · ${hhmm(L.hour)} · ${L.season}` })); return true; }
+    if (id === 'fire' || id === 'stove') { sfx.crackle(); tag(hit, T('fire', { meta: `${FIRE_WORD[L.fire]} · ${hhmm(L.hour)} · ${L.season}` })); return true; }
     if (id === 'claude') { state.sparkT = t; claudeMoment?.(t); sfx.blip(); tag(hit, T('claude')); return true; }
     if (id === 'barn') { tag(hit, T('barn')); return true; }
     if (id.startsWith('book:')) {
@@ -332,7 +332,7 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; closeTag(); },
     rebuild: () => rebuild(true),
     /** For tests: a hit's screen box by id (pets and the snake included). */
-    where: (id) => { const hh = [...painter.scene.hits, ...frameHits].find((x) => x.id === id); return hh ? painter.boxOf(hh) : null; },
+    where: (id) => { const hh = [...painter.scene.hits, ...frameHits].find((x) => x.id === id && !painter.culled().has(x.wall) && !painter.culled().has(x.withWall)); return hh ? painter.boxOf(hh) : null; },
   };
   window.__aboutRoom = api; // the prototypes' test hook
   return api;
