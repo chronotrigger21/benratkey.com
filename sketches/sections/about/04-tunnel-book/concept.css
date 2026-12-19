@@ -1,0 +1,39 @@
+/* 04 the tunnel book: the book (layers in CSS perspective) on the left, the bio beside it; on a phone,
+   the book above and the bio under it. */
+@property --open { syntax: '<number>'; inherits: true; initial-value: 1; }
+.c4-wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 36% 50%, rgba(251, 246, 234, 0.985), rgba(232, 220, 194, 0.995) 70%); }
+body.dev .c4-wash { background: radial-gradient(ellipse at 36% 50%, rgba(14, 24, 17, 0.99), rgba(8, 13, 10, 0.998)); }
+.c4-book {
+  position: absolute; left: calc((100% - min(360px, 30vw) - 48px) / 2); top: 50%; translate: -50% -50%;
+  width: min(calc(100vw - min(360px, 30vw) - 120px), calc((100vh - 140px) * 1.25)); aspect-ratio: 5 / 4;
+  perspective: 1000px; perspective-origin: 50% 46%; overflow: hidden; border-radius: 3px;
+}
+.c4-layer {
+  position: absolute; inset: 0;
+  transform: translateZ(calc(var(--d) * var(--open) * -1px)) scale(calc(1 + var(--d) * var(--open) / 1000));
+}
+.c4-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the back page behind the back wall: a darker board, so the room reads as a box */
+.c4-layer[data-slab="A"] { background: #6b5238; border-radius: 3px; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35); }
+.c4-frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgba(40, 28, 10, 0.35)); }
+.f-d path { fill: #e8d7b0; }
+.f-c path { fill: #d9c194; }
+.f-cover path { fill: #9a6d43; }
+.f-cover { filter: drop-shadow(0 10px 18px rgba(40, 28, 10, 0.45)); }
+body.dev .c4-layer[data-slab="A"] { background: #0a110c; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c4-frame path { fill: #0e1811; stroke: #8fa47e; stroke-width: 0.25; vector-effect: non-scaling-stroke; }
+body.dev .c4-frame { filter: none; }
+.c4-touch { position: absolute; inset: 0; cursor: pointer; touch-action: none; }
+.c4-bio { right: max(24px, 3vw); top: 50%; translate: 0 -50%; width: min(360px, 30vw); }
+.c4-more { margin: 10px 0 0; font-size: 0.85rem; }
+.c4-more a { color: var(--ab-accent); font-weight: 600; }
+body.dev .c4-more a { color: #f5a84e; }
+.c4-stage.opening .c4-bio, .c4-stage.opening .ab-act, .c4-stage.opening .ab-hint { visibility: hidden; }
+.c4-claude-n { color: #e8a87c; }
+
+@media (max-width: 719px) {
+  .c4-book { left: 50%; top: 64px; translate: -50% 0; width: calc(100vw - 16px); }
+  .c4-bio { left: 8px; right: 8px; top: calc(64px + (100vw - 16px) * 0.8 + 44px); translate: none; width: auto; max-height: calc(100% - (64px + (100vw - 16px) * 0.8 + 52px)); overflow: auto; }
+  .c4-stage .ab-act { top: 10px; bottom: auto; }
+  .c4-stage .ab-hint { top: calc(64px + (100vw - 16px) * 0.8 + 8px); }
+}

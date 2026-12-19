@@ -332,6 +332,8 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; closeTag(); },
     rebuild: () => rebuild(true),
     /** For tests: a hit's screen box by id (pets and the snake included). */
+    /** What a tap at (x, y) would find (canvas CSS px), without tapping: for stacked rooms (the tunnel book). */
+    hitAt: (x, y) => painter.hit(x, y, frameHits),
     where: (id) => { const hh = [...painter.scene.hits, ...frameHits].find((x) => x.id === id && !painter.culled().has(x.wall) && !painter.culled().has(x.withWall)); return hh ? painter.boxOf(hh) : null; },
   };
   window.__aboutRoom = api; // the prototypes' test hook
