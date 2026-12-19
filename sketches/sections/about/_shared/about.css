@@ -13,6 +13,8 @@
   --ab-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 .kb-panel.ab-panel { z-index: 70; }
+/* folded, on a phone: in the top right corner, level with the way out (the bench's spot, 205px down, sits over the rooms) */
+@media (max-width: 600px) { .kb-panel.ab-panel.kb-min { top: 12px; } }
 .ab-panel .kb-row a[title] { min-width: 1.6em; text-align: center; }
 
 /* ---------- a tag in the world (at the cottage door, at the lighthouse) ---------- */
@@ -82,4 +84,4 @@ body.dev .ab-tag-l a { color: #f5a84e; }
 body.dev .ab-bio { background: rgba(10, 17, 12, 0.94); background-image: none; color: #cfe0c4; box-shadow: 0 0 0 1px #4f6440; font-family: var(--ab-mono); }
 body.dev .ab-bio .k { color: #8fa47e; }
 body.dev .ab-bio .copy-slot { color: #aebf8f; }
-.ab-perch { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; cursor: pointer; }
+.ab-perch { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }

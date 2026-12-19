@@ -210,9 +210,9 @@ export function mantelItems(k, { top = 0, seasonal = null, claude = null, spread
     meshes.push(...k.ball(-3.2, -1.9, top - 1.2, 0.45, 'scarlet', 5, 2), ...k.ball(4.4, -1.9, top - 1.1, 0.45, 'scarlet', 5, 2));
   } else if (seasonal === 'flowers') {
     meshes.push(k.frustum(sx, 0, top, 0.8, 1, 2.6, 'sky', 7));
-    for (const [dx, dz, c] of [[-0.6, 4.6, 'rose'], [0.5, 5.2, 'mustard'], [0.1, 4.2, 'ivory'], [0.9, 4.0, 'rose']]) {
-      meshes.push(k.rod([sx, 0, top + 2.4], [sdx, 0, top + dz - 0.4], 0.15, 'moss'));
-      meshes.push(...k.ball(sdx, 0, top + dz - 0.6, 0.55, c, 6, 2));
+    for (const [ddx, dz, c] of [[-0.6, 4.6, 'rose'], [0.5, 5.2, 'mustard'], [0.1, 4.2, 'ivory'], [0.9, 4.0, 'rose']]) {
+      meshes.push(k.rod([sx, 0, top + 2.4], [sx + ddx, 0, top + dz - 0.4], 0.15, 'moss'));
+      meshes.push(...k.ball(sx + ddx, 0, top + dz - 0.6, 0.55, c, 6, 2));
     }
   } else if (seasonal === 'shell') {
     meshes.push(k.frustum(sx, 0, top, 1.6, 0.2, 1.6, 'peach', 7, 'peach', 0.3));

@@ -31,7 +31,6 @@ export function perch({ room, card, W, after = 8, again = 50, bottom = 18 }) {
     else if (mode === 'out') { x += 3.6; pose = 'walk'; heading = -Math.PI / 2; if (x > card.clientWidth + 60) { mode = 'away'; room.state.bramble.mode = 'armchair'; seen = t; } }
     const meshes = mode === 'away' ? [] : petMeshes('bramble', { pose }, reduced() ? 0 : t, [0, yAt(x), 0], heading);
     cv.width = cv.width; // clear
-    cv.style.pointerEvents = mode === 'sit' ? 'auto' : 'none';
     P.draw({ fit, dyn: meshes, look: room.state.look, t, dev: !!W?.isDev?.() });
     cv._hit = meshes.length ? petHit('bramble', meshes) : null;
     if (mode !== 'away') raf = requestAnimationFrame(frame);
@@ -43,12 +42,17 @@ export function perch({ room, card, W, after = 8, again = 50, bottom = 18 }) {
     x = reduced() ? goal() : -50; mode = reduced() ? 'sit' : 'in';
     if (!raf) raf = requestAnimationFrame(frame);
   }
-  cv.addEventListener('click', () => {
-    if (mode !== 'sit') return;
+  // the canvas covers the whole card and never takes the pointer (the words, links and controls under it
+  // keep working): a tap on the card lands on her only inside her own box
+  const onHer = (e) => { const r = card.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; return px > x - 34 && px < x + 34 && py > r.height - bottom - 78 && py < r.height - bottom + 6; };
+  card.addEventListener('pointermove', (e) => { const on = mode === 'sit' && onHer(e); if (on !== (card.style.cursor === 'pointer')) card.style.cursor = on ? 'pointer' : ''; });
+  card.addEventListener('click', (e) => {
+    if (mode !== 'sit' || !onHer(e)) return;
+    e.preventDefault(); e.stopPropagation(); card.style.cursor = '';
     sfx.purr(1.8);
     room.tag(boxIn(cv), { name: 'Bramble', slotText: 'One line: Bramble' });
     setTimeout(() => { mode = 'out'; room.closeTag(); if (!raf) raf = requestAnimationFrame(frame); }, reduced() ? 1200 : 1800);
-  });
+  }, true);
   /** The card's on-screen box, in the room canvas's coordinates (for the tag). */
   function boxIn(el) {
     const r = el.getBoundingClientRect(), rc = room.canvas.getBoundingClientRect();

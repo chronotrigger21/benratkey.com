@@ -51,8 +51,8 @@ export function startAbout({ id, name, setup, panelRows = '', panelNote = '' }) 
     ${panelRows}
     <p class="kb-row"><span>Next</span>${CONCEPTS.map(([cid, cn]) => `<a href="${conceptsRoot}${cid}/about/${location.search}" title="${esc(cn)}"${cid === id ? ' aria-current="true"' : ''}>${cid.slice(0, 2)}</a>`).join('')}</p>
     ${panelNote ? `<p class="kb-note">${panelNote}</p>` : ''}
-    <p class="kb-row"><a href="${conceptsRoot}">All concepts</a><button type="button" class="kb-hide">Hide</button></p>`;
-  const hide = panel.querySelector('.kb-hide:not(.ab-sound)');
+    <p class="kb-row"><a href="${conceptsRoot}">All concepts</a><button type="button" class="kb-hide ab-fold">Hide</button></p>`;
+  const hide = panel.querySelector('.ab-fold');
   const fold = (min) => { panel.classList.toggle('kb-min', min); hide.textContent = min ? 'Prototype ▴' : 'Hide'; };
   hide.addEventListener('click', () => fold(!panel.classList.contains('kb-min')));
   const snd = panel.querySelector('.ab-sound');

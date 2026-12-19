@@ -47,7 +47,9 @@ const FIRE_WORD = { lit: 'Lit', low: 'Low', embers: 'Embers', cold: 'Cold grate'
 const hhmm = (h) => { h = ((h % 24) + 24) % 24; return `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`; };
 const bits = (n) => n.toString(2).padStart(8, '0');
 
-export function createRoom({ W, canvas, host = document.body, build, view, words = 'full', eggs = {}, cam = ISO, onTapExtra = null, onTag = null, claudeMoment = null }) {
+export function createRoom({ W, canvas, host = document.body, build, view, words = 'full', eggs = {}, cam = ISO, onTapExtra = null, onTag = null, claudeMoment = null, adjust = null }) {
+  // adjust(look) -> look: a concept's own touch on the live look (02's volvelle sets the season)
+  const lookNow = () => (adjust ? adjust(liveOf(W)) : liveOf(W));
   const painter = createPainter(canvas, cam);
   const reduced = () => reducedMotion() || W?.reduced?.();
   const T0 = performance.now();
@@ -64,12 +66,13 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     bigboy: { at: null, heading: -2.4, mode: 'crouch', t0: 0, from: null, to: null, path: null, look: null },
     bramble: { mode: eggs.bramble || 'armchair' },
     mushroom: Math.min(4, visits - 1),
-    look: liveOf(W),
+    look: lookNow(),
+    extraKey: '', // a concept's own part of the rebuild key (02: the pop-up's state)
   };
   let scene = null, sceneKey = '';
   function rebuild(force = false) {
     const L = state.look;
-    const key = [state.lampOn, state.drawerOpen, L.fire, L.seasonal, state.mushroom, W?.isDev?.()].join('|');
+    const key = [state.lampOn, state.drawerOpen, L.fire, L.seasonal, state.mushroom, W?.isDev?.(), state.extraKey].join('|');
     if (!force && key === sceneKey) return;
     sceneKey = key;
     scene = build(L, state);
@@ -77,7 +80,7 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     if (!state.bigboy.at) state.bigboy.at = (scene.anchors.bigboy || [10, 0, 0]).slice();
   }
   rebuild(true);
-  const relook = () => { state.look = { ...liveOf(W), cranes: state.look.cranes }; rebuild(); };
+  const relook = () => { state.look = { ...lookNow(), cranes: state.look.cranes }; rebuild(); };
   W?.onAmb?.(() => { relook(); redraw(); });
   setInterval(relook, 30000);
 
@@ -331,6 +334,7 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     start() { if (running) return; running = true; if (reduced()) { redraw(); return; } raf = requestAnimationFrame(frame); },
     stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; closeTag(); },
     rebuild: () => rebuild(true),
+    relook: () => { relook(); redraw(); },
     /** For tests: a hit's screen box by id (pets and the snake included). */
     /** What a tap at (x, y) would find (canvas CSS px), without tapping: for stacked rooms (the tunnel book). */
     hitAt: (x, y) => painter.hit(x, y, frameHits),
