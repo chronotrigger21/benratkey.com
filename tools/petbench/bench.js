@@ -1,7 +1,7 @@
 // The About pets bench (docs/sections/about.md, phase 1): Pepper, Big Boy and Bramble on turntables,
 // each with a pose strip, plus a line-up at one scale. Models: sketches/sections/about/pets/<round>/.
 // Query: ?r=r1 (the round; default the newest), ?dev=1, ?night=1, ?still=1 (no turning),
-// ?frozen=1 (no motion), ?<id>=<pose> (start a pet in a pose), #<id> jumps to a pet.
+// ?frozen=1 (no motion), ?t=<s> (frozen at that moment), ?<id>=<pose> (start a pet in a pose), #<id> jumps to a pet.
 import './bench.css';
 import { local, defaults } from '../../site/world/knicks/kit.js';
 import { draw } from '../knickbench/turntable.js';
@@ -11,9 +11,12 @@ const q = new URLSearchParams(location.search);
 const round = pickRound(q);
 const models = modelsOf(round);
 document.getElementById('round').textContent = `· round ${round.replace(/^r/, '')}`;
-document.getElementById('form-link').href = `../../../_forms/step-6-about-pets-${round}.html`;
+const FORMS = ['r1']; // rounds rated through a reply form (sketches/_forms/step-6-about-pets-<round>.html)
+const formLink = document.getElementById('form-link');
+if (FORMS.includes(round)) formLink.href = `../../../_forms/step-6-about-pets-${round}.html`; else formLink.remove();
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T0 = parseFloat(q.get('t')) || 0;
 const S = { dev: q.get('dev') === '1', night: q.get('night') === '1', turn: !reduced && q.get('still') !== '1', move: !reduced && q.get('frozen') !== '1' };
 const all = [];
 const sw = (id, key) => {
@@ -134,10 +137,10 @@ const OVERVIEW_ZOOM = 0.5; // main.js overview() on a desktop screen (0.36 on a 
 let last = performance.now(), luFacing = -0.55;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  const t = S.move ? now / 1000 : 0;
+  const t = S.move ? now / 1000 : T0;
   const base = { dev: S.dev, night: S.night, where: 'floor' };
   for (const c of cards) {
-    const anim = S.move && moving(c.model, c.choices);
+    const anim = (S.move || T0) && moving(c.model, c.choices);
     if (anim) { try { c.piece = local(c.model, c.choices, t); } catch (e) { c.err = e; } c.dirty = true; lineupDirty = true; }
     if (!c.visible || !c.piece) continue;
     const idle = !c.held || now - c.held > 1500;

@@ -248,3 +248,74 @@ include claude mascot as an easter egg somehow! you've contributed enormously to
 
 - Answer: Own loop after About, linked (Claude’s pick)
 ```
+
+## Ben's ratings of the pets, round 1 (2026-12-18)
+
+**Summary:** 14 poses ★, the three pets and two poses (zoomies, walking over) ✓, nothing cut. 8
+sides; sizes about right; Pepper's darker ears with dark tips; both cats' coats right. The one
+fault on all three: **a gap where the head meets the body** from some angles, and **gaps where
+the legs meet the body** in Big Boy's zoomies (and, barely, Bramble's walk). Next: **a round 2 of
+the pets** to fix them; then Pepper is "good to go".
+
+```
+# Step 6: my ratings of the pets, round 1
+
+## Mark each pet and pose
+
+**★ Love (14):**
+- Asleep by the fire
+- Lying, head up
+- Curled up
+- Sitting
+- Standing
+- Trotting
+- Watching (crouched)
+- Pounce
+- Sitting
+- Standing
+- Sitting on your page (staring)
+- Sitting, proud
+- Loaf
+- Standing
+
+**✓ Keep (5):**
+- Pepper overall
+- Big Boy overall
+- Zoomies
+- Bramble overall
+- Walking over
+
+**Group notes:**
+- Pepper: Poses are great, and model itself is good. From certain angles, there appears to be an empty gap of space where the head connects to the body. If this can be corrected, I think Pepper is good to go.
+- Big Boy: Similar to Pepper - from some angles there is a gap between head and body. The "zoomies" animation also introduces gaps where the legs connect to the body. The model overall is good.
+- Bramble: Bramble also sometimes has a gap between head and body, depending on the camera angle. The walking animation has some barely-noticeable gaps between the body and the rear legs. Model is good.
+
+## 1 · How faceted?
+
+- Answer: 8 sides (Claude’s pick)
+
+## 2 · Their sizes against each other
+
+- Answer: About right
+
+## 3 · Pepper’s ears
+
+- Answer: Darker shade + dark tips (Claude’s pick)
+
+## 4 · The cats’ coats
+
+- Answer: Big Boy’s stripes: right (Claude’s pick)
+- Answer: Bramble’s markings: right (Claude’s pick)
+
+## 5 · Then what?
+
+- Answer: Round 2 of the pets first
+```
+
+### Phase 1, the pets bench: round 2 built (2026-12-18)
+
+`sketches/sections/about/pets/r2/` (round 1 kept as rated): the gaps closed. The neck now runs
+on into the skull and closes there; each leg starts well inside the body, closed; the tail's base
+too (it showed as a notch on Pepper's rump from behind); and the rump's end is rounded. Nothing
+else changed. The bench shows round 2 by default (`?r=r1` for round 1), and `?t=<s>` freezes the
+motion at a moment. Details in `r2/notes.md`. No reply form for this round: a short check by Ben.
