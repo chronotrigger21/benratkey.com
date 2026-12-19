@@ -15,6 +15,7 @@
     "api": "npm --prefix api run dev",
     "redirects": "node tools/redirects.mjs",
     "knickbench": "node tools/knicks.mjs",
+    "petbench": "node tools/pets.mjs",
     "guestbook": "node tools/guestbook.mjs"
   },
   "engines": {

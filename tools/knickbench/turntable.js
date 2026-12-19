@@ -16,10 +16,11 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
 const grade = (h, g) => toHex(hex(h).map((v, i) => v * g[i]));
 
-/** The ground disc each piece stands on: meadow, sand, or a patch of sea. */
+/** The ground disc each piece stands on: meadow, sand, a patch of sea, or (the About pets) a floor. */
 function groundMeshes(where, r) {
   const R = Math.max(7, r + 3.5);
   if (where === 'water') return [KIT.flat(KIT.ngon(0, 0, R, 28), 0, 'sky')];
+  if (where === 'floor') return [KIT.cyl(0, 0, -2, R, 2, 'kraftDark', 28, 'kraft')];
   return [KIT.cyl(0, 0, -2, R, 2, where === 'beach' ? 'sand' : 'meadow', 28, where === 'beach' ? 'sand' : 'meadow')];
 }
 

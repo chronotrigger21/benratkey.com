@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pets · About bench</title>
+<meta name="robots" content="noindex">
+<script type="module" src="./bench.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Pepper, Big Boy and Bramble <small id="round"></small></h1>
+    <div class="switches">
+      <button type="button" class="sw" id="dev" aria-pressed="false">Dev mode</button>
+      <button type="button" class="sw" id="night" aria-pressed="false">Night</button>
+      <button type="button" class="sw" id="turn" aria-pressed="true">Turning</button>
+      <button type="button" class="sw" id="move" aria-pressed="true">Moving</button>
+    </div>
+    <nav class="links"><a id="form-link" href="../../../_forms/step-6-about-pets-r1.html">Rate them →</a></nav>
+  </div>
+</header>
+<main>
+  <p class="intro">The About pets in papercraft, drawn with the world's own face colours and projection. Drag a pet to turn it; pick a pose below it (the strip shows every pose at once). Poses with a ◦ move. The line-up keeps all three at the same scale, so you can judge their sizes against each other. The small inset is the pet at the world's overview zoom, about what you'd see on the About island from across the sea.</p>
+  <section class="lineup" aria-label="Line-up">
+    <div class="lu-head"><b>Line-up</b> <span class="lu-note">same scale · each in the pose chosen on its card</span></div>
+    <div class="lu-row" id="lineup"></div>
+  </section>
+  <div id="grid" class="grid pets"></div>
+</main>
+</body>
+</html>

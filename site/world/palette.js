@@ -21,6 +21,13 @@ export const MATS = {
   pupDark:   { top: '#5f3520', lo: '#331a0d', hi: '#54301c' },
   ginger:    { top: '#d49558', lo: '#8a5527', hi: '#c4844a' },
   stripe:    { top: '#dcc57a', lo: '#8f7c3c', hi: '#c9b36a' },
+  // The About pets (step 6, docs/sections/about.md): Big Boy's darker orange stripes, and Bramble's
+  // greys. Pepper is pup; white socks and chests are ivory.
+  pupEar:    { top: '#8c4e2b', lo: '#4c2613', hi: '#7c4324' }, // Pepper's ears: pup in the fold's shade
+  marmalade: { top: '#b96d34', lo: '#6e3b17', hi: '#a85f2b' },
+  ash:       { top: '#a4a29d', lo: '#5a5854', hi: '#93918b' },
+  ashDark:   { top: '#74726d', lo: '#42413e', hi: '#67655f' },
+  earPink:   { top: '#cf9f96', lo: '#8a625b', hi: '#c09088' }, // inner ears and noses, muted
   // Pop-up stocks (the world doesn't use them): Monoco's gold on black (its app's #c9a84c on
   // #1a1917), and a gold that glows like the lamps. Added for the Monoco loop, 2026-12-12.
   onyx:      { top: '#2c2a27', lo: '#121110', hi: '#252320' },

@@ -16,11 +16,12 @@ step 6 reply form on 2026-12-12, verbatim. Notes for Claude, never site copy.
   Guestbook knick-knack (question 2).
 - **When the loop starts: ask Ben for easter-egg ideas first.**
 
-## The loop: plan (draft, 2026-12-18)
+## The loop: plan (2026-12-18)
 
-Waiting on Ben's answers in the reply form `sketches/_forms/step-6-about-plan.html`
-(http://masamune:8472/_forms/step-6-about-plan.html): the easter-egg brainstorm, plus the plan's
-open questions. Everything below can change with his answers.
+**Approved by Ben on 2026-12-18** through the reply form `sketches/_forms/step-6-about-plan.html`
+(http://masamune:8472/_forms/step-6-about-plan.html): the easter-egg brainstorm and the plan's
+questions. His answers are under "Ben's answers to the plan"; what they change is in "After Ben's
+answers", which overrides the plan below where they differ.
 
 ### What's already settled
 
@@ -81,3 +82,169 @@ with the site's sound switch.
 Ben rates them in the gallery; a round of variants or a mix if needed; then building the winner for
 real (its page, the island, the plain page without WebGL), as in the Guestbook's phase 3. Contact
 follows (question 10 of the form).
+
+## After Ben's answers (2026-12-18)
+
+**The eggs that go into the concepts** (★ 10, ✓ 9; the 15 ✗ are out):
+- ★ **Pepper by the fire**, **Big Boy pounces** (it replaces Big Boy loafs), **Bramble sits on the
+  bio**, **the computer opens the console**, **the fire keeps time**, **the window**, **the mantel
+  clock**, **a breadboard**, **a handheld on charge**, **the garter snake**.
+- ✓ **Big Boy's zoomies** (to judge in a prototype: charming, or chaotic and in the way of the
+  other eggs?), **name tags**, **the desk lamp**, **the locked drawer** (to judge in a prototype),
+  **a mushroom on the sill**, **the server under the desk**, **the bookshelf** (some form of it must
+  happen: the 2023 books, or a live or curated feed from Memex of what Ben's been reading and
+  watching lately; this meets the after-launch Memex bookshelf in `docs/build-plan.md`, which was
+  "a Library island or part of About"), **the Konami code indoors**, **seasonal touches**.
+- **Ben's own idea: Claude appears.** A Claude mascot somewhere in the study, as an easter egg,
+  because Claude has worked on nearly all his projects.
+- **Wisconsin** (Madison, where Ben grew up; still "home"): cheese, cows, cornfields, dairy farms,
+  red barns, sunsets, cold snowy winters, only where it fits naturally. Don't force it.
+- **Keep off the site:** Ben's private life, human family members, and his home's location (town
+  withheld here: this repo is public). Pets only, for now.
+
+**The pets:** a bench round first, iterated until they look polished; readability and fidelity
+matter most. Looks:
+- **Pepper:** a dachshund, one colour, a brown-red coat; a little black on the ear tips, only if it
+  reads cleanly at the models' size.
+- **Big Boy:** an orange tabby with white feet, a little white under his face and on his upper
+  chest.
+- **Bramble:** mostly grey, with a little darker grey or black.
+- No photos: from these notes.
+
+**The concepts:** all five directions are ★: (a) the cutaway study, (b) the pop-up study, (c) walk
+in, (d) the tunnel book, (e) the lighthouse keeper's room. All five get built.
+- **Words:** tried differently across the concepts (bio + captions, bio only, the bio split across
+  objects), so Ben can compare.
+- **No Ben in the picture:** the empty chair, pushed back as if he just stepped out.
+- **Live touches:** the fire by time and season, the window showing the world's sky, seasonal
+  things on the mantel. (Not the pets asleep at night.)
+- **Sound:** a few small sounds, with the site's mute.
+- **Contact:** its own loop after About, linked to it.
+
+### Phase 1, the pets bench: round 1 built (2026-12-18)
+
+- **The pets:** `sketches/sections/about/pets/r1/` (`pepper.js`, `big-boy.js`, `bramble.js`, and
+  Claude's `notes.md`). Pepper has 6 poses, Big Boy 5 (including the animated pounce and zoomies),
+  Bramble 5 (including the stare for sitting on the bio, and a walk). The format is the
+  knick-knacks' plus time: `build(k, o, t)` moves a pet, rebuilt each frame while it moves, as
+  the world's eggs are. `local(model, choices, t)` in `site/world/knicks/kit.js` passes `t` on.
+- **A new kit shape, `k.loft`:** a faceted tube swept through rings along a curved spine (bodies,
+  necks, tails, legs), with per-facet colours for coats. New card stocks: `pupEar`, `marmalade`,
+  `ash`, `ashDark`, `earPink`.
+- **The bench:** `npm run petbench` (`tools/pets.mjs`) checks every pose with every choice, at rest
+  and moving, then builds `tools/petbench/` into `sketches/sections/about/bench/`:
+  http://masamune:8472/sections/about/bench/. A line-up at one scale, then a card per pet: drag to
+  turn, a strip of every pose, the choices, an inset at the overview's zoom; Dev mode, Night,
+  Turning and Moving switches. It reuses the knick-knack bench's turntable (which gained a
+  `floor` ground).
+- **The rating form:** `sketches/_forms/step-6-about-pets-r1.html`
+  (http://masamune:8472/_forms/step-6-about-pets-r1.html): each pet and pose ★ ✓ ? ✗, and five
+  questions (detail, sizes, Pepper's ears, the cats' coats, then what).
+
+## Ben's answers to the plan (2026-12-18)
+
+Verbatim, except one redaction: the town Ben named as his home's location is replaced with
+[withheld], since he asked to keep it off the site and this repo is public.
+
+```
+# Step 6: my answers on the About plan and its easter eggs
+
+## Mark each easter egg
+
+**★ Love (10):**
+- Pepper by the fire (Claude’s pick)
+- Big Boy pounces (Claude’s pick)
+- Bramble sits on the bio (Claude’s pick)
+- The computer opens the console (Claude’s pick)
+- The fire keeps time (Claude’s pick)
+- The window (Claude’s pick)
+- The mantel clock (Claude’s pick)
+- A breadboard
+- A handheld on charge
+- The garter snake (Claude’s pick)
+
+**✓ Keep (9):**
+- Big Boy’s zoomies — maybe! curious how this would actually look and feel. is it chaotic and distracting, or fun and charming? does it interfere with other easter eggs, or work well?
+- Name tags
+- The desk lamp
+- The locked drawer — Maybe. Curious to see in concept/prototype. Might keep or might cut.
+- A mushroom on the sill
+- The server under the desk
+- The 2023 bookshelf (Claude’s pick) — some form of this should happen. Maybe as you describe, or maybe a live automatic (or curated) integration with Memex so interacting with the bookshelf shows media items I've been consuming recently?
+- The Konami code, indoors
+- Seasonal touches
+
+**✗ Cut (15):**
+- Pepper says no
+- Pepper follows you
+- Pepper under a blanket
+- Big Boy loafs — the watching and pouncing idea is better
+- Bramble up high
+- Bramble knocks things off
+- Petting
+- A deck of cards
+- A card-catalogue drawer
+- Sticky notes
+- Meditations on the desk
+- A telegraph key
+- A corkboard of keepsakes
+- A tape recorder
+- After midnight
+
+**Ideas of your own (anything: objects, behaviours, jokes, secrets):**
+include claude mascot as an easter egg somehow! you've contributed enormously to essentially all of my projects, and you should make an appearance on the website!
+
+## 1 · Things only you know
+
+- Things you’re into (hobbies, games, music, films, food, drink, sports): honestly I think you've already got quite a good sense of this from the sum of the website so far, my projects and repos, and Claude's saved memories about me and my life and my interests.
+- Places that matter (where you’re from, where you’ve lived, trips): I grew up in Madison WI and to some extent, that will always feel like "home". I'm fond of Wisconsin. Thematic ideas: cheese, cows, corn fields, dairy farms, red barns, sunsets, cold snowy winters. This may or may not make sense to include in what we're building. Don't feel like you have to force it in if it doesn't make sense.
+- Anything to keep off the site: no mention of private personal life, human family members, specific home location ([withheld])
+
+## 2 · Family in the room
+
+- Answer: Pets only (Claude’s pick)
+- Notes: Pets only for now
+
+## 3 · The pets bench first
+
+- Answer: Pets first, then concepts (Claude’s pick)
+- Notes (poses to add, anything else): Very curious to see how these turn out. It's important for the pet models to be readable and have high enough fidelity that they look polished. We may need to do a few prototype iterations/revisions on this, depending on how it goes.
+
+## 4 · What they look like
+
+- Pepper (red/brown dachshund): all one color. Dachshund. Brown-red coat. A little black on the tips of the ears (include that detail only if it can read cleanly at the size we're designing the pet models)
+- Big Boy (orange tabby): orange tabby with white feet and a little white on the bottom of his face and on his upper chest.
+- Bramble (grey tabby): Mostly grey with a little bit of darker grey/black.
+- Answer: No photos: go from the notes
+
+## 5 · The five directions
+
+- (a) The cutaway study (turnable): ★ Love
+- (b) The pop-up study (pop-up): ★ Love
+- (c) Walk in: ★ Love
+- (d) The tunnel book: ★ Love
+- (e) The lighthouse keeper’s room (turnable): ★ Love
+- Notes (other directions, mixes): I like all of these ideas and am very excited to see prototype concepts of each.
+
+## 6 · Where your words go
+
+- Answer: Try them across concepts (Claude’s pick)
+- Notes: Try different ideas so I can see it in action and decide what I like best.
+
+## 7 · You in the picture
+
+- Answer: Neither (the empty chair)
+- Notes: Empty chair - I just stepped out. No actual in-world representation of myself.
+
+## 8 · Live touches
+
+- Answer: The fire by time and season, The window shows the world’s sky, Seasonal things on the mantel
+
+## 9 · Sound
+
+- Answer: A few, with the site’s mute (Claude’s pick)
+
+## 10 · Contact
+
+- Answer: Own loop after About, linked (Claude’s pick)
+```

@@ -81,6 +81,45 @@ export const KIT = {
     faces.push({ p: [...A].reverse(), mat }, { p: B, mat });
     return { faces };
   },
+  /**
+   * A faceted tube swept through rings along a spine (a body, a neck, a leg, a tail), like a
+   * low-poly papercraft animal. rings: [{ c: [x, y, z], w, h }] (w the half width, h the half
+   * height; 0 for a point). The rings' frame is carried along the spine without twisting (so a
+   * tail can curl). mat: a stock, or (band, facet, n) => stock to paint stripes, bellies, socks;
+   * facet 0 points along the frame's side (+y for a spine along +x), facet n/4 straight up.
+   * opts: n sides (6), rot (the first facet's angle), up (the reference up, [0, 0, 1]; pass
+   * [1, 0, 0] for a spine that starts vertical), caps ([start, end], both true), merge (one mesh,
+   * for a shape that is convex as a whole, such as a head, so decals can lie on it).
+   * Returns a list of meshes: one per band (each nearly convex, so faces sort), or one if merged.
+   */
+  loft(rings, mat, { n = 6, rot = 0, up = [0, 0, 1], caps = [true, true], merge = false } = {}) {
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const dt = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+    const nz = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+    const L = rings.length;
+    const T = rings.map((r, i) => nz(sub(rings[Math.min(L - 1, i + 1)].c, rings[Math.max(0, i - 1)].c)));
+    let ref = Math.abs(dt(up, T[0])) > 0.95 ? (Math.abs(T[0][0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]) : up;
+    let side = nz(cr(ref, T[0]));
+    const P = rings.map((r, i) => {
+      if (i) side = nz(sub(side, T[i].map((v) => v * dt(side, T[i])))); // parallel transport
+      const upv = cr(T[i], side);
+      return Array.from({ length: n }, (_, j) => {
+        const a = rot + (j / n) * TAU, cw = Math.cos(a) * r.w, sh = Math.sin(a) * r.h;
+        return [r.c[0] + side[0] * cw + upv[0] * sh, r.c[1] + side[1] * cw + upv[1] * sh, r.c[2] + side[2] * cw + upv[2] * sh];
+      });
+    });
+    const M = typeof mat === 'function' ? mat : () => mat;
+    const bands = [];
+    for (let i = 0; i < L - 1; i++) {
+      const A = P[i], B = P[i + 1], faces = [];
+      for (let j = 0; j < n; j++) { const k = (j + 1) % n; faces.push({ p: [A[j], A[k], B[k], B[j]], mat: M(i, j, n) }); }
+      if (i === 0 && caps[0] && rings[0].w * rings[0].h > 0) faces.push({ p: [...A].reverse(), mat: M(0, -1, n) });
+      if (i === L - 2 && caps[1] && rings[L - 1].w * rings[L - 1].h > 0) faces.push({ p: B, mat: M(i, -1, n) });
+      bands.push({ faces });
+    }
+    return merge ? [{ faces: bands.flatMap((b) => b.faces) }] : bands;
+  },
   rotX: (m, a, at) => rotAxis(m, 'x', a, at), rotY: (m, a, at) => rotAxis(m, 'y', a, at), rotZ: (m, a, at) => rotAxis(m, 'z', a, at),
   move, scale,
   /** Map every point of a mesh through fn([x, y, z]) -> [x, y, z] (stand a shape up, bend it). */
@@ -144,12 +183,13 @@ export function animate(meshes, t) {
 }
 
 /**
- * Build a model in its own space (choices merged over the defaults). Returns
+ * Build a model in its own space (choices merged over the defaults; t, if the model uses it, is the
+ * time in seconds for a model that animates by rebuilding). Returns
  * { meshes, lamps, top, r } with r the footprint radius and top the height.
  */
-export function local(model, choices = {}) {
+export function local(model, choices = {}, t = 0) {
   const o = { ...defaults(model), ...choices };
-  const out = model.build(KIT, o) || {};
+  const out = model.build(KIT, o, t) || {}; // t: seconds, for models that animate by rebuilding (the About pets)
   const meshes = (out.meshes || []).flat(Infinity).filter(Boolean);
   let top = 0, r = 0;
   for (const m of meshes) for (const f of m.faces) for (const p of f.p) { top = Math.max(top, p[2]); r = Math.max(r, Math.hypot(p[0], p[1])); }
