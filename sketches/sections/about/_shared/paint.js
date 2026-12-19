@@ -65,7 +65,13 @@ function facesOf(mesh, cam) {
 }
 /** Face colours are lit in the world's frame; a straight-on camera relights them as if seen from the world's view. */
 const toWorldN = (n, cam) => (cam.turnFront ? n : [(n[0] - n[1]) * Math.SQRT1_2, (n[0] + n[1]) * Math.SQRT1_2, n[2]]);
-const depthOf = (m, cam) => { let s = 0, n = 0; for (const f of m.faces) for (const p of f.p) { s += cam.depth(p); n++; } return (n ? s / n : 0) + (m.bias || 0); };
+// a mesh sorts by its own faces; its decals (stones on a chimney, books on a shelf) would pull it forward
+const depthOf = (m, cam) => {
+  let s = 0, n = 0;
+  for (const f of m.faces) if (!f.decal) for (const p of f.p) { s += cam.depth(p); n++; }
+  if (!n) for (const f of m.faces) for (const p of f.p) { s += cam.depth(p); n++; }
+  return (n ? s / n : 0) + (m.bias || 0);
+};
 
 export function createPainter(cv, cam = ISO) {
   let scene = { meshes: [], lamps: [], hits: [] }, version = 0;

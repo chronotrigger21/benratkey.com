@@ -129,7 +129,7 @@ export function createRoom({ W, canvas, host = document.body, build, view, words
     if (R.mode === 'armchair' && A.armchair) {
       const m = petMeshes('bramble', { pose: kon ? 'sit' : 'loaf' }, reduced() ? 0 : tt, A.armchair, A.brambleHeading ?? -0.6);
       out.push(...m); hits.push(petHit('bramble', m));
-    } else if (R.mode === 'keyboard' && A.keyboard) {
+    } else if (R.mode === 'keyboard' && A.keyboard && !painter.culled().has(A.keyboardWall)) {
       const m = petMeshes('bramble', { pose: kon ? 'sit' : 'stare' }, reduced() ? 0 : tt, A.keyboard, A.keyboardHeading ?? 0);
       out.push(...m); hits.push(petHit('bramble', m));
     }

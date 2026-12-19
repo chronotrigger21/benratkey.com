@@ -1,0 +1,44 @@
+/* 03 walk in: the room fills the screen; the wall's card on the right (on a phone, under the room);
+   the cottage door that grows and swings open on the way in. */
+.c3-stage { background: #3a2f24; }
+body.dev .c3-stage { background: #0a110c; }
+.c3-card { right: max(24px, 3vw); top: 50%; translate: 0 -50%; width: min(360px, 30vw); min-height: 250px; display: flex; flex-direction: column; }
+.c3-body { flex: 1; }
+.c3-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: 0.85rem; }
+.c3-links a { color: var(--ab-accent); font-weight: 600; }
+body.dev .c3-links a { color: #f5a84e; }
+.c3-nav { display: flex; align-items: center; gap: 6px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--ab-rule); }
+.c3-nav > button { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--ab-edge); background: var(--ab-paper); color: var(--ab-ink); font: 600 1.1rem/1 var(--font); cursor: pointer; }
+.c3-dots { flex: 1; display: flex; justify-content: center; gap: 4px; }
+.c3-dots button { border: 0; background: none; padding: 4px 6px; border-radius: 99px; color: var(--ab-mute); font: 500 0.72rem var(--font); cursor: pointer; }
+.c3-dots button[aria-current] { background: rgba(122, 46, 40, 0.1); color: var(--ab-accent); font-weight: 600; }
+body.dev .c3-nav > button { background: rgba(10, 17, 12, 0.9); color: #cfe0c4; border-color: #4f6440; }
+body.dev .c3-dots button { color: #8fa47e; font-family: var(--ab-mono); }
+body.dev .c3-dots button[aria-current] { background: rgba(245, 168, 78, 0.12); color: #f5a84e; }
+body.dev .c3-nav { border-color: #4f6440; }
+
+/* the door: a kraft leaf with four panels and a knob, hinged on its left */
+.c3-door { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 58vh); translate: -50% 0; z-index: 20; perspective: 1400px; pointer-events: none; transform-origin: 50% 50%; }
+.c3-door[hidden] { display: none; }
+.c3-leaf {
+  position: absolute; inset: 0; transform-origin: 0 50%; backface-visibility: hidden;
+  background: #8a5f3a; box-shadow: inset 0 0 0 14px #74502f, inset 0 0 60px rgba(0, 0, 0, 0.25);
+  display: grid; grid-template: 1fr 1.6fr / 1fr 1fr; gap: 4% 9%; padding: 14% 13% 12%;
+}
+.c3-leaf i { background: #9a6c44; box-shadow: inset 0 0 0 6px #7d5533; border-radius: 3px; }
+.c3-leaf b { position: absolute; right: 7%; top: 52%; width: 34px; height: 34px; border-radius: 50%; background: #c9a24a; box-shadow: inset -4px -4px 0 #a07e33; }
+body.dev .c3-leaf { background: #0e1811; box-shadow: inset 0 0 0 2px #8fa47e; }
+body.dev .c3-leaf i { background: none; box-shadow: inset 0 0 0 1px #4f6440; }
+body.dev .c3-leaf b { background: none; box-shadow: inset 0 0 0 1px #f5a84e; }
+.c3-stage.entering .c3-card, .c3-stage.entering .ab-act, .c3-stage.entering .ab-hint { visibility: hidden; }
+.c3-stage.entering { background: transparent; }
+/* the cottage's front wall round the doorway while the door swings */
+.c3-stage.entering.doorway { background: #efe3c6; }
+body.dev .c3-stage.entering.doorway { background: #0a110c; }
+
+@media (max-width: 719px) {
+  .c3-card { left: 0; right: 0; top: auto; bottom: 0; translate: none; width: auto; min-height: 33%; max-height: 48%; border-radius: 14px 14px 0 0; padding: 16px 18px 10px; }
+  .c3-body { overflow: auto; }
+  .c3-stage .ab-act { top: 10px; bottom: auto; }
+  .c3-stage .ab-hint { top: 58px; }
+}

@@ -55,7 +55,7 @@ export function keeperRoom(k, o = {}) {
   const st = place(stove(k, { H }), AT.stove, 9);
   st.anchors.fireWall = 'p' + AT.stove;
   parts.push(st);
-  const shelf = merge({ meshes: [k.box(-1.6, 0, 26, 3.2, 20, 1, 'kraftDark')] }, put(k, mantelItems(k, { top: 27, seasonal: o.seasonal, claude: o.claudeShelf, spread: 8 }), -1.6, 0, 0, Math.PI / 2));
+  const shelf = merge({ meshes: [k.bias(k.box(-1.6, 0, 26, 3.2, 20, 1, 'kraftDark'), -30)] }, put(k, mantelItems(k, { top: 27, seasonal: o.seasonal, claude: o.claudeShelf, spread: 8 }), -1.6, 0, 0, Math.PI / 2));
   parts.push(place(shelf, AT.stove, 0.4));
   // the shelves: a run of three cases on the panels either side of AT.shelf, their books, the snake
   for (const [j, books] of [[AT.shelf - 1, o.books?.slice(0, 13)], [AT.shelf, o.books?.slice(13, 26)], [AT.shelf + 1, o.books?.slice(26)]]) {

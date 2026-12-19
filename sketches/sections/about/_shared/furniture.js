@@ -156,7 +156,7 @@ export function fireplace(k, { x = -12, y1 = ROOM.y1, H = ROOM.H, seasonal = nul
   // the hearth slab and the mantel shelf
   meshes.push(k.box(x, y1 - D - 2.5, 0, MW + 8, 5, 0.7, 'slate'));
   const MZ = 21;
-  meshes.push(k.box(x, y1 - D - 1.3, MZ, W + 2, 2.8, 1.4, 'kraftDark'));
+  meshes.push(k.bias(k.box(x, y1 - D - 1.3, MZ, W + 2, 2.8, 1.4, 'kraftDark'), -30)); // under what stands on it
   const top = MZ + 1.4, my = y1 - D - 1.3;
   const anchors = { fire: [x, face, 5], hearth: [x, y1 - D - 3, 0.7], mantel: [x, my, top] };
   const hits = [{ id: 'fire', pts: corners(x - MW / 2, face - 1, 0, x + MW / 2, face, MH) }];
@@ -175,6 +175,9 @@ export function fireplace(k, { x = -12, y1 = ROOM.y1, H = ROOM.H, seasonal = nul
     meshes[0] = k.decal(k.box(x, fy, 0, W, D, H, 'pebble'), mouth, [...arch, ...stones, ...pic], [...fire, ...sky], land, barnQ);
     hits.push({ id: 'barn', pts: corners(px - 6, face - 1, pz, px + 6, face, pz + 9) });
   }
+  // the breast stands against the wall and nothing goes behind it: it draws before what's in front of
+  // it (a tall box's middle would otherwise sort it over the mantel's things at some angles)
+  meshes[0] = k.bias(meshes[0], -60);
   return { meshes, lamps, anchors, hits };
 }
 
@@ -290,7 +293,8 @@ export function bookshelf(k, { books = [], w = 26, d = 7, h = 40, shelves = 5, m
   for (let r = 0; r <= shelves; r++) boards.push(front(k, fx + 0.1, -w / 2, r * rowH, w / 2, r * rowH + 1.2, 'kraftDark'));
   const sides = [front(k, fx + 0.1, -w / 2, 0, -w / 2 + 1, h, 'kraftDark'), front(k, fx + 0.1, w / 2 - 1, 0, w / 2, h, 'kraftDark')];
   const carcass = k.decal(k.box(0, 0, 0, d, w, h, 'kraftDark', 'kraft'), rows, spines, [...tops, ...boards, ...sides]);
-  const meshes = [carcass, k.box(0.3, 0, h, d + 0.8, w + 0.8, 1, 'kraftDark')];
+  // against a wall, nothing behind it: drawn before what's in front (a cat climbing it, the snake)
+  const meshes = [k.bias(carcass, -40), k.bias(k.box(0.3, 0, h, d + 0.8, w + 0.8, 1, 'kraftDark'), -40)];
   const g = gaps[0] || [-2, 1.2 + rowH];
   return { meshes, hits, anchors: { snake: [fx + 0.4, g[0], g[1]], shelfTop: [0, 0, h + 1], shelfFront: [fx, 0, h * 0.5] } };
 }
