@@ -1847,5 +1847,95 @@ window.GALLERY = [
    "desktop": "_shots/sec-guestbook-10-lobby-and-book-desktop.jpg?v=1797399944",
    "phone": "_shots/sec-guestbook-10-lobby-and-book-phone.jpg?v=1797399944"
   }
+ },
+ {
+  "id": "about/01-cutaway",
+  "folder": "sections/about/01-cutaway",
+  "href": "sections/about/concepts/01-cutaway/about/?in",
+  "title": "The cutaway study",
+  "group": "SEC:about",
+  "built": true,
+  "concept": "The cottage rises off the About island and grows into a diorama on a kraft plinth; its forest roof and two parchment walls lift away to show the study. Drag to turn it all the way round: whichever walls come in front lift away too. The bio is a card beside it, and every tag on a thing has a name and a copy slot for your line (bio + captions).",
+  "judge": "- Does the rise read as \"the cottage opens into its room\", and is turning the room fun or fiddly on your Pixel?\n- The study's furniture and the pets at this size: cosy, readable, too busy?\n- The zoomies (now and then, or \"Zoomies now\" in the Prototype panel): charming, or in the way?\n- The locked drawer: wind the mantel clock back three times, then try it. Worth keeping?\n- Claude as a paper spark on top of the shelves.",
+  "tryIt": "Tap the About island, then the tag at the cottage door (or the cottage). Drag the diorama sideways to turn it; ⟲ Turn does a quarter turn; ← → keys too. Tap Pepper, Big Boy, the fire, the clock (three times), the drawer, the lamp, the computer (it opens the real console), the books, the breadboard, the handheld, the server, the mushroom on the sill, the window, the print over the mantel, the spark. Tap the floor near Big Boy: he pounces there. Read the card for a while: Bramble comes and sits on it until you tap her. The Konami code (↑↑↓↓←→←→BA) sends cranes past the window. `?in` opens the study straight away.",
+  "shortcuts": "The room is painted on a 2D canvas with the world's own face colours and projection (like the pets bench), not in the world's WebGL; the paper grain and baked shadows aren't there. The fire, window, clock and screens are drawn flat on their faces. The bio and every caption are copy slots. Sound only with the site's sound on.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-about-01-cutaway-desktop.jpg?v=1797697906",
+   "phone": "_shots/sec-about-01-cutaway-phone.jpg?v=1797697906"
+  }
+ },
+ {
+  "id": "about/02-popup-study",
+  "folder": "sections/about/02-popup-study",
+  "href": "sections/about/concepts/02-popup-study/about/?in",
+  "title": "The pop-up study",
+  "group": "SEC:about",
+  "built": true,
+  "concept": "The study as a pop-up, the way the projects open: a kraft folder flies out of the cottage, its cover swings over, and the study folds up off the page piece by piece, back to front (the walls, the shelves and the fire, the sill, the desk, the chair, the armchair, a plant), each card on a crease along its front edge, with a little overshoot as it lands. Then the pop-up book's tricks, which the project pop-ups don't use:\n- **lift-the-flaps:** the blind over the window lifts like an awning, the note against the monitor falls open on the desk, the fire screen folds down onto the hearth. Under each, a paper slip with a part of the bio. One flap at a time (their slips would cover each other); the window's own tap lifts the blind first.\n- **a pull-tab** at the page's edge: pull it and Big Boy creeps along a slot cut in the floor toward you (the way the tab goes), tail going; let go and he slides back. (A tap gives it a little tug.)\n- **a volvelle** on the facing page: a paper wheel with the four seasons under a cover with a window cut in it. Turn it and the room changes season: the mantel's touches and the fire.",
+  "judge": "- The fold-up: does it feel like the projects' pop-ups (same family), and like paper?\n- The bio split across the flaps (who you are under the blind, what you do in the note, off the clock behind the fire screen), with the name and one line on the facing page. Does hunting for the words make it a game, or hide them?\n- Tags carry names only, as in 03.\n- Claude as a postcard on the mantel.\n- The volvelle: fun, or a gimmick? It overrides the live season (the panel's Season row sets the world's).",
+  "tryIt": "Tap the About island, then \"Open the folder\" at the cottage door (or the cottage). Lift the blind, the note and the fire screen (tap a slip to fold its flap back). Drag the \"Pull\" tab. Turn the wheel. Tap the clock, the fire, the window, the books, the mushroom, Claude's postcard, the computer (the console), the lamp, the handheld, the pets; tap the floor near Big Boy. Stay on the facing page a while and Bramble comes to sit on it. The panel can fold the study down and up again. `?in` opens it straight away.",
+  "shortcuts": "Drawn with the same 2D painter as the other concepts, not the project pop-ups' WebGL kit (`site/world/popup/`): the kit's pieces are flats and boxes standing on one page, and this study is a whole room of furniture, so it folds the room's own pieces instead. If Ben picks it, the real one could be built with the kit (it would need hinged pieces that face two ways, the walls). The folder is HTML; no tabs or sheets, the facing page is the bio.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-about-02-popup-study-desktop.jpg?v=1797697980",
+   "phone": "_shots/sec-about-02-popup-study-phone.jpg?v=1797697980"
+  }
+ },
+ {
+  "id": "about/03-walk-in",
+  "folder": "sections/about/03-walk-in",
+  "href": "sections/about/concepts/03-walk-in/about/?in",
+  "title": "Walk in",
+  "group": "SEC:about",
+  "built": true,
+  "concept": "Go in through the cottage's door: it grows to fill the screen and swings open, and you're standing in the study, close up, facing one wall. Swipe (or the arrows on the card, or ← →) to turn to the next wall: the desk, the fire, the shelves, the window, and round again. Each wall has its own part of the bio on a card beside the room (on a phone, under it). The walls behind you lift away with what stands against them, so you always see the wall you face and a bit of the next one.",
+  "judge": "- Standing inside, one wall at a time, against 01's whole diorama and 05's free turn.\n- The bio split across four walls: does each part sit well with its wall (work at the desk, off the clock by the fire, reading at the shelves, what's next and how to reach you at the window)?\n- Tags here carry names and facts only, no copy slots (the words are on the walls' cards). 01 and 05 put a slot on every tag.\n- Claude as a sticker on the monitor's bezel.\n- The zoomies up the bookcase: they come once in a while when you're at the shelves (or from the panel).",
+  "tryIt": "Tap the About island, then the \"Come in\" tag at the door (or the cottage). Swipe the room, or tap the wall names on the card. At the desk: Bramble on the keyboard, the computer (it opens the console), the lamp, the handheld, the breadboard, the server, Claude's sticker. At the fire: Pepper, the fire, the clock (wind it), the barn print. At the shelves: the books (the 2023 list), the snake now and then, the zoomies. At the window: the sky as it is in the world, the mushroom, Big Boy (tap the floor near him and he pounces). `?in` walks straight in; `?in&wall=fire` starts at that wall.",
+  "shortcuts": "The room is painted on a 2D canvas with the world's colours and projection, like 01 and 05. No locked drawer here (it's in 01 and 05). Every word of the bio is a copy slot.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-about-03-walk-in-desktop.jpg?v=1797698054",
+   "phone": "_shots/sec-about-03-walk-in-phone.jpg?v=1797698054"
+  }
+ },
+ {
+  "id": "about/04-tunnel-book",
+  "folder": "sections/about/04-tunnel-book",
+  "href": "sections/about/concepts/04-tunnel-book/about/?in",
+  "title": "The tunnel book",
+  "group": "SEC:about",
+  "built": true,
+  "concept": "The study as a tunnel book: a kraft cover with the cottage's shape cut out of it, and behind it layer on layer of cut paper, the room seen straight on. At the back, the wall with the fire, the window (the world's sky in it) and the bookcase; then the desk with Pepper asleep on the hearth; then the armchair with Bramble on it and the empty chair, under a paper beam; at the front, a plant and Big Boy, under a valance. Move the pointer over the book (on a phone: tilt it, or drag) and the layers shift against each other. The book comes out of the cottage closed and opens out like a concertina.",
+  "judge": "- The parallax: does looking into the layers feel like a paper object, and is it worth the flat front-on view (no turning round)?\n- Words: the bio only, on a card beside the book. Nothing in the room has a tag except the books (their title, author and stars, from the 2023 list). Tap things and they answer: the fire crackles, Pepper's eye opens and her tail thumps, the clock spins, the lamp lights, the breadboard counts, the handheld wakes, Big Boy pounces where you tap the floor. Is it enough without names?\n- Claude: a line in the console when the computer opens it (a copy slot: Claude's hello).\n- Depth: the panel's Depth row has a shallow book (default) and a deep one.",
+  "tryIt": "Tap the About island, then \"Open the tunnel book\" at the cottage door (or the cottage). Move the pointer around the book. Tap the fire, the clock, the computer (dev mode and the console, with Claude's line), the lamp, the window, the mushroom, the books, Pepper, Bramble and Big Boy; tap the floor near Big Boy. Stay on the bio a while and Bramble comes to sit on it. `?in` opens it straight away; `?depth=2` for the deep book.",
+  "shortcuts": "Each layer is the same 2D painter as the other concepts, with a straight-on camera, one canvas per layer; the parallax is CSS perspective. Tilt needs the phone's motion sensor, which browsers only give a secure page (staging, not the tailnet gallery): dragging works everywhere. No zoomies, no drawer, no tags but the books'.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-about-04-tunnel-book-desktop.jpg?v=1797698317",
+   "phone": "_shots/sec-about-04-tunnel-book-phone.jpg?v=1797698317"
+  }
+ },
+ {
+  "id": "about/05-keepers-room",
+  "folder": "sections/about/05-keepers-room",
+  "href": "sections/about/concepts/05-keepers-room/about/?in",
+  "title": "The keeper’s room",
+  "group": "SEC:about",
+  "built": true,
+  "concept": "Climb the island's lighthouse instead of going into the cottage: the view opens out of the lantern like an iris into the round room under it. Windows all round show the world's sky and sea (at night the beam passes over them); a stove stands in for the fireplace, with a shelf over it for the clock and the season. Drag to look round; the panels in front lift away. The bio is in the keeper's log on the desk, and every tag has a name and a copy slot.",
+  "judge": "- Lighthouse or cottage: does this room feel more like \"Ben's place\" than the study, or less cosy?\n- The bio in a log you have to open, against 01's card that's always there.\n- The shelves here are a stand-in for a Memex feed (\"lately, from Memex\"); the panel's Shelf row swaps in the 2023 books to compare.\n- Claude as a little boxy paper critter by the server.",
+  "tryIt": "Tap the About island, then the tag at the lighthouse (or the lighthouse). Drag to look round (← → keys too). Tap the log on the desk; leave it open a while and Bramble comes to sit on its page. Tap the stove, the clock (three times) and then the desk's bottom-left drawer, the lamp, the computer, the handheld, the breadboard, the server and the critter, the windows, the mushroom, the shelves; tap the floor near Big Boy. `?in` climbs straight up; `?shelf=books` for the 2023 books.",
+  "shortcuts": "As in 01: the room is painted on a 2D canvas with the world's colours and projection, not in its WebGL. The Memex shelf is a stand-in with no data. No zoomies here (they're in 01 and 03). The bio, the log's entries and every caption are copy slots.",
+  "pages": "",
+  "verdict": null,
+  "shots": {
+   "desktop": "_shots/sec-about-05-keepers-room-desktop.jpg?v=1797698198",
+   "phone": "_shots/sec-about-05-keepers-room-phone.jpg?v=1797698198"
+  }
  }
 ];

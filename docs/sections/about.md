@@ -345,3 +345,33 @@ what stays out (private life, family, his home's location).
 - **Before launching builder subagents** (Ben's usual: parallel builders, then gallery cards and a
   reply form to rate), update `sketches/_shared/BUILDER.md` with the new session's scratchpad path
   (see its round 3 section).
+
+### Phase 2: the five concepts built (2026-12-19)
+
+Built one by one in one session (no builder subagents), on the real world code like the Guestbook's.
+`npm run about` builds every `sketches/sections/about/<nn-name>/concept.js` into
+http://masamune:8472/sections/about/concepts/ (`tools/about.mjs`; it also writes `_shared/books.js`,
+the 39 books of 2023). `?in` opens a concept straight in; the folded Prototype panel sets the light,
+season, weather and dev mode, and jumps between the five. Gallery cards: Sections · About.
+
+| Concept | Way in | Words | Claude | Eggs of its own |
+|---|---|---|---|---|
+| 01 the cutaway study | the cottage rises into a diorama; drag to turn | bio card + a caption slot on every tag | a paper spark on the shelves | zoomies, the locked drawer |
+| 02 the pop-up study | the folder opens, the study folds up | under three lift-the-flaps (blind, note, fire screen) | a postcard on the mantel | pull-tab (Big Boy), the season wheel |
+| 03 walk in | the door grows and swings open; swipe between four walls | split across the walls | a sticker on the monitor | zoomies up the bookcase |
+| 04 the tunnel book | four cut-paper layers, pointer or tilt parallax | the bio only | a greeting in the console (a slot) | |
+| 05 the keeper's room | up the lighthouse; drag to look round | a logbook + name tags | a boxy critter under the desk | the locked drawer, a Memex shelf stand-in |
+
+Every concept has the ★ and ✓ eggs (Pepper by the fire, Big Boy pounces, Bramble sits on the
+words, the console, the fire by time and season, the window's sky, the clock and Time Travel, the
+breadboard, the handheld, the snake, the lamp, the mushroom, the server, the 2023 books, Konami
+indoors, seasonal touches), the empty chair, sound behind the site's switch, reduced motion, and a
+phone layout. Wisconsin: a red barn print over the mantel in 01 to 04.
+
+**How it's built:** the room is painted on a 2D canvas with the world's kit models
+(`_shared/paint.js`, a depth-sorted painter with a cache per angle), not WebGL; `_shared/room.js`
+runs the pets, eggs and tags; `_shared/furniture.js` is the study's furniture; the round-2 pets are
+copied into `_shared/pets/`. The world's dev hook gained `amb`, `onAmb`, `console`, `setMode` and
+`onKonami` (`site/world/main.js`, off in production).
+
+**Ratings:** the reply form is http://masamune:8472/_forms/step-6-about-concepts.html.

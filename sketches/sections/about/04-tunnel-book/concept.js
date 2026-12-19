@@ -157,6 +157,8 @@ function setup(ctx) {
     return `translate(${x - (r.left + r.width / 2)}px, ${y - (r.top + r.height / 2)}px) scale(${sc})`;
   }
   const layers = [...stage.querySelectorAll('.c4-layer')];
+  // an animation's end, or a deadline (a custom-property animation has been seen to hang in a busy tab)
+  const settled = (an, ms) => Promise.race([an.finished.catch(() => {}), new Promise((r) => setTimeout(r, ms))]);
   async function goIn() {
     if (state !== 'out') return;
     state = 'going';
@@ -172,7 +174,7 @@ function setup(ctx) {
     for (const l of layers) l.style.setProperty('--open', '0');
     await book.animate([{ transform: fromCottage() }, { transform: 'none' }], { duration: 850, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }).finished.catch(() => {});
     sfx.paper();
-    await Promise.all(layers.map((l) => l.animate([{ '--open': 0 }, { '--open': 1 }], { duration: 900, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }).finished.catch(() => {})));
+    await Promise.all(layers.map((l) => settled(l.animate([{ '--open': 0 }, { '--open': 1 }], { duration: 900, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }), 1400)));
     for (const l of layers) l.style.removeProperty('--open');
     stage.classList.remove('opening');
     bio.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 400 });
@@ -187,7 +189,7 @@ function setup(ctx) {
     if (!W.reduced()) {
       stage.classList.add('opening');
       aim(0, 0);
-      await Promise.all(layers.map((l) => l.animate([{ '--open': 1 }, { '--open': 0 }], { duration: 500, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {})));
+      await Promise.all(layers.map((l) => settled(l.animate([{ '--open': 1 }, { '--open': 0 }], { duration: 500, easing: 'ease-in', fill: 'forwards' }), 900)));
       sfx.thump();
       stage.querySelector('.c4-wash').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, fill: 'forwards' });
       bio.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });

@@ -165,6 +165,7 @@
     };
     const pops = [...new Set(data.filter((d) => isPop(d.group)).map((d) => d.project))]
       .sort((a, b) => ((POP_ORDER.indexOf(a) + 1 || 99) - (POP_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+    section(main, "SEC:about", "Sections · About (five concepts, phase 2)");
     section(main, "SEC:guestbook", "Sections · Guestbook (six concepts, phase 2)");
     for (const p of pops) section(main, `POP:${p}`, `Pop-ups · ${data.find((d) => d.project === p).projectName}`);
     const past = (key, summary, groups) => {
