@@ -1,0 +1,18 @@
+/* 01 the cutaway study: the diorama on the left (on a phone, above), the bio card beside it. */
+.c1-wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 38% 52%, rgba(251, 246, 234, 0.985), rgba(239, 230, 210, 0.99) 60%, rgba(214, 196, 160, 0.995)); }
+body.dev .c1-wash { background: radial-gradient(ellipse at 38% 52%, rgba(14, 24, 17, 0.985), rgba(10, 17, 12, 0.995)); }
+.c1-dio { position: absolute; left: 0; top: 0; width: 66%; height: 100%; transform-origin: 50% 52%; }
+.c1-bio { right: max(24px, 3vw); top: 50%; translate: 0 -50%; width: min(360px, 30vw); max-height: calc(100vh - 120px); overflow: auto; }
+.c1-more { margin: 10px 0 0; font-size: 0.8rem; color: var(--ab-mute); }
+.c1-more a { color: var(--ab-accent); font-weight: 600; }
+.c1-grip { display: none; }
+.c1-stage.rising .c1-bio, .c1-stage.rising .ab-act, .c1-stage.rising .ab-hint { visibility: hidden; }
+@media (max-width: 719px) {
+  .c1-dio { width: 100%; height: 58%; }
+  .c1-bio { left: 0; right: 0; top: auto; bottom: 0; translate: none; width: auto; max-height: 42%; border-radius: 14px 14px 0 0; padding-top: 22px; transition: max-height 0.35s; }
+  .c1-bio.open { max-height: 82%; }
+  .c1-grip { display: block; position: absolute; left: 50%; top: 6px; translate: -50% 0; width: 44px; height: 14px; border: 0; background: none; cursor: pointer; }
+  .c1-grip::before { content: ""; display: block; width: 36px; height: 4px; margin: 5px auto; border-radius: 4px; background: #c9a978; }
+  .c1-stage .ab-act { top: 10px; bottom: auto; }
+  .c1-stage .ab-hint { top: auto; bottom: calc(42% + 10px); }
+}

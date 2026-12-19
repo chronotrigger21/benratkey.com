@@ -11,3 +11,4 @@ api/.tree
 *.db-wal
 tools/knickbench/island/
 tools/guestbook/pages/
+tools/about/pages/

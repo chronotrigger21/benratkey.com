@@ -656,7 +656,7 @@ const pages = createPages(world);
 //  sketches/sections/ (through window.__world) drive the world through this hook. It can take over an island's landing (enter/leave instead of the
 //  card), take taps before the world does, draw over every frame, read the camera and frame a box.
 // ======================================================================
-const hook = { islands: {}, taps: [], frames: [] };
+const hook = { islands: {}, taps: [], frames: [], konami: [] };
 {
   const bobOf = (group) => bobs.find((b) => b.r.isl.group === group && b.r.isl.name) || bobs.find((b) => b.r.isl.group === group);
   const W = {
@@ -698,6 +698,14 @@ const hook = { islands: {}, taps: [], frames: [] };
     ready: () => firstDrawn, // the first frame is on screen
     /** Build the world again from ISLANDS (a concept changed a def's props). The camera stays put. */
     rebuild: () => { build(); applyCam(); wake(); },
+    /** The live ambience (ambctl.js): its state { hour, season, kind, rain, snow, … } and look; onAmb(f) on each change. */
+    amb: () => ({ state: amb.state(), look: amb.look() }),
+    onAmb: (f) => amb.onChange(f),
+    /** The dev console (console.js; it only opens in dev mode) and the paper/dev switch. */
+    console: () => con,
+    setMode: (on) => setMode(on),
+    /** The Konami code was entered (after the world's own cranes). */
+    onKonami(f) { hook.konami.push(f); },
   };
   // The site's own sections use it (the Guestbook: site/world/guestbook/); outside production, so do
   // the section concepts in sketches/sections/ (as window.__world).
@@ -1315,6 +1323,7 @@ if (!BENCH) createKonami({
     eggs.konami(); wake();
     toast('↑↑↓↓←→←→BA · paper cranes');
     if (con.isOpen) con.exec('cat .konami', { record: false });
+    for (const f of hook.konami) f();
   },
 });
 window.__declutter = () => declutter(); // r3-03, for tests
